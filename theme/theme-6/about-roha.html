@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Roboto+Serif:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;-webkit-font-smoothing:antialiased;}
+    em{font-style:italic;}
+    ::-webkit-scrollbar{height:6px;}
+  </style>
+</helmet>
+
+<div style="background:#FFFFFF;color:#003854;font-family:'Roboto Serif',Georgia,serif;">
+
+  <nav style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid rgba(0,56,84,.1);">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:76px;">
+      <a href="#" style="display:flex;align-items:center;gap:10px;color:#003854;text-decoration:none;font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.02em;">
+        <span style="width:30px;height:30px;border:1.5px solid #003854;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <span style="width:8px;height:8px;background:#007E76;border-radius:1px;transform:rotate(45deg);"></span>
+        </span>
+        ROHA HEALTH
+      </a>
+      <div style="display:flex;gap:34px;font-family:'Poppins',Arial,sans-serif;font-size:13px;letter-spacing:.03em;color:#566B75;">
+        <a href="#" style="color:#003854;text-decoration:none;padding:4px 0;border-bottom:1px solid #F6F222;">About Roha</a>
+        <a href="#" style="color:inherit;text-decoration:none;padding:4px 0;">The Hospital</a>
+        <a href="#" style="color:inherit;text-decoration:none;padding:4px 0;">News &amp; Updates</a>
+        <a href="#" style="color:inherit;text-decoration:none;padding:4px 0;">ESG &amp; Sustainability</a>
+        <a href="#" style="color:inherit;text-decoration:none;padding:4px 0;">Contact Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ASYMMETRIC HERO -->
+  <header data-screen-label="Hero" style="position:relative;padding:0;overflow:hidden;">
+    <div style="position:relative;display:grid;grid-template-columns:1.4fr 1fr;min-height:640px;">
+      <div style="background:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px 6vw 40px 40px;position:relative;z-index:2;">
+        <h1 style="margin:0;font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:clamp(48px,7vw,104px);line-height:.94;letter-spacing:-.02em;color:#003854;">
+          We are<br>
+          <span style="color:#007E76;">Roha.</span>
+        </h1>
+        <p style="margin:30px 0 0;max-width:460px;font-size:16px;line-height:1.7;color:#566B75;">A pan-African healthcare company, a responsible investment firm, and a community foundation — three institutions sharing one purpose: world-class, dignified care for every patient in Africa.</p>
+      </div>
+      <div style="position:relative;background:linear-gradient(160deg,#48BFB7 0%,#007E76 46%,#003854 100%);clip-path:polygon(18% 0,100% 0,100% 100%,0% 100%);">
+        <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:56px 56px;opacity:.4;"></div>
+        <div style="position:absolute;left:14%;right:8%;bottom:44px;">
+          <div style="font-family:'Poppins',Arial,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);">Addis Ababa, Ethiopia</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 01: ABOUT ROHA HEALTH -->
+  <section data-screen-label="About Roha Health" style="padding:0;">
+    <div style="display:grid;grid-template-columns:120px 1fr;border-top:1px solid rgba(0,56,84,.1);">
+      <div style="background:#F7FAF9;display:flex;align-items:flex-start;justify-content:center;padding:56px 0;border-right:1px solid rgba(0,56,84,.1);">
+        <div style="font-family:'Poppins',Arial,sans-serif;font-size:100px;line-height:1;-webkit-text-stroke:1.5px rgba(0,56,84,.3);color:transparent;font-weight:600;">01</div>
+      </div>
+      <div style="padding:56px 5vw;">
+        <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:14px;">
+          <span style="font-family:'Poppins',Arial,sans-serif;font-size:13px;font-weight:700;color:#A4B8AC;">01</span>
+          <h2 style="margin:0;font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;color:#003854;">About Roha Health</h2>
+        </div>
+        <p style="margin:0 0 32px;font-family:'Roboto Serif',Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:#566B75;max-width:760px;">Building the healthcare infrastructure Africa deserves — one world-class hospital at a time.</p>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <p style="margin:0;line-height:1.8;color:#566B75;font-size:15.5px;">Roha Health is a pan-African healthcare company with a single, defining purpose: to ensure that Africa has access to world-class, dignified care. We invest in building the healthcare infrastructure that the continent has long needed, and which existing systems have not been able to provide. Our flagship facility, Roha Advanced Multispecialty Hospital, is currently under construction in Addis Ababa, Ethiopia.</p>
+            <p style="margin:0;line-height:1.8;color:#566B75;font-size:15.5px;">We were established in response to a gap that is too large and too consequential to ignore. Across Africa, specialized care is largely inaccessible to the people who need it most. In Ethiopia alone, hospitals currently provide just 6% of the beds the country requires, and patients who need advanced treatment frequently travel abroad at enormous personal cost. This is not right, and it is not equitable. Roha Health was built to change it.</p>
+            <p style="margin:0;line-height:1.8;color:#566B75;font-size:15.5px;">We build hospitals that bring the specialties that are rare or absent across Africa to African soil — advanced surgery, oncology, interventional cardiology, neurosurgery, spine treatment, transplant services, and more. Our facility is designed with state-of-the-art medical technology, delivered in partnership with internationally recognized clinical and engineering firms, and staffed by a growing team of Ethiopian and international specialists committed to reversing the brain drain that has long depleted the continent's healthcare workforce.</p>
+            <p style="margin:0;line-height:1.8;color:#566B75;font-size:15.5px;">We have deliberately designed a flexible operating and building model — one that allows us to learn from each hospital, refine our approach, and continuously improve outcomes for patients and clinicians alike. This is not about transplanting a foreign hospital model into Africa; it is about building something designed from the ground up for our patients, our context, and our continent.</p>
+            <p style="margin:0;line-height:1.8;color:#566B75;font-size:15.5px;">Roha Health's first hospital, Roha Advanced Multispecialty Hospital, is currently under construction in Addis Ababa. It is developed with the backing of Roha Group, a US-based investment firm with offices across Africa, the US, and Europe, and with over US$500 million committed across its African portfolio.</p>
+          </div>
+          <div style="position:sticky;top:100px;">
+            <div style="background:#003854;border-radius:2px;padding:32px 28px;">
+              <div style="font-family:'Poppins',Arial,sans-serif;font-style:italic;font-size:17px;line-height:1.6;color:#fff;">"It is critical for us to ensure that treatment is widely available across all communities. Living in Ethiopia, you hear too often of people who suffer without access to treatment. This is not right. It's not equitable. This hospital will change lives and save lives."</div>
+              <div style="margin-top:20px;font-family:'Poppins',Arial,sans-serif;font-size:12px;font-weight:700;color:#F6F222;">Welela Haileselassie</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;">General Manager, Roha Health</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: ABOUT ROHA GROUP -->
+  <section data-screen-label="About Roha Group" style="padding:0;">
+    <div style="display:grid;grid-template-columns:120px 1fr;border-top:1px solid rgba(0,56,84,.1);">
+      <div style="background:#003854;display:flex;align-items:flex-start;justify-content:center;padding:56px 0;border-right:1px solid rgba(255,255,255,.1);">
+        <div style="font-family:'Poppins',Arial,sans-serif;font-size:100px;line-height:1;-webkit-text-stroke:1.5px rgba(255,255,255,.4);color:transparent;font-weight:600;">02</div>
+      </div>
+      <div style="padding:56px 5vw;background:#003854;color:#fff;">
+        <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:14px;">
+          <span style="font-family:'Poppins',Arial,sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,.4);">02</span>
+          <h2 style="margin:0;font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;color:#fff;">About Roha Group</h2>
+        </div>
+        <p style="margin:0 0 32px;font-family:'Roboto Serif',Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:rgba(255,255,255,.75);max-width:700px;">Responsible investment. Lasting impact.</p>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <p style="margin:0;line-height:1.8;color:rgba(255,255,255,.82);font-size:15.5px;">Roha Health Ethiopia is being developed with the financial backing of Roha Group, a US-based investment firm that builds profitable, sustainable businesses across Africa. Roha Group does not simply provide capital, it leads the development of each company from origination to maturity, bringing hands-on operational partnership, international networks, and long-term commitment to every investment.</p>
+            <p style="margin:0;line-height:1.8;color:rgba(255,255,255,.82);font-size:15.5px;">Roha Group has invested over US$200 million in Ethiopia, where Roha Health Ethiopia is its fourth company. Its Ethiopia portfolio includes Juniper Glass Industries, which employs more than 1,000 workers producing 200 million glass bottles annually — replacing imports with domestic production. Raxio Data Centre opened Ethiopia's first carrier-neutral, Tier-III co-location data centre. Ethio Lease launched the country's first privately-owned equipment leasing company. These are businesses that create jobs, develop local industries, and generate lasting economic value.</p>
+            <p style="margin:0;line-height:1.8;color:rgba(255,255,255,.82);font-size:15.5px;">Roha Group and its partners have committed over US$500 million across its African portfolio, with offices in Africa, the United States, and Europe. Roha is a signatory of the United Nations Principles for Responsible Investment (UNPRI) — a commitment to integrating environmental, social, and governance principles across all investment decisions. For Roha Medical Campus, this means a hospital that is as rigorously designed for long-term impact as it is for financial return.</p>
+          </div>
+          <div style="position:sticky;top:100px;">
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:2px;padding:32px 28px;">
+              <div style="font-family:'Poppins',Arial,sans-serif;font-style:italic;font-size:17px;line-height:1.6;color:#fff;">"Ethiopia is the right place for transformative African healthcare investment. Ethiopian Airlines' global connectivity strengthens the case for medical tourism. This is complemented by a fast-growing local population in need of better care and the government's support of environmentally sustainable and impactful projects."</div>
+              <div style="margin-top:20px;font-family:'Poppins',Arial,sans-serif;font-size:12px;font-weight:700;color:#F6F222;">Brooks Washington</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;">Executive Chairman, Roha Medical Campus; Partner, Roha Group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP: EXECUTIVE / CORE TEAM / ADVISORS -->
+  <section data-screen-label="Leadership Team" style="padding:100px 0;background:#fff;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:20px;">
+        <div>
+          <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:12px;">
+            <span style="font-family:'Poppins',Arial,sans-serif;font-size:13px;font-weight:700;color:#A4B8AC;">03</span>
+            <h2 style="margin:0;font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.15;color:#003854;">Leadership Team</h2>
+          </div>
+          <p style="margin:0;font-family:'Roboto Serif',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#566B75;">The people behind Roha.</p>
+        </div>
+        <div style="border:1px dashed rgba(0,56,84,.25);border-radius:4px;padding:10px 16px;max-width:340px;">
+          <p style="font-size:12px;font-style:italic;color:#566B75;margin:0;">Template — replace names, titles, and photos once confirmed.</p>
+        </div>
+      </div>
+
+      <!-- Executive Team -->
+      <div style="margin-bottom:56px;">
+        <div style="font-family:'Poppins',Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#003854;margin-bottom:22px;border-bottom:1px solid rgba(0,56,84,.12);padding-bottom:14px;">Executive Team</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:4px;background:repeating-linear-gradient(135deg, rgba(0,126,118,.12) 0 2px, transparent 2px 12px), rgba(164,184,172,.3);border:1px dashed rgba(0,56,84,.25);margin-bottom:14px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:14px;color:#003854;">Full Name</div>
+            <div style="font-size:12px;color:#566B75;margin-top:2px;">Managing Director</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:4px;background:repeating-linear-gradient(135deg, rgba(0,126,118,.12) 0 2px, transparent 2px 12px), rgba(164,184,172,.3);border:1px dashed rgba(0,56,84,.25);margin-bottom:14px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:14px;color:#003854;">Full Name</div>
+            <div style="font-size:12px;color:#566B75;margin-top:2px;">General Manager</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:4px;background:repeating-linear-gradient(135deg, rgba(0,126,118,.12) 0 2px, transparent 2px 12px), rgba(164,184,172,.3);border:1px dashed rgba(0,56,84,.25);margin-bottom:14px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:14px;color:#003854;">Full Name</div>
+            <div style="font-size:12px;color:#566B75;margin-top:2px;">Chief Medical Officer</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:4px;background:repeating-linear-gradient(135deg, rgba(0,126,118,.12) 0 2px, transparent 2px 12px), rgba(164,184,172,.3);border:1px dashed rgba(0,56,84,.25);margin-bottom:14px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:14px;color:#003854;">Full Name</div>
+            <div style="font-size:12px;color:#566B75;margin-top:2px;">Chief Financial Officer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Team -->
+      <div style="margin-bottom:56px;">
+        <div style="font-family:'Poppins',Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#003854;margin-bottom:22px;border-bottom:1px solid rgba(0,56,84,.12);padding-bottom:14px;">Core Team</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;">
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:50%;background:repeating-linear-gradient(135deg, rgba(0,126,118,.1) 0 2px, transparent 2px 12px), rgba(164,184,172,.28);border:1px dashed rgba(0,56,84,.22);margin-bottom:12px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:12.5px;color:#003854;">Full Name</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:2px;">VP, Clinical Dev.</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:50%;background:repeating-linear-gradient(135deg, rgba(0,126,118,.1) 0 2px, transparent 2px 12px), rgba(164,184,172,.28);border:1px dashed rgba(0,56,84,.22);margin-bottom:12px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:12.5px;color:#003854;">Full Name</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:2px;">Finance Director</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:50%;background:repeating-linear-gradient(135deg, rgba(0,126,118,.1) 0 2px, transparent 2px 12px), rgba(164,184,172,.28);border:1px dashed rgba(0,56,84,.22);margin-bottom:12px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:12.5px;color:#003854;">Full Name</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:2px;">Director, Supply Chain</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:50%;background:repeating-linear-gradient(135deg, rgba(0,126,118,.1) 0 2px, transparent 2px 12px), rgba(164,184,172,.28);border:1px dashed rgba(0,56,84,.22);margin-bottom:12px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:12.5px;color:#003854;">Full Name</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:2px;">HR Director</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="aspect-ratio:1/1;border-radius:50%;background:repeating-linear-gradient(135deg, rgba(0,126,118,.1) 0 2px, transparent 2px 12px), rgba(164,184,172,.28);border:1px dashed rgba(0,56,84,.22);margin-bottom:12px;"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:12.5px;color:#003854;">Full Name</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:2px;">Communications</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advisors -->
+      <div>
+        <div style="font-family:'Poppins',Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#003854;margin-bottom:22px;border-bottom:1px solid rgba(0,56,84,.12);padding-bottom:14px;">Advisors</div>
+        <div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;">
+          <div style="flex:none;width:160px;background:#F7FAF9;border:1px solid rgba(0,56,84,.1);border-radius:4px;padding:18px;text-align:center;">
+            <div style="width:48px;height:48px;border-radius:50%;background:repeating-linear-gradient(135deg, rgba(0,126,118,.1) 0 2px, transparent 2px 12px), rgba(164,184,172,.28);margin:0 auto 10px;border:1px dashed rgba(0,56,84,.22);"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:12px;color:#003854;">Full Name</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:2px;">Clinical Advisor</div>
+          </div>
+          <div style="flex:none;width:160px;background:#F7FAF9;border:1px solid rgba(0,56,84,.1);border-radius:4px;padding:18px;text-align:center;">
+            <div style="width:48px;height:48px;border-radius:50%;background:repeating-linear-gradient(135deg, rgba(0,126,118,.1) 0 2px, transparent 2px 12px), rgba(164,184,172,.28);margin:0 auto 10px;border:1px dashed rgba(0,56,84,.22);"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:12px;color:#003854;">Full Name</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:2px;">Investment Advisor</div>
+          </div>
+          <div style="flex:none;width:160px;background:#F7FAF9;border:1px solid rgba(0,56,84,.1);border-radius:4px;padding:18px;text-align:center;">
+            <div style="width:48px;height:48px;border-radius:50%;background:repeating-linear-gradient(135deg, rgba(0,126,118,.1) 0 2px, transparent 2px 12px), rgba(164,184,172,.28);margin:0 auto 10px;border:1px dashed rgba(0,56,84,.22);"></div>
+            <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:12px;color:#003854;">Full Name</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:2px;">Sustainability Advisor</div>
+          </div>
+          <div style="flex:none;width:160px;background:#fff;border:1px dashed rgba(0,56,84,.25);border-radius:4px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="font-size:20px;color:#A4B8AC;">+</div>
+            <div style="font-size:10.5px;color:#566B75;margin-top:4px;">Add advisor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04: ROHA HEALTH FOUNDATION -->
+  <section data-screen-label="Roha Health Foundation" style="position:relative;background:#007E76;padding:110px 0;overflow:hidden;">
+    <div style="position:absolute;left:-100px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle, rgba(246,242,34,.2), transparent 70%);"></div>
+    <div style="max-width:1180px;margin:0 auto;padding:0 40px;position:relative;">
+      <div style="text-align:center;max-width:760px;margin:0 auto 60px;">
+        <div style="display:flex;align-items:baseline;justify-content:center;gap:14px;margin-bottom:22px;">
+          <span style="font-family:'Poppins',Arial,sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.45);">04</span>
+          <h2 style="margin:0;font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.2;color:#fff;">The Roha Health Foundation</h2>
+        </div>
+        <p style="margin:0 0 24px;font-family:'Roboto Serif',Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:#F6F222;">Care extends beyond our hospital walls — into the community.</p>
+        <p style="margin:0;font-size:15.5px;line-height:1.8;color:rgba(255,255,255,.85);">The Roha Health Foundation is the social impact arm of Roha Health, established to advance healthier, more resilient communities through sustainable healthcare, education, and environmental initiatives. Founded in 2021, the Foundation works alongside Roha Medical Campus and a network of partners to create meaningful, long-term impact across Ethiopia.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);">
+        <div style="background:#00695F;padding:32px 26px;">
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:22px;color:#F6F222;margin-bottom:16px;">01</div>
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:15px;color:#fff;margin-bottom:10px;line-height:1.3;">Healthcare &amp; Community Wellbeing</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.8);">We support health promotion campaigns, medical education, and community initiatives that improve health literacy, strengthen healthcare delivery, and promote healthier lives across Ethiopia.</p>
+        </div>
+        <div style="background:#00695F;padding:32px 26px;">
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:22px;color:#F6F222;margin-bottom:16px;">02</div>
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:15px;color:#fff;margin-bottom:10px;line-height:1.3;">Environmental Sustainability</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.8);">From urban green spaces to climate-conscious initiatives, we invest in projects that promote environmental stewardship, sustainable development, and healthier communities.</p>
+        </div>
+        <div style="background:#00695F;padding:32px 26px;">
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:22px;color:#F6F222;margin-bottom:16px;">03</div>
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:15px;color:#fff;margin-bottom:10px;line-height:1.3;">Education &amp; Capacity Building</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.8);">We invest in professional development, youth engagement, innovation, and skills-building programs that strengthen the next generation of healthcare leaders and community changemakers.</p>
+        </div>
+        <div style="background:#00695F;padding:32px 26px;">
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:22px;color:#F6F222;margin-bottom:16px;">04</div>
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:15px;color:#fff;margin-bottom:10px;line-height:1.3;">Social Impact &amp; Partnerships</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.8);">Working alongside Roha Health and strategic partners, we deliver corporate social responsibility initiatives that address community needs and create sustainable social impact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE SLIDER -->
+  <section data-screen-label="Gallery" style="padding:100px 0;background:#fff;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px;">
+      <div style="font-family:'Poppins',Arial,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#007E76;margin-bottom:14px;">Gallery</div>
+      <h2 style="margin:0 0 32px;font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1.2;color:#003854;">The campus, <em style="color:#007E76;">in progress</em></h2>
+      <div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;">
+        <div style="flex:none;scroll-snap-align:start;width:min(72vw,420px);aspect-ratio:4/3;border-radius:2px;background:repeating-linear-gradient(135deg, rgba(0,126,118,.08) 0 2px, transparent 2px 16px), rgba(164,184,172,.28);border:1px solid rgba(0,56,84,.1);display:flex;align-items:flex-end;padding:16px;">
+          <span style="font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#566B75;">Campus Render</span>
+        </div>
+        <div style="flex:none;scroll-snap-align:start;width:min(72vw,420px);aspect-ratio:4/3;border-radius:2px;background:repeating-linear-gradient(135deg, rgba(0,126,118,.08) 0 2px, transparent 2px 16px), rgba(164,184,172,.28);border:1px solid rgba(0,56,84,.1);display:flex;align-items:flex-end;padding:16px;">
+          <span style="font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#566B75;">Construction Progress</span>
+        </div>
+        <div style="flex:none;scroll-snap-align:start;width:min(72vw,420px);aspect-ratio:4/3;border-radius:2px;background:repeating-linear-gradient(135deg, rgba(255,255,255,.1) 0 2px, transparent 2px 16px), #003854;display:flex;align-items:flex-end;padding:16px;">
+          <span style="font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.75);">Site Visit</span>
+        </div>
+        <div style="flex:none;scroll-snap-align:start;width:min(72vw,420px);aspect-ratio:4/3;border-radius:2px;background:repeating-linear-gradient(135deg, rgba(0,126,118,.08) 0 2px, transparent 2px 16px), rgba(164,184,172,.28);border:1px solid rgba(0,56,84,.1);display:flex;align-items:flex-end;padding:16px;">
+          <span style="font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#566B75;">Leadership Visit</span>
+        </div>
+        <div style="flex:none;scroll-snap-align:start;width:min(72vw,420px);aspect-ratio:4/3;border-radius:2px;border:1px dashed rgba(0,56,84,.25);display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:20px;color:#A4B8AC;">+</span>
+        </div>
+      </div>
+      <p style="margin:14px 0 0;font-size:12.5px;font-style:italic;color:#566B75;">Placeholder images — send real campus photos and I'll swap these in.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#003854;color:rgba(255,255,255,.78);padding:56px 0 32px;font-size:13px;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px;">
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:56px;margin-bottom:40px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;color:#fff;font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:15px;margin-bottom:16px;">
+            <span style="width:30px;height:30px;border:1.5px solid rgba(255,255,255,.8);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <span style="width:8px;height:8px;background:#F6F222;border-radius:1px;transform:rotate(45deg);"></span>
+            </span>
+            ROHA HEALTH
+          </div>
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:13px;color:#fff;margin-bottom:8px;">Visit Us</div>
+          <p style="margin:0 0 14px;color:rgba(255,255,255,.7);font-size:13px;line-height:1.6;">379 Cape Verde Street, A4 Building, 6th Floor, Addis Ababa</p>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="tel:+251116393910" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:13px;">+251 1163 93 910</a>
+            <a href="mailto:info@rohamedicalcampus.com" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:13px;">info@rohamedicalcampus.com</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:13px;color:#fff;margin-bottom:12px;">Quick Links</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a href="#" style="color:rgba(255,255,255,.7);text-decoration:none;font-size:13px;">News &amp; Updates</a>
+            <a href="#" style="color:rgba(255,255,255,.7);text-decoration:none;font-size:13px;">Partners</a>
+            <a href="#" style="color:rgba(255,255,255,.7);text-decoration:none;font-size:13px;">Press Releases</a>
+            <a href="#" style="color:rgba(255,255,255,.7);text-decoration:none;font-size:13px;">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.14);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,.6);">
+        <span>© 2026 Roha Medical Campus. All rights reserved.</span>
+        <div style="display:flex;gap:16px;">
+          <a href="#" style="color:inherit;text-decoration:none;">LinkedIn</a>
+          <a href="#" style="color:inherit;text-decoration:none;">X</a>
+          <a href="#" style="color:inherit;text-decoration:none;">Instagram</a>
+          <a href="#" style="color:inherit;text-decoration:none;">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}"></script>
+</body>
+</html>
