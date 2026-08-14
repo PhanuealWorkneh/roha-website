@@ -3,12 +3,13 @@
   <div class="chapter-break-number">02</div>
 
   <div class="chapter-break-text">
-    <div class="chapter-break-label">Planned and designed in every dimension
-      for <em>complete healing</em></div>
+    
 
     <div class="chapter-break-title">
       Our Principles
     </div>
+    <div class="chapter-break-label">Planned and designed in every dimension
+      for <em>complete healing</em></div>
   </div>
 </div>
 

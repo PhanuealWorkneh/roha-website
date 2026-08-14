@@ -2,8 +2,9 @@
 <div class="chapter-break">
   <div class="chapter-break-number">01</div>
   <div class="chapter-break-text">
-    <div class="chapter-break-label">Where vision meets <em>purpose</em></div>
+    
     <div class="chapter-break-title">The Story <em>Begins</em></div>
+    <div class="chapter-break-label">Where vision meets <em>purpose</em></div>
   </div>
 </div>
 

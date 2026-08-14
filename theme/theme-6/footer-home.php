@@ -9,18 +9,18 @@
     <div class="footer-col">
       <h4>Explore</h4>
       <ul>
-        <li><a href="#mission">About</a></li>
-        <li><a href="#building">Campus</a></li>
-        <li><a href="#esg">ESG</a></li>
-        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="about-roha-health.php">About</a></li>
+        <li><a href="the-hospital.php">Campus</a></li>
+        <li><a href="esg-sustainability.php">ESG</a></li>
+        <li><a href="progress-milestones.php">Milestones</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4>Resources</h4>
       <ul>
-        <li><a href="#">Press Releases</a></li>
-        <li><a href="#">Newsroom</a></li>
-        <li><a href="#">Contact</a></li>
+        <li><a href="press-release.php">Press Releases</a></li>
+        <li><a href="news-media.php">Newsroom</a></li>
+        <li><a href="contact-us.php">Contact</a></li>
       </ul>
     </div>
   </div>

@@ -4,8 +4,9 @@
 <div class="chapter-break pb-1" style="background: #faf8f4; border-bottom: 0px !important;">
   <div class="chapter-break-number">04</div>
   <div class="chapter-break-text">
-    <div class="chapter-break-label">The Journey</div>
-    <div class="chapter-break-title">Watch how the facility has <em style="color: var(--roha-premium-accent);">advanced </em></div>
+   
+    <div class="chapter-break-title">The Journey</div>
+     <div class="chapter-break-label">Watch how the facility has <em style="color: var(--roha-premium-accent);">advanced </em></div>
   </div>
 </div>
 

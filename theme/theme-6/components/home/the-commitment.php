@@ -3,11 +3,12 @@
   <div class="chapter-break-number" style="color:rgba(255,255,255,0.3);">03</div>
 
   <div class="chapter-break-text">
-    <div class="chapter-break-label text-white opacity-75">Healthcare that creates lasting positive impact.</div>
+    
     <div class="chapter-break-title" style="color:white;">
        Environmental, Social &amp; Governance <em style="color: var(--roha-accent-yellow);">(ESG)</em>
     
     </div>
+    <div class="chapter-break-label text-white opacity-75">Healthcare that creates lasting positive impact.</div>
   </div>
 </div>
 

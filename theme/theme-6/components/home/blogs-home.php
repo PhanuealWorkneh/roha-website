@@ -2,15 +2,17 @@
 
 <!-- ========== NEWS ========== -->
 <section class="news" id="news">
-  <div class="news-header">
-    <div>
-      <div class="section-eyebrow fade-up">05 - News &amp; Updates</div>
-      <h2 class="fade-up">
-      <!-- <div class="chapter-break-number">04</div>   -->
-      Latest from <em class="text-yellow">the campus</em></h2>
-    </div>
-    <a href="#" class="news-all-link fade-up">All News &nbsp;→</a>
+  <div class="chapter-break py-5 pb-5 px-0" style="background: transparent; border-bottom: 0px !important;">
+  <div class="chapter-break-number text-white opacity-75">04</div>
+  <div class="chapter-break-text">
+   
+    <div class="chapter-break-title text-white">News &amp; Updates</div>
+     
+     <div class="section-eyebrow fade-up">Latest from <em class="text-yellow">the campus</em></div>
+     <a href="#" class="news-all-link fade-up">All News &nbsp;→</a>
   </div>
+</div>
+  
   <div class="news-grid">
     <div class="news-card fade-up">
       <div class="news-card-tag">Deep Dive</div>
