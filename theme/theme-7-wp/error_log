@@ -1,0 +1,6 @@
+[29-Jul-2026 09:52:55 UTC] PHP Warning:  require(): https:// wrapper is disabled in the server configuration by allow_url_include=0 in /home/i6ud0ev0glfp/public_html/roha-0726/index.php on line 4
+[29-Jul-2026 09:52:55 UTC] PHP Warning:  require(https://rohamedicalcampus.com/roha-0720/components/home/hero.php): Failed to open stream: no suitable wrapper could be found in /home/i6ud0ev0glfp/public_html/roha-0726/index.php on line 4
+[29-Jul-2026 09:52:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'https://rohamedicalcampus.com/roha-0720/components/home/hero.php' (include_path='.:/opt/alt/php84/usr/share/pear:/opt/alt/php84/usr/share/php:/usr/share/pear:/usr/share/php') in /home/i6ud0ev0glfp/public_html/roha-0726/index.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/i6ud0ev0glfp/public_html/roha-0726/index.php on line 4

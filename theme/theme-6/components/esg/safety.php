@@ -11,9 +11,11 @@
             </div>
             <div class="esg-split-media">
                 <div class="esg-img-ph">
+                    <img src="assets/roha-images/roha-health-and-safety-comittee.jpg" alt="Health &amp; Safety on Site">
                     <span>Health &amp; Safety on Site</span>
                 </div>
             </div>
+            
         </div>
     </div>
 </section>

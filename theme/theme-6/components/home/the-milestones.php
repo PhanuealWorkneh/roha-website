@@ -438,6 +438,72 @@
 
     </article>
 
+     <!-- 04 -->
+    <article class="milestone-card current fade-up" data-step="04">
+
+        <div class="milestone-thumb">
+            <img src="assets/images/milestones/construction.png" alt="Milestone 04">
+        </div>
+
+        <div class="milestone-content">
+
+            <!--
+            <span class="milestone-date">Ongoing</span>
+            <p>Active construction continues in the Bole district of Addis Ababa...</p>
+            -->
+
+            <h3>
+                Completion of the Super Structure
+            </h3>
+
+        </div>
+
+    </article>
+
+     <!-- 04 -->
+    <article class="milestone-card current fade-up" data-step="04">
+
+        <div class="milestone-thumb">
+            <img src="assets/images/milestones/construction.png" alt="Milestone 04">
+        </div>
+
+        <div class="milestone-content">
+
+            <!--
+            <span class="milestone-date">Ongoing</span>
+            <p>Active construction continues in the Bole district of Addis Ababa...</p>
+            -->
+
+            <h3>
+                Completion of the Super Structure
+            </h3>
+
+        </div>
+
+    </article>
+
+     <!-- 04 -->
+    <article class="milestone-card current fade-up" data-step="04">
+
+        <div class="milestone-thumb">
+            <img src="assets/images/milestones/construction.png" alt="Milestone 04">
+        </div>
+
+        <div class="milestone-content">
+
+            <!--
+            <span class="milestone-date">Ongoing</span>
+            <p>Active construction continues in the Bole district of Addis Ababa...</p>
+            -->
+
+            <h3>
+                Completion of the Super Structure
+            </h3>
+
+        </div>
+
+    </article>
+
 </div>
 
     </div>
