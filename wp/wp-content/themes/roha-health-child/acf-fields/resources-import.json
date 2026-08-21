@@ -1,0 +1,41 @@
+[
+  {
+    "key": "group_roha_resources_page",
+    "title": "Resources",
+    "fields": [
+      { "key": "field_roha_resources_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      { "key": "field_roha_resources_hero_tag", "label": "Tag", "name": "resources_hero_tag", "type": "text", "default_value": "Resources" },
+      { "key": "field_roha_resources_hero_heading", "label": "Heading", "name": "resources_hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_resources_hero_sub", "label": "Subtext", "name": "resources_hero_sub", "type": "textarea", "rows": 2 }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-resources.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  },
+  {
+    "key": "group_roha_resource_fields",
+    "title": "Resource File",
+    "fields": [
+      { "key": "field_roha_resource_file", "label": "File", "name": "resource_file", "type": "file", "return_format": "array", "instructions": "The download this resource links to. Until this is set, it shows as \"Pending\" on the Resources page." }
+    ],
+    "location": [
+      [ { "param": "post_type", "operator": "==", "value": "resource" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

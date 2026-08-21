@@ -247,7 +247,7 @@ h1, h2, h3, h4, h5, h6, .logo, .stat-number, .hero-slide-content h1 {
 }
 
 .hero-slide-content {
-  max-width: 750px; position:relative; z-index:2;
+  max-width: 650px; position:relative; z-index:2;
 }
 .hero-chapter {
   display: inline-flex; align-items:center; gap:14px;
@@ -525,7 +525,8 @@ h2 em {
 .chapter-break-text {}
 .chapter-break-label {
   font-family:'Poppins',sans-serif; font-size:0.95rem;
-  font-weight:700; letter-spacing:0.22em;
+  font-weight:700; 
+  /* letter-spacing:0.22em; */
   text-transform:uppercase; color:var(--text-muted);
   margin-bottom:0.6rem;
 }
@@ -694,6 +695,11 @@ h2 em {
 .news-card:hover { background:var(--roha-primary-action); border-bottom-color:var(--roha-structure); }
 .news-card:hover * { color:rgba(255,255,255,0.85) !important; }
 .news-card:hover .news-read-link { color:var(--roha-structure) !important; }
+.news-card-image {
+  aspect-ratio:4/3; border-radius:0 0 6px 64px; overflow:hidden;
+  margin:-2.2rem -2.2rem 1.4rem;
+}
+.news-card-image img { width:100%; height:100%; object-fit:cover; display:block; }
 .news-card-tag {
   font-family:'Poppins',sans-serif; font-size:0.62rem; font-weight:700;
   letter-spacing:0.2em; text-transform:uppercase;
@@ -1121,7 +1127,12 @@ footer {
 }
 
 /* Readability cards: flat white, no gradient */
-.mission-card.accent,
+.mission-card.accent{
+  background: var(--sage-light);
+  color: var(--roha-body-text);
+  border-color: rgba(0,56,84,0.10);
+}
+
 .feature-cell,
 .news-card,
 .preview-card,

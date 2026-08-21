@@ -3,7 +3,7 @@
 $pageTitle = "ESG & Sustainability — Roha Medical Campus";
 $activeNav = "esg";
 
-require 'header-home.php'; 
+require 'header-other.php'; 
 ?>
 
 <style>

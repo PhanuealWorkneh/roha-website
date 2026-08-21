@@ -1,0 +1,31 @@
+[
+  { "key": "field_roha_hospital_tab_accred", "label": "Accreditation", "type": "tab", "placement": "left" },
+  { "key": "field_roha_hospital_accred_lede", "label": "Eyebrow", "name": "hospital_accred_lede", "type": "text", "default_value": "Accreditation aspirations" },
+  { "key": "field_roha_hospital_accred_heading", "label": "Heading", "name": "hospital_accred_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+  {
+    "key": "field_roha_hospital_accred_paragraphs",
+    "label": "Body Paragraphs",
+    "name": "hospital_accred_paragraphs",
+    "type": "repeater",
+    "min": 1,
+    "max": 6,
+    "layout": "block",
+    "button_label": "Add Paragraph",
+    "sub_fields": [
+      { "key": "field_roha_hospital_accred_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 4 }
+    ]
+  },
+  {
+    "key": "field_roha_hospital_accred_images",
+    "label": "Slider Images",
+    "name": "hospital_accred_images",
+    "type": "repeater",
+    "min": 1,
+    "max": 6,
+    "layout": "block",
+    "button_label": "Add Slide",
+    "sub_fields": [
+      { "key": "field_roha_hospital_accred_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" }
+    ]
+  }
+]

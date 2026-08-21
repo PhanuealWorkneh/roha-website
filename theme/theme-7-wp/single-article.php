@@ -61,7 +61,7 @@ $articles = [
 // Set article data or fallback to default
 $article = isset($articles[$articleId]) ? $articles[$articleId] : $articles['green-buildings'];
 
-require 'header-home.php'; 
+require 'header-other.php'; 
 ?>
 
 <style>

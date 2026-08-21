@@ -18,12 +18,12 @@
         Roha Health’s Advanced Multispecialty Hospital is an integrated health facility in the heart of Addis Ababa. We are setting a new benchmark for healthcare in Africa – delivering global standards in patient care through exceptional medical expertise, world-class facilities, and a commitment to continuous improvement.  
       </p>
       <blockquote class="pull-quote fade-up">
-        "A campus that heals the patient, the community, and the planet."
+        "A hospital that heals the patient, the community, and the planet."
       </blockquote>
       <p class="mission-text-body fade-up">
        When complete, our hospital will advance healthcare in Africa by providing compassionate, accessible, and efficient care while strengthening medical expertise and creating lasting impact through innovation, mutual respect, and community investment. 
       </p>
-      <a href="#building" class="btn-primary fade-up">Discover the Campus →</a>
+      <a href="#building" class="btn-primary fade-up">Explore the hospital →</a>
     </div>
     <div class="mission-visual fade-up">
       <div class="mission-card large">

@@ -1,0 +1,82 @@
+[
+  {
+    "key": "group_roha_page_builder",
+    "title": "Page Builder",
+    "fields": [
+      {
+        "key": "field_roha_page_builder",
+        "label": "Page Builder",
+        "name": "page_builder",
+        "type": "flexible_content",
+        "instructions": "Add, reorder, and remove sections. Each section is a reusable component shared across the site — changing its design updates every page that uses it.",
+        "button_label": "Add Section",
+        "layouts": {
+          "layout_roha_pb_hero": {
+            "key": "layout_roha_pb_hero",
+            "name": "hero",
+            "label": "Hero",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pb_hero_style", "label": "Layout", "name": "hero_style", "type": "select", "choices": { "centered": "Centered", "split": "Split (text + image)" }, "default_value": "centered", "ui": 1 },
+              { "key": "field_roha_pb_hero_tag", "label": "Eyebrow / Tag", "name": "hero_tag", "type": "text", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pb_hero_image", "label": "Image", "name": "hero_image", "type": "image", "return_format": "array", "preview_size": "medium", "instructions": "Used when Layout = Split.", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pb_hero_heading", "label": "Heading", "name": "hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+              { "key": "field_roha_pb_hero_sub", "label": "Subtext", "name": "hero_sub", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pb_hero_buttons",
+                "label": "Buttons",
+                "name": "hero_buttons",
+                "type": "repeater",
+                "min": 0,
+                "max": 2,
+                "layout": "block",
+                "button_label": "Add Button",
+                "sub_fields": [
+                  { "key": "field_roha_pb_hero_button_link", "label": "Link", "name": "link", "type": "link", "return_format": "array", "wrapper": { "width": "70" } },
+                  { "key": "field_roha_pb_hero_button_style", "label": "Style", "name": "style", "type": "select", "choices": { "primary": "Primary", "secondary": "Secondary", "ghost": "Ghost" }, "default_value": "primary", "ui": 1, "wrapper": { "width": "30" } }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pb_cta": {
+            "key": "layout_roha_pb_cta",
+            "name": "cta",
+            "label": "Call to Action",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pb_cta_theme", "label": "Theme", "name": "cta_theme", "type": "select", "choices": { "dark": "Dark (navy)", "brand": "Brand (teal)", "light": "Light" }, "default_value": "dark", "ui": 1 },
+              { "key": "field_roha_pb_cta_tag", "label": "Eyebrow / Tag", "name": "cta_tag", "type": "text" },
+              { "key": "field_roha_pb_cta_heading", "label": "Heading", "name": "cta_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+              { "key": "field_roha_pb_cta_sub", "label": "Subtext", "name": "cta_sub", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pb_cta_buttons",
+                "label": "Buttons",
+                "name": "cta_buttons",
+                "type": "repeater",
+                "min": 0,
+                "max": 2,
+                "layout": "block",
+                "button_label": "Add Button",
+                "sub_fields": [
+                  { "key": "field_roha_pb_cta_button_link", "label": "Link", "name": "link", "type": "link", "return_format": "array", "wrapper": { "width": "70" } },
+                  { "key": "field_roha_pb_cta_button_style", "label": "Style", "name": "style", "type": "select", "choices": { "primary": "Primary", "secondary": "Secondary", "ghost": "Ghost" }, "default_value": "primary", "ui": 1, "wrapper": { "width": "30" } }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-builder.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

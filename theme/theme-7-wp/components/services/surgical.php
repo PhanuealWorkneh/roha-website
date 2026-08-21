@@ -1,5 +1,5 @@
 <!-- SURGICAL SPECIALTIES -->
-<section class="services-section">
+<section class="services-section services-section-soft">
     <div class="wrap">
         <div class="services-sec-top">
             <div class="services-eyebrow">Surgical Specialties</div>

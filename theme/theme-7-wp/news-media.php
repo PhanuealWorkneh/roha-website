@@ -3,7 +3,7 @@
 $pageTitle = "News & Media — Roha Medical Campus";
 $activeNav = "News";
 
-require 'header-home.php'; 
+require 'header-other.php'; 
 ?>
 
 <style>

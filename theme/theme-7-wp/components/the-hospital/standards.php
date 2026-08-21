@@ -15,9 +15,12 @@
                 <p>In late 2024, Roha earned preliminary EDGE certification for its hospital design: the first time this recognition has gone to a healthcare facility in Ethiopia.</p>
             </div>
             <div class="split-media img-pair">
-                <div class="img-ph dark" style="aspect-ratio: 1536/1097; background: none;">
-                    <img src="https://rohamedicalcampus.com/wp-content/uploads/2024/11/EDGE-certificate-1536x1097.jpg" alt="EDGE Certificate Placeholder" style="width:100%; height:100%; object-fit:cover; opacity: 0.9;">
+                <div class="img-ph dark bright img-zoomable" style="aspect-ratio: 1536/1097; background: none;" data-modal-img="https://rohamedicalcampus.com/wp-content/uploads/2024/11/EDGE-certificate-1536x1097.jpg" data-modal-caption="EDGE Certificate">
+                    <img src="https://rohamedicalcampus.com/wp-content/uploads/2024/11/EDGE-certificate-1536x1097.jpg" alt="EDGE Certificate Placeholder" style="width:100%; height:100%; object-fit:cover;">
                     <span class="cap" style="position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.5); padding: 5px;">EDGE Certificate</span>
+                    <button type="button" class="img-zoom-btn" aria-label="View full EDGE Certificate image">
+                        <i class="fa-solid fa-expand" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -84,6 +87,17 @@
     </div>
 </section>
 
+<!-- Image zoom modal -->
+<div class="img-modal-overlay" id="imgModalOverlay">
+    <div class="img-modal-inner">
+        <button type="button" class="img-modal-close" id="imgModalClose" aria-label="Close image">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <img src="" alt="" id="imgModalImage">
+        <div class="img-modal-caption" id="imgModalCaption"></div>
+    </div>
+</div>
+
 <!-- Simple script for animated stats (Odometer effect) -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
@@ -113,5 +127,53 @@ document.addEventListener("DOMContentLoaded", function() {
     }, { threshold: 0.5 });
     
     odometers.forEach(odo => observer.observe(odo));
+
+    // Image zoom modal
+    const modalOverlay = document.getElementById('imgModalOverlay');
+    const modalImage = document.getElementById('imgModalImage');
+    const modalCaption = document.getElementById('imgModalCaption');
+    const modalClose = document.getElementById('imgModalClose');
+
+    function openImgModal(src, caption, alt) {
+        modalImage.src = src;
+        modalImage.alt = alt || caption || '';
+        modalCaption.textContent = caption || '';
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeImgModal() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+        modalImage.src = '';
+    }
+
+    document.querySelectorAll('.img-zoomable').forEach(function(el) {
+        const src = el.getAttribute('data-modal-img');
+        const caption = el.getAttribute('data-modal-caption');
+        const img = el.querySelector('img');
+
+        el.addEventListener('click', function() {
+            openImgModal(src, caption, img ? img.alt : '');
+        });
+
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'Open ' + (caption || 'image') + ' in full view');
+        el.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openImgModal(src, caption, img ? img.alt : '');
+            }
+        });
+    });
+
+    modalClose.addEventListener('click', closeImgModal);
+    modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) closeImgModal();
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeImgModal();
+    });
 });
 </script>

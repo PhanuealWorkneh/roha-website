@@ -1,0 +1,117 @@
+/* ==========================================================================
+   PAGE BUILDER COMPONENTS
+   Shared, reusable sections (Hero, CTA, Buttons, ...) driven by the
+   "Page Builder" flexible content field. Classes are prefixed "rb-" so they
+   never collide with a page's own hand-built styles.
+   ========================================================================== */
+
+/* ----- shared: tag / eyebrow ----- */
+.rb-tag {
+	display: inline-flex; align-items: center; gap: 0.8rem;
+	font-family: 'Poppins', sans-serif;
+	font-size: 0.65rem; font-weight: 700;
+	letter-spacing: 0.22em; text-transform: uppercase;
+	color: var(--roha-structure);
+	margin-bottom: 1.2rem;
+}
+.rb-tag::before { content: ''; width: 2.5rem; height: 2px; background: var(--roha-structure); border-radius: 2px; }
+
+/* ----- shared: buttons ----- */
+.rb-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
+.rb-btn {
+	display: inline-flex; align-items: center; gap: 8px;
+	font-family: 'Poppins', sans-serif;
+	font-size: 0.75rem; font-weight: 700;
+	letter-spacing: 0.12em; text-transform: uppercase;
+	text-decoration: none;
+	padding: 0.85rem 1.8rem;
+	border: 2px solid transparent;
+	border-radius: 2px;
+	transition: all 0.25s ease;
+}
+.rb-btn--primary {
+	background: var(--roha-primary-action); border-color: var(--roha-primary-action); color: #fff;
+}
+.rb-btn--primary:hover { background: var(--roha-primary-action-hover); border-color: var(--roha-primary-action-hover); }
+.rb-btn--secondary {
+	background: transparent; border-color: var(--roha-primary-action); color: var(--roha-primary-action);
+}
+.rb-btn--secondary:hover { background: var(--roha-primary-action); color: #fff; }
+.rb-btn--ghost {
+	background: transparent; border-color: transparent; color: var(--roha-structure);
+	padding-left: 0; padding-right: 0;
+}
+.rb-btn--ghost:hover { color: var(--roha-primary-action); }
+
+/* ----- Hero ----- */
+.rb-hero { padding: clamp(4rem, 10vw, 7rem) clamp(2rem, 8vw, 5rem); background: var(--roha-background); }
+.rb-hero-inner { max-width: 1200px; margin: 0 auto; }
+.rb-hero h1 {
+	font-family: 'Poppins', sans-serif;
+	font-size: clamp(2.4rem, 5vw, 4.2rem);
+	font-weight: 700; line-height: 1.08; letter-spacing: -0.03em;
+	color: var(--roha-headline);
+}
+.rb-hero h1 em {
+	font-style: italic; font-family: 'Roboto Serif', serif; font-weight: 300; color: var(--roha-structure);
+}
+.rb-hero-sub {
+	font-family: 'Roboto Serif', serif;
+	font-size: 1.1rem; font-weight: 300; line-height: 1.8;
+	color: var(--roha-body-text); max-width: 640px; margin-top: 1.2rem;
+}
+
+.rb-hero--centered .rb-hero-inner { text-align: center; }
+.rb-hero--centered .rb-hero-sub { margin-left: auto; margin-right: auto; }
+.rb-hero--centered .rb-buttons { justify-content: center; }
+
+.rb-hero--split .rb-hero-inner {
+	display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center;
+}
+.rb-hero--split .rb-hero-visual { aspect-ratio: 5 / 4; overflow: hidden; border-radius: 4px; }
+.rb-hero--split .rb-hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 860px) {
+	.rb-hero--split .rb-hero-inner { grid-template-columns: 1fr; }
+	.rb-hero--split .rb-hero-visual { order: -1; }
+}
+
+/* ----- CTA ----- */
+.rb-cta { padding: clamp(3.5rem, 7vw, 5.5rem) clamp(2rem, 8vw, 5rem); text-align: center; }
+.rb-cta-inner { max-width: 760px; margin: 0 auto; }
+.rb-cta h2 {
+	font-family: 'Poppins', sans-serif;
+	font-size: clamp(1.9rem, 3.6vw, 3rem);
+	font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+}
+.rb-cta h2 em { font-style: italic; font-family: 'Roboto Serif', serif; font-weight: 300; }
+.rb-cta-sub {
+	font-family: 'Roboto Serif', serif;
+	font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+	margin-top: 1rem;
+}
+.rb-cta .rb-buttons { justify-content: center; }
+
+.rb-cta--dark { background: var(--roha-primary-action); color: #fff; }
+.rb-cta--dark h2 { color: #fff; }
+.rb-cta--dark .rb-cta-sub { color: rgba(255, 255, 255, 0.78); }
+.rb-cta--brand { background: var(--roha-structure); color: #fff; }
+.rb-cta--brand h2 { color: #fff; }
+.rb-cta--brand .rb-cta-sub { color: rgba(255, 255, 255, 0.85); }
+.rb-cta--light { background: var(--roha-section-soft); }
+.rb-cta--light h2 { color: var(--roha-headline); }
+.rb-cta--light .rb-cta-sub { color: var(--roha-body-text); }
+
+/* On dark/brand backgrounds, invert the primary/secondary button so it reads
+   against the section instead of disappearing into it. */
+.rb-cta--dark .rb-btn--primary,
+.rb-cta--brand .rb-btn--primary {
+	background: #fff; border-color: #fff; color: var(--roha-primary-action);
+}
+.rb-cta--dark .rb-btn--primary:hover,
+.rb-cta--brand .rb-btn--primary:hover { background: transparent; color: #fff; }
+.rb-cta--dark .rb-btn--secondary,
+.rb-cta--brand .rb-btn--secondary { border-color: #fff; color: #fff; }
+.rb-cta--dark .rb-btn--secondary:hover,
+.rb-cta--brand .rb-btn--secondary:hover { background: #fff; color: var(--roha-primary-action); }
+.rb-cta--dark .rb-btn--ghost,
+.rb-cta--brand .rb-btn--ghost { color: #fff; }

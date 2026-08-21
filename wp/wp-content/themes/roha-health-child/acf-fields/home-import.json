@@ -1,0 +1,200 @@
+[
+  {
+    "key": "group_roha_homepage",
+    "title": "Homepage",
+    "fields": [
+      { "key": "field_roha_home_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      {
+        "key": "field_roha_home_hero_slides",
+        "label": "Slides",
+        "name": "hero_slides",
+        "type": "repeater",
+        "instructions": "Each slide fades between the chapter badge, heading, and subtext over a full-bleed image.",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Slide",
+        "sub_fields": [
+          { "key": "field_roha_home_hero_slide_chapter_label", "label": "Chapter Label", "name": "chapter_label", "type": "text", "instructions": "Shown next to the slide number, e.g. \"Introduction\"." },
+          { "key": "field_roha_home_hero_slide_heading", "label": "Heading", "name": "heading", "type": "textarea", "rows": 3, "instructions": "Wrap the emphasized part in <em>...</em> to render it in the accent italic style." },
+          { "key": "field_roha_home_hero_slide_subtext", "label": "Subtext", "name": "subtext", "type": "text" },
+          { "key": "field_roha_home_hero_slide_image", "label": "Image", "name": "slide_image", "type": "image", "return_format": "array", "preview_size": "medium" },
+          { "key": "field_roha_home_hero_slide_show_scroll_hint", "label": "Show \"Scroll to explore\" hint", "name": "show_scroll_hint", "type": "true_false", "ui": 1, "default_value": 0, "instructions": "Typically only enabled on the first slide." }
+        ]
+      },
+
+      { "key": "field_roha_home_tab_stats", "label": "Stats", "type": "tab", "placement": "left" },
+      {
+        "key": "field_roha_home_stats_items",
+        "label": "Stats",
+        "name": "stats",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "table",
+        "button_label": "Add Stat",
+        "sub_fields": [
+          { "key": "field_roha_home_stats_target", "label": "Number", "name": "target", "type": "number", "required": 1, "instructions": "The number the counter animates up to, e.g. 300." },
+          { "key": "field_roha_home_stats_prefix", "label": "Prefix", "name": "prefix", "type": "text", "placeholder": "$" },
+          { "key": "field_roha_home_stats_suffix", "label": "Suffix", "name": "suffix", "type": "text", "placeholder": "+" },
+          { "key": "field_roha_home_stats_label", "label": "Label", "name": "label", "type": "text", "required": 1, "placeholder": "Beds" }
+        ]
+      },
+
+      { "key": "field_roha_home_tab_mission", "label": "Mission", "type": "tab", "placement": "left" },
+      { "key": "field_roha_home_mission_chapter_number", "label": "Chapter Number", "name": "mission_chapter_number", "type": "text", "default_value": "01" },
+      { "key": "field_roha_home_mission_chapter_title", "label": "Chapter Title", "name": "mission_chapter_title", "type": "text", "instructions": "Wrap part of it in <em>...</em> for the accent style, e.g. The Story <em>Begins</em>." },
+      { "key": "field_roha_home_mission_chapter_label", "label": "Chapter Label", "name": "mission_chapter_label", "type": "text" },
+      { "key": "field_roha_home_mission_eyebrow", "label": "Eyebrow", "name": "mission_eyebrow", "type": "text" },
+      { "key": "field_roha_home_mission_heading", "label": "Heading", "name": "mission_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <br> and <em>...</em>." },
+      { "key": "field_roha_home_mission_body_1", "label": "Body Text (before quote)", "name": "mission_body_text_1", "type": "textarea", "rows": 4 },
+      { "key": "field_roha_home_mission_pull_quote", "label": "Pull Quote", "name": "mission_pull_quote", "type": "textarea", "rows": 2 },
+      { "key": "field_roha_home_mission_body_2", "label": "Body Text (after quote)", "name": "mission_body_text_2", "type": "textarea", "rows": 4 },
+      { "key": "field_roha_home_mission_cta_label", "label": "CTA Label", "name": "mission_cta_label", "type": "text", "default_value": "Explore the hospital →" },
+      { "key": "field_roha_home_mission_cta_link", "label": "CTA Link", "name": "mission_cta_link", "type": "text", "instructions": "An in-page anchor (e.g. #building) or a full URL.", "default_value": "#building" },
+      { "key": "field_roha_home_mission_visual_quote", "label": "Large Card Quote", "name": "mission_visual_quote", "type": "textarea", "rows": 3 },
+      { "key": "field_roha_home_mission_visual_accent_heading", "label": "Accent Card Heading", "name": "mission_visual_accent_heading", "type": "text" },
+
+      { "key": "field_roha_home_tab_principles", "label": "Hospital Principles", "type": "tab", "placement": "left" },
+      { "key": "field_roha_home_principles_chapter_number", "label": "Chapter Number", "name": "principles_chapter_number", "type": "text", "default_value": "02" },
+      { "key": "field_roha_home_principles_chapter_title", "label": "Chapter Title", "name": "principles_chapter_title", "type": "text", "default_value": "Our Principles" },
+      { "key": "field_roha_home_principles_chapter_label", "label": "Chapter Label", "name": "principles_chapter_label", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      {
+        "key": "field_roha_home_principles_items",
+        "label": "Principles",
+        "name": "principles_items",
+        "type": "repeater",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Principle",
+        "sub_fields": [
+          { "key": "field_roha_home_principles_item_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+          { "key": "field_roha_home_principles_item_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3 }
+        ]
+      },
+
+      { "key": "field_roha_home_tab_esg", "label": "ESG & Commitment", "type": "tab", "placement": "left" },
+      { "key": "field_roha_home_esg_chapter_number", "label": "Chapter Number", "name": "esg_chapter_number", "type": "text", "default_value": "03" },
+      { "key": "field_roha_home_esg_chapter_title", "label": "Chapter Title", "name": "esg_chapter_title", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_home_esg_chapter_label", "label": "Chapter Label", "name": "esg_chapter_label", "type": "text" },
+      { "key": "field_roha_home_esg_eyebrow", "label": "Eyebrow", "name": "esg_eyebrow", "type": "text" },
+      { "key": "field_roha_home_esg_heading", "label": "Heading", "name": "esg_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <br> and <em>...</em>." },
+      { "key": "field_roha_home_esg_lead_text", "label": "Lead Text", "name": "esg_lead_text", "type": "textarea", "rows": 4 },
+      { "key": "field_roha_home_esg_forest_badge", "label": "Forest Card Badge", "name": "esg_forest_badge", "type": "text", "default_value": "EDGE" },
+      { "key": "field_roha_home_esg_forest_title", "label": "Forest Card Title", "name": "esg_forest_title", "type": "text" },
+      { "key": "field_roha_home_esg_forest_text", "label": "Forest Card Text", "name": "esg_forest_text", "type": "textarea", "rows": 4 },
+      { "key": "field_roha_home_esg_forest_link_label", "label": "Forest Card Link Label", "name": "esg_forest_link_label", "type": "text" },
+      { "key": "field_roha_home_esg_forest_link_url", "label": "Forest Card Link URL", "name": "esg_forest_link_url", "type": "url" },
+      {
+        "key": "field_roha_home_esg_pillars",
+        "label": "Pillars (Environmental / Social / Governance)",
+        "name": "esg_pillars",
+        "type": "repeater",
+        "min": 3,
+        "max": 3,
+        "layout": "block",
+        "sub_fields": [
+          { "key": "field_roha_home_esg_pillar_letter", "label": "Letter", "name": "letter", "type": "text", "maxlength": 1, "wrapper": { "width": "15" } },
+          { "key": "field_roha_home_esg_pillar_title", "label": "Title", "name": "title", "type": "text", "wrapper": { "width": "35" } },
+          { "key": "field_roha_home_esg_pillar_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3, "wrapper": { "width": "50" } }
+        ]
+      },
+
+      { "key": "field_roha_home_tab_milestones", "label": "Milestones", "type": "tab", "placement": "left" },
+      { "key": "field_roha_home_milestones_chapter_number", "label": "Chapter Number", "name": "milestones_chapter_number", "type": "text", "default_value": "04" },
+      { "key": "field_roha_home_milestones_chapter_title", "label": "Chapter Title", "name": "milestones_chapter_title", "type": "text", "default_value": "The Journey" },
+      { "key": "field_roha_home_milestones_chapter_label", "label": "Chapter Label", "name": "milestones_chapter_label", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_home_milestones_intro_text", "label": "Intro Text", "name": "milestones_intro_text", "type": "textarea", "rows": 3 },
+      {
+        "key": "field_roha_home_milestones_items",
+        "label": "Milestones",
+        "name": "milestones_items",
+        "type": "repeater",
+        "min": 1,
+        "max": 12,
+        "layout": "block",
+        "button_label": "Add Milestone",
+        "sub_fields": [
+          { "key": "field_roha_home_milestones_item_thumbnail", "label": "Thumbnail", "name": "thumbnail", "type": "image", "return_format": "array", "preview_size": "medium" },
+          { "key": "field_roha_home_milestones_item_step", "label": "Step Number", "name": "step_number", "type": "text", "placeholder": "01", "wrapper": { "width": "30" } },
+          { "key": "field_roha_home_milestones_item_title", "label": "Title", "name": "title", "type": "text", "required": 1, "wrapper": { "width": "70" } },
+          { "key": "field_roha_home_milestones_item_current", "label": "Highlight as current milestone", "name": "is_current", "type": "true_false", "ui": 1, "default_value": 0 }
+        ]
+      },
+
+      { "key": "field_roha_home_tab_news", "label": "News & Updates", "type": "tab", "placement": "left" },
+      { "key": "field_roha_home_news_chapter_number", "label": "Chapter Number", "name": "news_chapter_number", "type": "text", "default_value": "04" },
+      { "key": "field_roha_home_news_chapter_title", "label": "Chapter Title", "name": "news_chapter_title", "type": "text", "default_value": "News & Updates" },
+      { "key": "field_roha_home_news_eyebrow", "label": "Eyebrow", "name": "news_eyebrow", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_home_news_all_link_label", "label": "All-News Link Label", "name": "news_all_news_link_label", "type": "text", "default_value": "All News →" },
+      { "key": "field_roha_home_news_all_link_url", "label": "All-News Link URL", "name": "news_all_news_link_url", "type": "url" },
+      {
+        "key": "field_roha_home_news_items",
+        "label": "News Cards",
+        "name": "news_items",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add News Card",
+        "sub_fields": [
+          { "key": "field_roha_home_news_item_thumbnail", "label": "Thumbnail", "name": "thumbnail", "type": "image", "return_format": "array", "preview_size": "medium" },
+          { "key": "field_roha_home_news_item_tag", "label": "Tag", "name": "tag", "type": "text", "placeholder": "Deep Dive" },
+          { "key": "field_roha_home_news_item_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+          { "key": "field_roha_home_news_item_excerpt", "label": "Excerpt", "name": "excerpt", "type": "textarea", "rows": 3 },
+          { "key": "field_roha_home_news_item_date", "label": "Date Label", "name": "date_label", "type": "text", "placeholder": "Dec 2024", "wrapper": { "width": "50" } },
+          { "key": "field_roha_home_news_item_url", "label": "Read More URL", "name": "read_more_url", "type": "url", "wrapper": { "width": "50" } }
+        ]
+      },
+
+      { "key": "field_roha_home_tab_preview", "label": "Explore Roha Health", "type": "tab", "placement": "left" },
+      { "key": "field_roha_home_preview_heading", "label": "Heading", "name": "preview_heading", "type": "text", "default_value": "Explore Roha Health" },
+      { "key": "field_roha_home_preview_eyebrow", "label": "Eyebrow", "name": "preview_eyebrow", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_home_preview_lead_text", "label": "Lead Text", "name": "preview_lead_text", "type": "textarea", "rows": 3 },
+      {
+        "key": "field_roha_home_preview_cards",
+        "label": "Cards",
+        "name": "preview_cards",
+        "type": "repeater",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Card",
+        "sub_fields": [
+          { "key": "field_roha_home_preview_card_icon", "label": "Icon Class", "name": "icon_class", "type": "text", "instructions": "A Font Awesome class, e.g. fas fa-building." },
+          { "key": "field_roha_home_preview_card_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+          { "key": "field_roha_home_preview_card_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3 },
+          { "key": "field_roha_home_preview_card_link", "label": "Link", "name": "link", "type": "page_link", "instructions": "Pick the page this card should link to." },
+          { "key": "field_roha_home_preview_card_large", "label": "Show as large / full-width card", "name": "is_large", "type": "true_false", "ui": 1, "default_value": 0, "instructions": "Used for a single standout card, e.g. Contact Us." },
+          {
+            "key": "field_roha_home_preview_card_button_label",
+            "label": "Button Label (large card only)",
+            "name": "button_label",
+            "type": "text",
+            "conditional_logic": [
+              [ { "field": "field_roha_home_preview_card_large", "operator": "==", "value": "1" } ]
+            ]
+          }
+        ]
+      },
+
+      { "key": "field_roha_home_tab_cta", "label": "Newsletter CTA", "type": "tab", "placement": "left" },
+      { "key": "field_roha_home_cta_heading", "label": "Heading", "name": "cta_heading", "type": "text", "default_value": "Stay part of <em>the story</em>", "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_home_cta_text", "label": "Text", "name": "cta_text", "type": "textarea", "rows": 3 },
+      { "key": "field_roha_home_cta_placeholder", "label": "Email Field Placeholder", "name": "cta_form_placeholder", "type": "text", "default_value": "Your email address" },
+      { "key": "field_roha_home_cta_button_label", "label": "Button Label", "name": "cta_button_label", "type": "text", "default_value": "Subscribe" }
+    ],
+    "location": [
+      [ { "param": "page_type", "operator": "==", "value": "front_page" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

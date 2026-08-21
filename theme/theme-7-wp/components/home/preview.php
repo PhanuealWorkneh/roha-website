@@ -9,7 +9,7 @@
             <span class="section-eyebrow">Discover <em class="text-white">Every Part</em> of the Facility
             </span>
             <p class="lead mx-auto text-white">
-                A preview of everything that makes Roha Medical Campus a transformative healthcare destination. 
+                A preview of everything that makes Roha Health a transformative healthcare destination. 
             </p>
         </div>
 
@@ -17,7 +17,7 @@
 
             <!-- About Roha Health -->
             <div class="col-lg-4 col-md-6">
-                <a href="about.php" class="preview-card">
+                <a href="about-roha-health.php" class="preview-card">
                     <div class="preview-icon">
                         <i class="fas fa-building"></i>
                     </div>
@@ -31,7 +31,7 @@
 
             <!-- The Hospital -->
             <div class="col-lg-4 col-md-6">
-                <a href="hospital.php" class="preview-card">
+                <a href="the-hospital.php" class="preview-card">
                     <div class="preview-icon">
                         <i class="fas fa-hospital"></i>
                     </div>
@@ -45,7 +45,7 @@
 
             <!-- ESG & Sustainability -->
             <div class="col-lg-4 col-md-6">
-                <a href="esg.php" class="preview-card">
+                <a href="esg-sustainability.php" class="preview-card">
                     <div class="preview-icon">
                         <i class="fas fa-seedling"></i>
                     </div>
@@ -59,7 +59,7 @@
 
             <!-- Milestones & Timeline -->
             <div class="col-lg-4 col-md-6">
-                <a href="timeline.php" class="preview-card">
+                <a href="progress-milestones.php" class="preview-card">
                     <div class="preview-icon">
                         <i class="fas fa-chart-line"></i>
                     </div>
@@ -73,13 +73,13 @@
 
             <!-- News & Updates -->
             <div class="col-lg-4 col-md-6">
-                <a href="news.php" class="preview-card">
+                <a href="news-media.php" class="preview-card">
                     <div class="preview-icon">
                         <i class="fas fa-newspaper"></i>
                     </div>
-                    <h3>News & Updates</h3>
+                    <h3>News & Media</h3>
                     <p>
-                        Stay informed with project updates, announcements, and press releases.
+                        Stay informed with project updates, announcements, insights and press releases.
                     </p>
                     <span>Explore →</span>
                 </a>
@@ -87,7 +87,7 @@
 
             <!-- Contact Us (large card) -->
             <div class="col-lg-12">
-                <a href="contact.php" class="preview-card preview-card-large">
+                <a href="contact-us.php" class="preview-card preview-card-large">
                     <div>
                         <h3>Contact Us</h3>
                         <p>

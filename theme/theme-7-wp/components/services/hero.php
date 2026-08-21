@@ -11,7 +11,8 @@
             </div> -->
         </div>
         <div class="services-hero-visual">
-            <span>Comprehensive Care for Every Patient</span>
+            <img src="assets/roha-images/placeholders/ph-1x1-dark.jpg" alt="Comprehensive Care for Every Patient placeholder">
+            <span class="cap">Comprehensive Care for Every Patient</span>
         </div>
     </div>
 </header>

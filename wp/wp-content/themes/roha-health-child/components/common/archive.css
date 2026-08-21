@@ -1,0 +1,195 @@
+/* ============================================================
+   ARCHIVE / CATEGORY LISTING STYLES
+   Shared by archive.php and category.php.
+   ============================================================ */
+
+/* ---- Hero ---- */
+.archive-hero {
+    position: relative;
+    background: radial-gradient(120% 140% at 18% -10%, rgba(72, 191, 183, 0.92) 0%, rgba(0, 126, 118, 0.98) 38%, rgba(0, 56, 84, 1) 100%), linear-gradient(90deg, #48BFB7 0%, #007E76 52%, #003854 100%);
+    color: #fff;
+    overflow: hidden;
+    padding: 150px 0 64px;
+}
+
+.archive-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
+    -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
+    opacity: 0.36;
+    pointer-events: none;
+}
+
+.archive-hero-inner {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.archive-eyebrow {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.archive-eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: #F6F222;
+}
+
+.archive-hero h1 {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 500;
+    font-size: clamp(30px, 4.2vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #fff;
+    max-width: 720px;
+}
+
+.archive-hero-sub {
+    margin: 18px 0 0;
+    max-width: 640px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ---- Listing ---- */
+.archive-section {
+    padding: 60px 0 100px;
+    background: #fff;
+}
+
+.archive-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(0, 56, 84, 0.1);
+    border: 1px solid rgba(0, 56, 84, 0.1);
+}
+
+.archive-empty {
+    grid-column: 1 / -1;
+    padding: 32px;
+    background: #fff;
+    color: #566B75;
+}
+
+.archive-card {
+    background: #fff;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.3s ease;
+}
+
+.archive-card:hover {
+    background: #F7FAF9;
+}
+
+.archive-card-tag {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #007E76;
+}
+
+.archive-card-title {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.35;
+    color: #003854;
+}
+
+.archive-card p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #566B75;
+    margin: 0;
+}
+
+@media (max-width: 860px) {
+    .archive-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .archive-hero {
+        padding: 120px 0 48px;
+    }
+}
+
+@media (max-width: 560px) {
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---- Pagination ---- */
+.archive-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 48px;
+}
+
+.archive-pagination .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid rgba(0, 56, 84, 0.16);
+    border-radius: 2px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 13px;
+    color: #003854;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.archive-pagination a.page-numbers:hover {
+    background: #007E76;
+    border-color: #007E76;
+    color: #fff;
+}
+
+.archive-pagination .page-numbers.current {
+    background: #003854;
+    border-color: #003854;
+    color: #fff;
+}
+
+.archive-pagination .page-numbers.dots {
+    border-color: transparent;
+    color: #566B75;
+}

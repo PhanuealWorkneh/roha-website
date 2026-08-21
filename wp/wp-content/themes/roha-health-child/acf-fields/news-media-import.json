@@ -1,0 +1,55 @@
+[
+  {
+    "key": "group_roha_news_media",
+    "title": "News & Media",
+    "fields": [
+      { "key": "field_roha_news_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      { "key": "field_roha_news_hero_tag", "label": "Tag", "name": "news_hero_tag", "type": "text", "default_value": "News & Media" },
+      { "key": "field_roha_news_hero_heading", "label": "Heading", "name": "news_hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_news_hero_sub", "label": "Subtext", "name": "news_hero_sub", "type": "textarea", "rows": 2 },
+
+      { "key": "field_roha_news_tab_featured", "label": "Featured", "type": "tab", "placement": "left" },
+      { "key": "field_roha_news_featured_enabled", "label": "Show Featured Press Release", "name": "news_featured_enabled", "type": "true_false", "ui": 1, "default_value": 1, "instructions": "Always shows the most recent press release — there's nothing else to configure here." },
+
+      { "key": "field_roha_news_tab_archive", "label": "Archive", "type": "tab", "placement": "left" },
+      { "key": "field_roha_news_archive_eyebrow", "label": "Eyebrow", "name": "news_archive_eyebrow", "type": "text", "default_value": "Press Releases" },
+      { "key": "field_roha_news_archive_heading", "label": "Heading", "name": "news_archive_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>. The list below it is every press release, newest first." },
+
+      { "key": "field_roha_news_tab_newsletter", "label": "Newsletter", "type": "tab", "placement": "left" },
+      { "key": "field_roha_news_newsletter_eyebrow", "label": "Eyebrow", "name": "news_newsletter_eyebrow", "type": "text", "default_value": "Stay Updated" },
+      { "key": "field_roha_news_newsletter_heading", "label": "Heading", "name": "news_newsletter_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_news_newsletter_text", "label": "Text", "name": "news_newsletter_text", "type": "text" },
+      { "key": "field_roha_news_newsletter_button_label", "label": "Button Label", "name": "news_newsletter_button_label", "type": "text", "default_value": "Join" },
+      { "key": "field_roha_news_newsletter_action_url", "label": "Form Submit Endpoint", "name": "news_newsletter_action_url", "type": "url" }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-news-media.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  },
+  {
+    "key": "group_roha_press_release_fields",
+    "title": "Press Release Details",
+    "fields": [
+      { "key": "field_roha_press_dateline", "label": "Dateline", "name": "press_dateline", "type": "text", "instructions": "Optional — only shown above the body if set. Releases imported from the old site already have their dateline written into the body text, so leave this empty for those." }
+    ],
+    "location": [
+      [ { "param": "post_type", "operator": "==", "value": "press_release" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

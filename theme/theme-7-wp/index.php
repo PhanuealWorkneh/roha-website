@@ -1,4 +1,4 @@
-<?php require 'header-home-2.php'; ?>
+<?php require 'header-home.php'; ?>
 
 <?php 
 require ("./components/home/hero.php") ;

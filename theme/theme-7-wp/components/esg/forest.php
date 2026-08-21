@@ -13,18 +13,21 @@
                 <div style="display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px;">
                     <div style="flex: 0 0 100%; scroll-snap-align: center;">
                         <div class="esg-img-ph esg-img-ph-dark">
+                            <img src="assets/roha-images/RMC-Miyawaki-forest-planning.jpg" alt="Miyawaki Forest planting on campus">
                             <span>Miyawaki Forest - View 1</span>
                         </div>
                         <p style="margin-top: 8px; font-size: 0.9rem; color: var(--roha-secondary-text);">The thriving green canopy of our campus.</p>
                     </div>
                     <div style="flex: 0 0 100%; scroll-snap-align: center;">
                         <div class="esg-img-ph esg-img-ph-dark">
+                            <img src="assets/roha-images/placeholders/ph-4x3-dark.jpg" alt="Miyawaki Forest - View 2 placeholder">
                             <span>Miyawaki Forest - View 2</span>
                         </div>
                         <p style="margin-top: 8px; font-size: 0.9rem; color: var(--roha-secondary-text);">Natural sanctuaries for patient healing.</p>
                     </div>
                     <div style="flex: 0 0 100%; scroll-snap-align: center;">
                         <div class="esg-img-ph esg-img-ph-dark">
+                            <img src="assets/roha-images/placeholders/ph-16x9-dark.jpg" alt="Miyawaki Forest - View 3 placeholder">
                             <span>Miyawaki Forest - View 3</span>
                         </div>
                         <p style="margin-top: 8px; font-size: 0.9rem; color: var(--roha-secondary-text);">Over 12,000 trees planted.</p>

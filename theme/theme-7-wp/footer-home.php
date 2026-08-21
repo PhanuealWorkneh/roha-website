@@ -4,13 +4,13 @@
     <div class="footer-brand">
       <h3>Roha Advanced Multispecialty Hospital</h3>
       <p>A world-class 300-bed hospital under development in Addis Ababa, Ethiopia.</p>
-      <address>379 Cape Verde Street<br>+251 1163 93 910<br>info@rohamedicalcampus.com</address>
+      <address>379 Cape Verde Street<br>+251 1163 93 910<br>info@rohahealth.com</address>
     </div>
     <div class="footer-col">
       <h4>Explore</h4>
       <ul>
         <li><a href="about-roha-health.php">About</a></li>
-        <li><a href="the-hospital.php">Campus</a></li>
+        <li><a href="the-hospital.php">The Hospital</a></li>
         <li><a href="esg-sustainability.php">ESG</a></li>
         <li><a href="progress-milestones.php">Milestones</a></li>
       </ul>
@@ -20,11 +20,12 @@
       <ul>
         <li><a href="press-release.php">Press Releases</a></li>
         <li><a href="news-media.php">Newsroom</a></li>
+        <li><a href="careers.php">Careers</a></li>
         <li><a href="contact-us.php">Contact</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">© 2025 Roha Medical Campus. All rights reserved.</div>
+  <div class="footer-bottom">© 2025 Roha Health. All rights reserved.</div>
 </footer>
 <script>
 document.addEventListener('DOMContentLoaded', function() {

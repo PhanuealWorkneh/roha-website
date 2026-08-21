@@ -1,5 +1,5 @@
 <?php 
-require 'header-home.php'; ?>
+require 'header-other.php'; ?>
 
 <style>
 <?php require './components/services/services.css'; ?>

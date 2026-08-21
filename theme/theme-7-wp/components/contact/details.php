@@ -14,7 +14,7 @@
                     </div>
                     <div class="contact-info-item">
                         <div class="contact-info-label">Mail</div>
-                        <a href="mailto:info@rohamedicalcampus.com" class="contact-info-value">info@rohamedicalcampus.com</a>
+                        <a href="mailto:info@rohahealth.com" class="contact-info-value">info@rohahealth.com</a>
                     </div>
                 </div>
 

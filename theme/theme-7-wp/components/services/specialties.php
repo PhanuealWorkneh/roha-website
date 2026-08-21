@@ -1,5 +1,5 @@
 <!-- SPECIALIZED DEPARTMENTS -->
-<section class="services-section services-section-soft">
+<section class="services-section services-section-dark">
     <div class="wrap">
         <div class="services-sec-top">
             <div class="services-eyebrow">Specialized Departments</div>

@@ -1,4 +1,4 @@
-<?php require 'header-home.php'; ?>
+<?php require 'header-other.php'; ?>
 <style>
 <?php require './components/the-hospital/the-hospital.css'; ?>
 </style>

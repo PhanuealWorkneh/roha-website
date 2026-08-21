@@ -1,0 +1,101 @@
+/* ============================================================
+   404 PAGE STYLES
+   ============================================================ */
+
+.error-404-section {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(120% 140% at 18% -10%, rgba(72, 191, 183, 0.92) 0%, rgba(0, 126, 118, 0.98) 38%, rgba(0, 56, 84, 1) 100%), linear-gradient(90deg, #48BFB7 0%, #007E76 52%, #003854 100%);
+    color: #fff;
+    overflow: hidden;
+    padding: 150px 0 80px;
+}
+
+.error-404-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
+    -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
+    opacity: 0.36;
+    pointer-events: none;
+}
+
+.error-404-inner {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 32px;
+    text-align: center;
+}
+
+.error-404-code {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(64px, 12vw, 120px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #F6F222;
+    margin-bottom: 8px;
+}
+
+.error-404-inner h1 {
+    margin: 0 0 16px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 500;
+    font-size: clamp(24px, 3.6vw, 34px);
+    line-height: 1.2;
+    color: #fff;
+}
+
+.error-404-sub {
+    margin: 0 auto 36px;
+    max-width: 440px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.error-404-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.error-404-actions .btn-primary {
+    margin-top: 0;
+}
+
+.error-404-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    padding: 0.85rem 1.8rem;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.25s ease;
+}
+
+.error-404-link:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 640px) {
+    .error-404-section {
+        padding: 120px 0 64px;
+    }
+}

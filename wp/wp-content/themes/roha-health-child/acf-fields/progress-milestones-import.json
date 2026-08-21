@@ -1,0 +1,22 @@
+[
+  {
+    "key": "group_roha_milestone_fields",
+    "title": "Milestone Details",
+    "fields": [
+      { "key": "field_roha_milestone_date", "label": "Date / Period", "name": "milestone_date", "type": "text", "instructions": "Shown next to the milestone title. Free text, so open-ended dates work as-is — e.g. \"April 10, 2021\", \"2023\", or \"2026 · Target\".", "required": 1 },
+      { "key": "field_roha_milestone_short_title", "label": "Short Caption", "name": "milestone_short_title", "type": "text", "instructions": "Short label shown on the sticky visual panel as the visitor scrolls, e.g. \"Launch Ceremony, 2021\"." },
+      { "key": "field_roha_milestone_image", "label": "Image", "name": "milestone_image", "type": "image", "return_format": "array", "preview_size": "medium", "instructions": "Shown behind the caption on the sticky visual panel. Falls back to a colour gradient if left empty." }
+    ],
+    "location": [
+      [ { "param": "post_type", "operator": "==", "value": "milestone" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

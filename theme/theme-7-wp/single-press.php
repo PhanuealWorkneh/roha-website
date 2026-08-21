@@ -57,7 +57,7 @@ $releases = [
 // Set release data or fallback to default
 $release = isset($releases[$releaseId]) ? $releases[$releaseId] : $releases['edge-certification'];
 
-require 'header-home.php'; 
+require 'header-other.php'; 
 ?>
 
 <style>

@@ -13,18 +13,21 @@
                 <div style="display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px;">
                     <div style="flex: 0 0 100%; scroll-snap-align: center;">
                         <div class="esg-img-ph">
+                            <img src="assets/roha-images/placeholders/ph-4x3-light.jpg" alt="Community Engagement - View 1 placeholder">
                             <span>Community Engagement - View 1</span>
                         </div>
                         <p style="margin-top: 8px; font-size: 0.9rem; color: var(--roha-secondary-text);">Our team sharing career journeys with students.</p>
                     </div>
                     <div style="flex: 0 0 100%; scroll-snap-align: center;">
                         <div class="esg-img-ph">
+                            <img src="assets/roha-images/placeholders/ph-16x9-light.jpg" alt="Community Engagement - View 2 placeholder">
                             <span>Community Engagement - View 2</span>
                         </div>
                         <p style="margin-top: 8px; font-size: 0.9rem; color: var(--roha-secondary-text);">Welcoming visiting academics to our campus.</p>
                     </div>
                     <div style="flex: 0 0 100%; scroll-snap-align: center;">
                         <div class="esg-img-ph">
+                            <img src="assets/roha-images/placeholders/ph-3x4-light.jpg" alt="Community Engagement - View 3 placeholder">
                             <span>Community Engagement - View 3</span>
                         </div>
                         <p style="margin-top: 8px; font-size: 0.9rem; color: var(--roha-secondary-text);">Partnering with local organizations for health education.</p>

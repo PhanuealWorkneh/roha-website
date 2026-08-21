@@ -10,6 +10,7 @@
             </div>
             <div class="esg-split-media">
                 <div class="esg-img-ph">
+                    <img src="assets/roha-images/RMC-lean-concrete-works.jpg" alt="EDGE-Certified Building Under Construction">
                     <span>EDGE-Certified Building</span>
                 </div>
             </div>

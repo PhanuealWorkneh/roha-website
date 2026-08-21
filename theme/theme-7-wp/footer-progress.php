@@ -13,7 +13,7 @@
                 <p style="margin:0 0 14px;color:rgba(255,255,255,.7);font-size:13px;line-height:1.6;">379 Cape Verde Street, A4 Building, 6th Floor, Addis Ababa</p>
                 <div style="display:flex;flex-direction:column;gap:6px;">
                     <a href="tel:+251116393910" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:13px;">+251 1163 93 910</a>
-                    <a href="mailto:info@rohamedicalcampus.com" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:13px;">info@rohamedicalcampus.com</a>
+                    <a href="mailto:info@rohahealth.com" style="color:rgba(255,255,255,.85);text-decoration:none;font-size:13px;">info@rohahealth.com</a>
                 </div>
             </div>
             <div>

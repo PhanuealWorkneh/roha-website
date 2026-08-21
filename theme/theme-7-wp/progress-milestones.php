@@ -3,7 +3,7 @@
 $pageTitle = "Progress & Milestones — Roha Medical Campus";
 $activeNav = "progress";
 
-require 'header-home.php'; 
+require 'header-other.php'; 
 ?>
 
 <style>
@@ -554,61 +554,75 @@ require 'header-home.php';
 
 <!-- JavaScript -->
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    
-    var steps = document.querySelectorAll('.progress-step');
-    var slides = document.querySelectorAll('.progress-media-slide');
-    
-    console.log('Found ' + steps.length + ' steps and ' + slides.length + ' slides');
-    
-    if (steps.length === 0) {
-        console.warn('No steps found');
-        return;
-    }
-    
-    // Activate first step and slide by default
-    steps[0].classList.add('active');
-    if (slides.length > 0) {
-        slides[0].classList.add('active');
-    }
-    
-    // Create observer for steps
-    var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                var step = entry.target;
-                var index = parseInt(step.getAttribute('data-index'));
-                
-                console.log('Step ' + index + ' is visible');
-                
-                // Update steps
-                steps.forEach(function(s) {
-                    s.classList.remove('active');
-                });
-                step.classList.add('active');
-                
-                // Update slides
-                slides.forEach(function(s) {
-                    s.classList.remove('active');
-                });
-                if (slides[index]) {
-                    slides[index].classList.add('active');
-                    console.log('Slide ' + index + ' activated');
-                }
+(function() {
+    'use strict';
+
+    function init() {
+        var steps = document.querySelectorAll('.progress-step');
+        var slides = document.querySelectorAll('.progress-media-slide');
+
+        if (steps.length === 0) {
+            console.warn('No progress steps found');
+            return;
+        }
+
+        function updateActive(index) {
+            steps.forEach(function(s) { s.classList.remove('active'); });
+            if (steps[index]) steps[index].classList.add('active');
+
+            slides.forEach(function(s) { s.classList.remove('active'); });
+            if (slides[index]) {
+                slides[index].classList.add('active');
+            } else if (slides.length > 0) {
+                slides[0].classList.add('active');
             }
+        }
+
+        // Prefer GSAP ScrollTrigger for the sticky image scroll sync
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+
+            updateActive(0);
+
+            steps.forEach(function(step, index) {
+                ScrollTrigger.create({
+                    trigger: step,
+                    start: 'top center',
+                    end: 'bottom center',
+                    onEnter: function() { updateActive(index); },
+                    onEnterBack: function() { updateActive(index); }
+                });
+            });
+
+            setTimeout(function() { ScrollTrigger.refresh(); }, 100);
+            return;
+        }
+
+        // Fallback: plain IntersectionObserver if GSAP failed to load
+        console.warn('GSAP/ScrollTrigger not available — using IntersectionObserver fallback');
+        updateActive(0);
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    var index = parseInt(entry.target.getAttribute('data-index'), 10);
+                    updateActive(index);
+                }
+            });
+        }, {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
         });
-    }, {
-        threshold: 0.3,
-        rootMargin: '0px 0px -50px 0px'
-    });
-    
-    // Observe each step
-    steps.forEach(function(step) {
-        observer.observe(step);
-    });
-    
-    console.log('Progress page loaded - waiting for scroll');
-});
+
+        steps.forEach(function(step) { observer.observe(step); });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
 </script>
 
 <?php require 'footer-progress.php'; ?>

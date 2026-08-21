@@ -4,7 +4,7 @@
     <div class="footer-brand">
       <h3>Roha Medical Campus</h3>
       <p>An integrated health campus under development in Addis Ababa, Ethiopia — built for the continent.</p>
-      <address>379 Cape Verde Street<br>+251 1163 93 910<br>info@rohamedicalcampus.com</address>
+      <address>379 Cape Verde Street<br>+251 1163 93 910<br>info@rohahealth.com</address>
     </div>
     <div class="footer-col">
       <h4>Explore</h4>
@@ -20,11 +20,12 @@
       <ul>
         <li><a href="#">Press Releases</a></li>
         <li><a href="#">Newsroom</a></li>
+        <li><a href="careers.php">Careers</a></li>
         <li><a href="#">Contact</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">© 2025 Roha Medical Campus. All rights reserved.</div>
+  <div class="footer-bottom">© 2025 Roha Health. All rights reserved.</div>
 </footer>
 <script>
 document.addEventListener('DOMContentLoaded', function() {

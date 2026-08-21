@@ -43,7 +43,8 @@
 <link rel="stylesheet" href="assets/css/scroll-up.css" type="text/css" media="all">
 <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 <!-- Custom Roha Style CSS -->
-<link rel="stylesheet" href="assets/css/roha-custom.css?v=1.11" type="text/css" media="all">
+<link rel="stylesheet" href="assets/css/roha-custom.css?v=1.12" type="text/css" media="all">
+<!-- <link rel="stylesheet" href="./theme-5/assets/css/roha-custom.css?v=1.12" type="text/css" media="all"> -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
@@ -88,7 +89,7 @@
   <div class="sidebar-contact d-none">
     <p><i class="fas fa-map-marker-alt"></i> 379 Cape Verde Street, A4 Building, 6th Floor, Addis Ababa</p>
     <p><i class="fas fa-phone-alt"></i> +251 1163 93 910</p>
-    <p><i class="fas fa-envelope"></i> info@rohamedicalcampus.com</p>
+    <p><i class="fas fa-envelope"></i> info@rohahealth.com</p>
     <div class="social-sidebar">
       <a href="#"><i class="fab fa-twitter"></i></a>
       <a href="#"><i class="fab fa-linkedin-in"></i></a>

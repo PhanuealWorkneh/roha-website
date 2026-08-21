@@ -1,0 +1,96 @@
+[
+  {
+    "key": "group_roha_about",
+    "title": "About Roha Health",
+    "fields": [
+      { "key": "field_roha_about_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      { "key": "field_roha_about_hero_heading", "label": "Heading", "name": "about_hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed. Wrap the accent word in <span class=\"arh-hero-highlight\">...</span>, e.g. We are<br><span class=\"arh-hero-highlight\">Roha.</span>" },
+      { "key": "field_roha_about_hero_sub", "label": "Subtext", "name": "about_hero_sub", "type": "textarea", "rows": 3 },
+      { "key": "field_roha_about_hero_image", "label": "Image", "name": "about_hero_image", "type": "image", "return_format": "array", "preview_size": "medium" },
+      { "key": "field_roha_about_hero_location", "label": "Location Label", "name": "about_hero_location", "type": "text", "default_value": "Addis Ababa, Ethiopia" },
+
+      { "key": "field_roha_about_tab_health", "label": "About Roha Health", "type": "tab", "placement": "left" },
+      { "key": "field_roha_about_health_lead", "label": "Lead Text", "name": "about_health_lead", "type": "text" },
+      {
+        "key": "field_roha_about_health_paragraphs",
+        "label": "Body Paragraphs",
+        "name": "about_health_paragraphs",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Paragraph",
+        "sub_fields": [
+          { "key": "field_roha_about_health_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 4 }
+        ]
+      },
+      { "key": "field_roha_about_health_quote_text", "label": "Quote Text", "name": "about_health_quote_text", "type": "textarea", "rows": 3, "instructions": "Quotation marks are added automatically." },
+      { "key": "field_roha_about_health_quote_name", "label": "Quote Name", "name": "about_health_quote_name", "type": "text" },
+      { "key": "field_roha_about_health_quote_role", "label": "Quote Role", "name": "about_health_quote_role", "type": "text" },
+
+      { "key": "field_roha_about_tab_group", "label": "About Roha Group", "type": "tab", "placement": "left" },
+      { "key": "field_roha_about_group_lead", "label": "Lead Text", "name": "about_group_lead", "type": "text" },
+      {
+        "key": "field_roha_about_group_paragraphs",
+        "label": "Body Paragraphs",
+        "name": "about_group_paragraphs",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Paragraph",
+        "sub_fields": [
+          { "key": "field_roha_about_group_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 4 }
+        ]
+      },
+      { "key": "field_roha_about_group_quote_text", "label": "Quote Text", "name": "about_group_quote_text", "type": "textarea", "rows": 3, "instructions": "Quotation marks are added automatically." },
+      { "key": "field_roha_about_group_quote_name", "label": "Quote Name", "name": "about_group_quote_name", "type": "text" },
+      { "key": "field_roha_about_group_quote_role", "label": "Quote Role", "name": "about_group_quote_role", "type": "text" },
+
+      { "key": "field_roha_about_tab_foundation", "label": "Foundation", "type": "tab", "placement": "left" },
+      { "key": "field_roha_about_foundation_heading", "label": "Heading", "name": "about_foundation_heading", "type": "text", "default_value": "The Roha Health Foundation" },
+      { "key": "field_roha_about_foundation_lead", "label": "Lead Text", "name": "about_foundation_lead", "type": "text" },
+      { "key": "field_roha_about_foundation_desc", "label": "Description", "name": "about_foundation_desc", "type": "textarea", "rows": 4 },
+      {
+        "key": "field_roha_about_foundation_cards",
+        "label": "Focus Area Cards",
+        "name": "about_foundation_cards",
+        "type": "repeater",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Card",
+        "sub_fields": [
+          { "key": "field_roha_about_foundation_card_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+          { "key": "field_roha_about_foundation_card_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3 }
+        ]
+      },
+      {
+        "key": "field_roha_about_foundation_gallery",
+        "label": "Gallery Images",
+        "name": "about_foundation_gallery",
+        "type": "repeater",
+        "min": 1,
+        "max": 12,
+        "layout": "block",
+        "button_label": "Add Image",
+        "sub_fields": [
+          { "key": "field_roha_about_gallery_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium", "wrapper": { "width": "50" } },
+          { "key": "field_roha_about_gallery_caption", "label": "Caption", "name": "caption", "type": "text", "wrapper": { "width": "35" } },
+          { "key": "field_roha_about_gallery_dark", "label": "Dark caption style", "name": "dark", "type": "true_false", "ui": 1, "default_value": 0, "wrapper": { "width": "15" } }
+        ]
+      }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-about-roha-health.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

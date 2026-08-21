@@ -1,0 +1,178 @@
+[
+  {
+    "key": "group_roha_hospital",
+    "title": "The Hospital",
+    "fields": [
+      { "key": "field_roha_hospital_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      { "key": "field_roha_hospital_hero_tag", "label": "Tag", "name": "hospital_hero_tag", "type": "text", "default_value": "The Hospital" },
+      { "key": "field_roha_hospital_hero_heading", "label": "Heading", "name": "hospital_hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_hospital_hero_sub", "label": "Subtext", "name": "hospital_hero_sub", "type": "textarea", "rows": 2 },
+      {
+        "key": "field_roha_hospital_hero_slides",
+        "label": "Slider Images",
+        "name": "hospital_hero_slides",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Slide",
+        "sub_fields": [
+          { "key": "field_roha_hospital_hero_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" }
+        ]
+      },
+
+      { "key": "field_roha_hospital_tab_intro", "label": "Intro", "type": "tab", "placement": "left" },
+      { "key": "field_roha_hospital_intro_lede", "label": "Eyebrow", "name": "hospital_intro_lede", "type": "text", "default_value": "Introduction" },
+      { "key": "field_roha_hospital_intro_heading", "label": "Heading", "name": "hospital_intro_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      {
+        "key": "field_roha_hospital_intro_paragraphs",
+        "label": "Body Paragraphs",
+        "name": "hospital_intro_paragraphs",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Paragraph",
+        "sub_fields": [
+          { "key": "field_roha_hospital_intro_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 4 }
+        ]
+      },
+
+      { "key": "field_roha_hospital_tab_pillars", "label": "Pillars", "type": "tab", "placement": "left" },
+      { "key": "field_roha_hospital_pillars_lede", "label": "Eyebrow", "name": "hospital_pillars_lede", "type": "text", "default_value": "Design philosophy" },
+      { "key": "field_roha_hospital_pillars_heading", "label": "Heading", "name": "hospital_pillars_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      {
+        "key": "field_roha_hospital_pillars_items",
+        "label": "Pillars",
+        "name": "hospital_pillars_items",
+        "type": "repeater",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Pillar",
+        "sub_fields": [
+          { "key": "field_roha_hospital_pillar_icon", "label": "Icon Class", "name": "icon_class", "type": "text", "instructions": "A Font Awesome class, e.g. fa-solid fa-seedling.", "wrapper": { "width": "25" } },
+          { "key": "field_roha_hospital_pillar_title", "label": "Title", "name": "title", "type": "text", "required": 1, "wrapper": { "width": "75" } },
+          { "key": "field_roha_hospital_pillar_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3 }
+        ]
+      },
+
+      { "key": "field_roha_hospital_tab_standards", "label": "Standards", "type": "tab", "placement": "left" },
+      { "key": "field_roha_hospital_standards_lede", "label": "Eyebrow", "name": "hospital_standards_lede", "type": "text", "default_value": "Green hospital ecosystem" },
+      { "key": "field_roha_hospital_standards_heading", "label": "Heading", "name": "hospital_standards_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      {
+        "key": "field_roha_hospital_standards_intro_paragraphs",
+        "label": "Intro Paragraphs",
+        "name": "hospital_standards_intro_paragraphs",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Paragraph",
+        "sub_fields": [
+          { "key": "field_roha_hospital_standards_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 4 }
+        ]
+      },
+      { "key": "field_roha_hospital_standards_certificate", "label": "Certificate Image", "name": "hospital_standards_certificate_image", "type": "image", "return_format": "array", "preview_size": "medium" },
+      {
+        "key": "field_roha_hospital_standards_stats",
+        "label": "Animated Stats",
+        "name": "hospital_standards_stats",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "table",
+        "button_label": "Add Stat",
+        "sub_fields": [
+          { "key": "field_roha_hospital_standards_stat_target", "label": "Number", "name": "target", "type": "number", "required": 1, "instructions": "The number the counter animates up to, e.g. 35." },
+          { "key": "field_roha_hospital_standards_stat_suffix", "label": "Suffix", "name": "suffix", "type": "text", "default_value": "%" },
+          { "key": "field_roha_hospital_standards_stat_label", "label": "Label", "name": "label", "type": "text", "required": 1 },
+          { "key": "field_roha_hospital_standards_stat_description", "label": "Description", "name": "description", "type": "text" }
+        ]
+      },
+      {
+        "key": "field_roha_hospital_standards_features",
+        "label": "Green Features",
+        "name": "hospital_standards_features",
+        "type": "repeater",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Feature",
+        "sub_fields": [
+          { "key": "field_roha_hospital_standards_feature_icon", "label": "Icon Class", "name": "icon_class", "type": "text", "instructions": "A Font Awesome class, e.g. fa-solid fa-solar-panel.", "wrapper": { "width": "25" } },
+          { "key": "field_roha_hospital_standards_feature_title", "label": "Title", "name": "title", "type": "text", "required": 1, "wrapper": { "width": "75" } },
+          { "key": "field_roha_hospital_standards_feature_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3 }
+        ]
+      },
+
+      { "key": "field_roha_hospital_tab_medtech", "label": "Medical Technology", "type": "tab", "placement": "left" },
+      { "key": "field_roha_hospital_medtech_lede", "label": "Eyebrow", "name": "hospital_medtech_lede", "type": "text", "default_value": "Medical technology" },
+      { "key": "field_roha_hospital_medtech_heading", "label": "Heading", "name": "hospital_medtech_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_hospital_medtech_text", "label": "Body Text", "name": "hospital_medtech_text", "type": "textarea", "rows": 5 },
+      { "key": "field_roha_hospital_medtech_image", "label": "Image", "name": "hospital_medtech_image", "type": "image", "return_format": "array", "preview_size": "medium" },
+
+      { "key": "field_roha_hospital_tab_accred", "label": "Accreditation", "type": "tab", "placement": "left" },
+      { "key": "field_roha_hospital_accred_lede", "label": "Eyebrow", "name": "hospital_accred_lede", "type": "text", "default_value": "Accreditation aspirations" },
+      { "key": "field_roha_hospital_accred_heading", "label": "Heading", "name": "hospital_accred_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      {
+        "key": "field_roha_hospital_accred_paragraphs",
+        "label": "Body Paragraphs",
+        "name": "hospital_accred_paragraphs",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Paragraph",
+        "sub_fields": [
+          { "key": "field_roha_hospital_accred_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 4 }
+        ]
+      },
+      {
+        "key": "field_roha_hospital_accred_images",
+        "label": "Slider Images",
+        "name": "hospital_accred_images",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Slide",
+        "sub_fields": [
+          { "key": "field_roha_hospital_accred_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" }
+        ]
+      },
+
+      { "key": "field_roha_hospital_tab_partners", "label": "Partners", "type": "tab", "placement": "left" },
+      { "key": "field_roha_hospital_partners_lede", "label": "Eyebrow", "name": "hospital_partners_lede", "type": "text", "default_value": "Partners" },
+      { "key": "field_roha_hospital_partners_heading", "label": "Heading", "name": "hospital_partners_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      {
+        "key": "field_roha_hospital_partners_items",
+        "label": "Partner Organizations",
+        "name": "hospital_partners_items",
+        "type": "repeater",
+        "min": 1,
+        "max": 20,
+        "layout": "block",
+        "button_label": "Add Partner",
+        "sub_fields": [
+          { "key": "field_roha_hospital_partner_name", "label": "Name", "name": "name", "type": "text", "required": 1, "instructions": "Used for the logo's alt text and link label." },
+          { "key": "field_roha_hospital_partner_logo", "label": "Logo", "name": "logo", "type": "image", "return_format": "array", "preview_size": "medium" },
+          { "key": "field_roha_hospital_partner_role", "label": "Role Label", "name": "role_label", "type": "text", "placeholder": "Lead architectural consultant" },
+          { "key": "field_roha_hospital_partner_website", "label": "Website URL", "name": "website_url", "type": "url" },
+          { "key": "field_roha_hospital_partner_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3, "instructions": "Currently hidden on the page (kept for future use)." }
+        ]
+      }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-the-hospital.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]
