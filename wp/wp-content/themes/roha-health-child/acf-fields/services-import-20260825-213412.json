@@ -75,13 +75,24 @@
         "label": "Centers",
         "name": "services_centers_items",
         "type": "repeater",
-        "instructions": "Icons are fixed in code and cycle by position — only the text here is editable.",
+        "instructions": "Optional per-center icon can be uploaded below. If left empty, a built-in icon is used and icons cycle by position.",
         "min": 1,
         "max": 10,
         "layout": "block",
         "button_label": "Add Center",
         "sub_fields": [
           { "key": "field_roha_services_center_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+          {
+            "key": "field_roha_services_center_icon",
+            "label": "Icon Image",
+            "name": "icon",
+            "type": "image",
+            "instructions": "Optional. Upload a small square icon, WebP or PNG recommended (transparent background, roughly 64×64px). SVG uploads aren't allowed in the WordPress Media Library by default — export your icon as WebP/PNG before uploading. Leave empty to use the built-in icon.",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "webp,png,jpg,jpeg"
+          },
           { "key": "field_roha_services_center_lede", "label": "Lede", "name": "lede", "type": "textarea", "rows": 2 },
           {
             "key": "field_roha_services_center_bullets",

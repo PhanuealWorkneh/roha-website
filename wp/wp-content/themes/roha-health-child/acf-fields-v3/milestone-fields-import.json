@@ -1,0 +1,66 @@
+[
+  {
+    "key": "group_roha_milestone_fields",
+    "title": "Milestone Details",
+    "fields": [
+      { "key": "field_roha_milestone_tab_sections", "label": "Sections", "type": "tab", "placement": "left" },
+      {
+        "key": "field_roha_milestone_sections_order",
+        "label": "Section Order &amp; Visibility",
+        "name": "milestone_sections_order",
+        "type": "repeater",
+        "instructions": "Drag rows to reorder sections on this milestone's page. Untick Enabled to hide a section without deleting its content. \"Page Builder Components (all)\" drops in every component from the Page Components panel (Custom Fields) as one block; once you've added components there and saved the post, each one also appears here individually so you can slot a single component in anywhere among the fixed sections.",
+        "min": 0,
+        "max": 10,
+        "layout": "table",
+        "button_label": "Add Section",
+        "sub_fields": [
+          {
+            "key": "field_roha_milestone_section_key",
+            "label": "Section",
+            "name": "section",
+            "type": "select",
+            "required": 1,
+            "instructions": "Individual Page Component rows only appear here after you've added them below and saved this post once.",
+            "choices": {
+              "header": "Header",
+              "body": "Body",
+              "more": "More Milestones",
+              "builder": "Page Builder Components (all)"
+            },
+            "default_value": "header",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0
+          },
+          {
+            "key": "field_roha_milestone_section_enabled",
+            "label": "Enabled",
+            "name": "enabled",
+            "type": "true_false",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "On",
+            "ui_off_text": "Off"
+          }
+        ]
+      },
+
+      { "key": "field_roha_milestone_tab_details", "label": "Details", "type": "tab", "placement": "left" },
+      { "key": "field_roha_milestone_date", "label": "Date / Period", "name": "milestone_date", "type": "text", "instructions": "Shown next to the milestone title. Free text, so open-ended dates work as-is — e.g. \"April 10, 2021\", \"2023\", or \"2026 · Target\".", "required": 1 },
+      { "key": "field_roha_milestone_short_title", "label": "Short Caption", "name": "milestone_short_title", "type": "text", "instructions": "Short label shown on the sticky visual panel as the visitor scrolls, e.g. \"Launch Ceremony, 2021\"." },
+      { "key": "field_roha_milestone_image", "label": "Image", "name": "milestone_image", "type": "image", "return_format": "array", "preview_size": "medium", "instructions": "Shown behind the caption on the sticky visual panel. Falls back to a colour gradient if left empty." }
+    ],
+    "location": [
+      [ { "param": "post_type", "operator": "==", "value": "milestone" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

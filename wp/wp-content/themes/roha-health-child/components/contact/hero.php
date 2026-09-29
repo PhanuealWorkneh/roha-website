@@ -6,7 +6,7 @@
 
 $roha_contact_hero_tag = get_field( 'contact_hero_tag' ) ?: 'Contact Us';
 $roha_contact_hero_heading = get_field( 'contact_hero_heading' ) ?: 'Let\'s start <em>a conversation</em>';
-$roha_contact_hero_sub = get_field( 'contact_hero_sub' ) ?: 'Questions about the campus, partnerships, or press — our team in Addis Ababa is ready to help.';
+$roha_contact_hero_sub = get_field( 'contact_hero_sub' ) ?: 'Questions about the Roha Health, partnerships, or press — our team in Addis Ababa is ready to help.';
 ?>
 <!-- HERO -->
 <header class="contact-hero">

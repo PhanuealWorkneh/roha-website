@@ -11,8 +11,41 @@ define( 'ROHA_THEME_DIR', get_stylesheet_directory() );
 define( 'ROHA_THEME_URI', get_stylesheet_directory_uri() );
 
 require_once ROHA_THEME_DIR . '/inc/post-types.php';
-require_once ROHA_THEME_DIR . '/inc/gallery-media-meta-box.php';
+require_once ROHA_THEME_DIR . '/inc/gallery-fields.php';
+require_once ROHA_THEME_DIR . '/inc/vacancy-fields.php';
+require_once ROHA_THEME_DIR . '/inc/footer-fields.php';
+require_once ROHA_THEME_DIR . '/inc/form-entries.php';
+require_once ROHA_THEME_DIR . '/inc/contact-form.php';
+require_once ROHA_THEME_DIR . '/inc/newsletter-form.php';
+require_once ROHA_THEME_DIR . '/inc/career-form.php';
 require_once ROHA_THEME_DIR . '/components/builder/render.php';
+
+/**
+ * Lets each page's own "Section Order" field offer every component already
+ * added to that page's Page Builder Components (page_builder_v2) as its own
+ * choice, so a single custom component can be slotted in among the fixed
+ * sections rather than only inserting the whole block. See
+ * roha_register_page_builder_row_picker() in components/builder/render.php.
+ */
+foreach (
+	array(
+		'field_roha_services_section_key',
+		'field_roha_about_section_key',
+		'field_roha_hospital_section_key',
+		'field_roha_esgpage_section_key',
+		'field_roha_career_section_key',
+		'field_roha_contact_section_key',
+		'field_roha_resources_section_key',
+		'field_roha_news_section_key',
+		'field_roha_progress_section_key',
+		'field_roha_home_section_key',
+		'field_roha_gallery_section_key',
+		'field_roha_milestone_section_key',
+		'field_roha_resource_section_key',
+	) as $roha_section_field_key
+) {
+	roha_register_page_builder_row_picker( $roha_section_field_key );
+}
 
 /**
  * Theme setup.
@@ -188,155 +221,6 @@ function roha_page_url( $slug ) {
 }
 
 /**
- * Footer content (logo, brand copy, contact details, social links) is
- * editable from Appearance > Customize > Footer Settings instead of being
- * hardcoded in footer.php / footer-home.php / footer-progress.php. Each
- * get_theme_mod() call below falls back to the copy the footers originally
- * shipped with, so nothing changes on the front end until an admin edits it.
- */
-function roha_customize_register( $wp_customize ) {
-	$wp_customize->add_section( 'roha_footer', array(
-		'title'    => __( 'Footer Settings', 'roha' ),
-		'priority' => 160,
-	) );
-
-	// Logo.
-	$wp_customize->add_setting( 'roha_footer_logo', array(
-		'default'           => ROHA_THEME_URI . '/assets/images/roha logo-01.png',
-		'sanitize_callback' => 'esc_url_raw',
-	) );
-	$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'roha_footer_logo', array(
-		'label'   => __( 'Footer Logo', 'roha' ),
-		'section' => 'roha_footer',
-	) ) );
-
-	// Brand title + tagline (default footer).
-	$wp_customize->add_setting( 'roha_footer_brand_title', array(
-		'default'           => 'Roha Medical Campus',
-		'sanitize_callback' => 'sanitize_text_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_brand_title', array(
-		'label'   => __( 'Footer Brand Title', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'text',
-	) );
-
-	$wp_customize->add_setting( 'roha_footer_tagline', array(
-		'default'           => 'An integrated health campus under development in Addis Ababa, Ethiopia — built for the continent.',
-		'sanitize_callback' => 'sanitize_textarea_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_tagline', array(
-		'label'   => __( 'Footer Tagline', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'textarea',
-	) );
-
-	// Brand title + tagline (home footer).
-	$wp_customize->add_setting( 'roha_footer_brand_title_home', array(
-		'default'           => 'Roha Advanced Multispecialty Hospital',
-		'sanitize_callback' => 'sanitize_text_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_brand_title_home', array(
-		'label'   => __( 'Footer Brand Title (Home page)', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'text',
-	) );
-
-	$wp_customize->add_setting( 'roha_footer_tagline_home', array(
-		'default'           => 'A world-class 300-bed hospital under development in Addis Ababa, Ethiopia.',
-		'sanitize_callback' => 'sanitize_textarea_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_tagline_home', array(
-		'label'   => __( 'Footer Tagline (Home page)', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'textarea',
-	) );
-
-	// Contact details, shared by all three footers.
-	$wp_customize->add_setting( 'roha_footer_address', array(
-		'default'           => '379 Cape Verde Street',
-		'sanitize_callback' => 'sanitize_text_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_address', array(
-		'label'   => __( 'Footer Address', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'text',
-	) );
-
-	$wp_customize->add_setting( 'roha_footer_address_progress', array(
-		'default'           => '379 Cape Verde Street, A4 Building, 6th Floor, Addis Ababa',
-		'sanitize_callback' => 'sanitize_text_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_address_progress', array(
-		'label'   => __( 'Footer Address (Progress page)', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'text',
-	) );
-
-	$wp_customize->add_setting( 'roha_footer_phone', array(
-		'default'           => '+251 1163 93 910',
-		'sanitize_callback' => 'sanitize_text_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_phone', array(
-		'label'   => __( 'Footer Phone', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'text',
-	) );
-
-	$wp_customize->add_setting( 'roha_footer_email', array(
-		'default'           => 'info@rohahealth.com',
-		'sanitize_callback' => 'sanitize_email',
-	) );
-	$wp_customize->add_control( 'roha_footer_email', array(
-		'label'   => __( 'Footer Email', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'text',
-	) );
-
-	// Copyright name, kept distinct per footer since they currently differ.
-	$wp_customize->add_setting( 'roha_footer_copyright', array(
-		'default'           => 'Roha Health',
-		'sanitize_callback' => 'sanitize_text_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_copyright', array(
-		'label'   => __( 'Footer Copyright Name', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'text',
-	) );
-
-	$wp_customize->add_setting( 'roha_footer_copyright_progress', array(
-		'default'           => 'Roha Medical Campus',
-		'sanitize_callback' => 'sanitize_text_field',
-	) );
-	$wp_customize->add_control( 'roha_footer_copyright_progress', array(
-		'label'   => __( 'Footer Copyright Name (Progress page)', 'roha' ),
-		'section' => 'roha_footer',
-		'type'    => 'text',
-	) );
-
-	// Social links, used by the progress page footer.
-	$social_networks = array(
-		'linkedin'  => 'LinkedIn',
-		'twitter'   => 'X (Twitter)',
-		'instagram' => 'Instagram',
-		'facebook'  => 'Facebook',
-	);
-	foreach ( $social_networks as $key => $label ) {
-		$setting_id = 'roha_footer_social_' . $key;
-		$wp_customize->add_setting( $setting_id, array(
-			'default'           => '',
-			'sanitize_callback' => 'esc_url_raw',
-		) );
-		$wp_customize->add_control( $setting_id, array(
-			'label'   => sprintf( __( 'Footer %s URL', 'roha' ), $label ),
-			'section' => 'roha_footer',
-			'type'    => 'url',
-		) );
-	}
-}
-add_action( 'customize_register', 'roha_customize_register' );
-
-/**
  * The theme's "Homepage" ACF field group (Hero, Stats, Mission, etc. as
  * tabs) is a database field group targeting the front page, imported from
  * acf-fields/import.json via Custom Fields > Tools > Import. It isn't
@@ -345,9 +229,32 @@ add_action( 'customize_register', 'roha_customize_register' );
 
 /**
  * The "Page Builder" ACF field group (flexible content: Hero, CTA, ...) is
- * imported the same way, from acf-fields/page-builder-import.json. It
+ * imported the same way, from acf-fields/page-builder-import-20260820-190510.json. It
  * targets the "Page Builder" page template (page-builder.php); rendering is
  * roha_render_page_builder() in components/builder/render.php.
+ */
+
+/**
+ * The "Page Builder Components" (v2) ACF field group is imported the same
+ * way, from acf-fields/page-builder-v2-import-20260906-000000.json. It's a
+ * second, larger flexible content field ("page_builder_v2") with ~18
+ * component layouts (Hero, CTA, Rich Text, Quote, Split Content + Media,
+ * Feature Grid, Stats, Tag Cloud, Logo Grid, Image Gallery/Slider, Photo
+ * Mosaic, Document List, Card Grid, Team Grid, Contact Block, FAQ, Tabs,
+ * Newsletter). Unlike the v1 group above, it targets any Page using the
+ * Default template or the Page Builder template — so any regular Page gets
+ * this component library as an optional, appendable section, without
+ * showing up (and doing nothing) on the specialty page templates like
+ * page-about-roha-health.php. Rendered the same way, via
+ * roha_render_page_builder( 'page_builder_v2' ) — see page.php and
+ * page-builder.php.
+ */
+
+/**
+ * The "Gallery" ACF field group (Hero tab) is imported the same way, from
+ * acf-fields/gallery-import-20260825-194522.json. It targets the "Gallery" page template
+ * (page-gallery.php) — select that template under Page Attributes on the
+ * Gallery page for the fields to appear there.
  */
 
 /**
@@ -431,4 +338,203 @@ add_action( 'init', 'roha_maybe_flush_news_rewrite_rules', 30 );
 function roha_hide_default_posts_menu() {
 	remove_menu_page( 'edit.php' );
 }
+// Temporarily disabled while migrating old "post" entries to News/Press
+// Release — re-enable this line once the migration is done.
 add_action( 'admin_menu', 'roha_hide_default_posts_menu' );
+
+
+
+
+// Only User IDs 1 and 5 can see the ACF admin section
+add_filter('acf/settings/show_admin', function($show) {
+
+    $allowed_users = [1, 3];
+
+    if (!in_array(get_current_user_id(), $allowed_users, true)) {
+        return false;
+    }
+
+    return $show;
+}, 999);
+
+/**
+ * Only User IDs 1 and 5 have unrestricted admin access.
+ */
+function roha_is_restricted_admin_user() {
+
+    $allowed_users = [1, 3];
+
+    return ! in_array(
+        get_current_user_id(),
+        $allowed_users,
+        true
+    );
+}
+
+
+/**
+ * Hide restricted admin menu items.
+ */
+add_action('admin_menu', function() {
+
+    if (!roha_is_restricted_admin_user()) {
+        return;
+    }
+
+    /*
+     * APPEARANCE
+     * Keep Appearance itself visible.
+     * Only allow:
+     * - Menus
+     * - Customize
+     */
+
+    // Hide Themes
+    remove_submenu_page('themes.php', 'themes.php');
+
+    // Hide Widgets
+    remove_submenu_page('themes.php', 'widgets.php');
+
+    // Hide Theme File Editor
+    remove_submenu_page('themes.php', 'theme-editor.php');
+
+    // Hide Site Editor, if available
+    remove_submenu_page('themes.php', 'site-editor.php');
+
+    // Hide additional theme-related pages if registered
+    remove_submenu_page('themes.php', 'theme-install.php');
+
+
+
+    /*
+     * OTHER RESTRICTED SECTIONS
+     */
+
+    // Plugins
+    remove_menu_page('plugins.php');
+
+    // Settings
+    remove_menu_page('options-general.php');
+
+    // Tools
+    remove_menu_page('tools.php');
+
+    // Comments
+    remove_menu_page('edit-comments.php');
+
+    // Dashboard > Updates
+    remove_submenu_page('index.php', 'update-core.php');
+
+}, 999);
+
+
+/**
+ * Block direct URL access.
+ */
+add_action('admin_init', function() {
+
+    if (!roha_is_restricted_admin_user()) {
+        return;
+    }
+
+    global $pagenow;
+
+
+    /**
+     * Special handling for Appearance > Themes.
+     *
+     * themes.php is also the parent URL for Appearance,
+     * so instead of blocking it completely,
+     * redirect restricted users to Menus.
+     */
+    if ($pagenow === 'themes.php') {
+
+        wp_safe_redirect(admin_url('nav-menus.php'));
+        exit;
+    }
+
+
+    /**
+     * Block Appearance pages except:
+     *
+     * nav-menus.php
+     * customize.php
+     */
+    $blocked_appearance_pages = [
+        'widgets.php',
+        'theme-install.php',
+        'theme-editor.php',
+        'site-editor.php',
+    ];
+
+    if (in_array($pagenow, $blocked_appearance_pages, true)) {
+
+        wp_safe_redirect(admin_url('nav-menus.php'));
+        exit;
+    }
+
+
+    /**
+     * Block all other restricted admin pages.
+     */
+    $blocked_pages = [
+
+        // Plugins
+        'plugins.php',
+        'plugin-install.php',
+        'plugin-editor.php',
+
+        // Settings
+        'options-general.php',
+        'options-writing.php',
+        'options-reading.php',
+        'options-discussion.php',
+        'options-media.php',
+        'options-permalink.php',
+        'options-privacy.php',
+
+        // Tools
+        'tools.php',
+        'import.php',
+        'export.php',
+        'site-health.php',
+        'export-personal-data.php',
+        'erase-personal-data.php',
+
+        // Comments
+        'edit-comments.php',
+        'comment.php',
+
+        // Updates
+        'update-core.php',
+        'update.php',
+    ];
+
+    if (in_array($pagenow, $blocked_pages, true)) {
+
+        wp_safe_redirect(admin_url());
+        exit;
+    }
+
+}, 999);
+
+
+/**
+ * Force the classic editor everywhere except News, Press Releases, and
+ * Milestones. Pages are built from the "Page Builder" ACF flexible content
+ * fields (see components/builder/render.php), and Job Vacancies, Gallery
+ * Items, and Resources are all driven by their own ACF fields / plain title,
+ * so the block editor's content area isn't used on any of them and would
+ * only invite content to be added where the theme never renders it.
+ */
+add_filter( 'use_block_editor_for_post_type', function( $use_block_editor, $post_type ) {
+
+    $block_editor_post_types = array( 'news', 'press_release', 'milestone' );
+
+    if ( ! in_array( $post_type, $block_editor_post_types, true ) ) {
+        return false;
+    }
+
+    return $use_block_editor;
+
+}, 10, 2 );

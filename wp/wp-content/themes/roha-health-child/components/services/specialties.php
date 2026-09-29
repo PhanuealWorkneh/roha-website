@@ -34,8 +34,8 @@ if ( ! $roha_services_specialties_tags ) {
 <section class="services-section services-section-dark">
     <div class="wrap">
         <div class="services-sec-top">
-            <div class="services-eyebrow"><?php echo esc_html( $roha_services_specialties_eyebrow ); ?></div>
-            <h2 class="services-h2"><?php echo esc_html( $roha_services_specialties_heading ); ?></h2>
+            <h2 class="services-h2"><?php echo wp_kses_post( $roha_services_specialties_eyebrow ); ?></h2>
+            <div class="services-eyebrow"><?php echo esc_html( $roha_services_specialties_heading ); ?></div>
             <p class="services-sec-desc"><?php echo esc_html( $roha_services_specialties_desc ); ?></p>
         </div>
         <div class="services-tag-grid">

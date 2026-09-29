@@ -29,15 +29,15 @@ if ( ! $roha_esgpage_community_gallery ) {
     <div class="esg-wrap">
         <div class="esg-split-grid">
             <div class="esg-split-text">
-                <div class="esg-eyebrow"><?php echo esc_html( $roha_esgpage_community_eyebrow ); ?></div>
-                <h2><?php echo wp_kses_post( $roha_esgpage_community_heading ); ?></h2>
+                <h2><?php echo wp_kses_post( $roha_esgpage_community_eyebrow ); ?></h2>
+                <div class="esg-eyebrow"><?php echo wp_kses_post( $roha_esgpage_community_heading ); ?></div>
                 <?php foreach ( $roha_esgpage_community_paragraphs as $roha_paragraph ) : ?>
                 <p><?php echo esc_html( $roha_paragraph['text'] ); ?></p>
                 <?php endforeach; ?>
             </div>
             <div class="esg-split-media">
                 <!-- Native CSS Carousel -->
-                <div style="display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px;">
+                <div id="communityCarouselTrack" class="esg-carousel-track" style="display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px;">
                     <?php foreach ( $roha_esgpage_community_gallery as $roha_slide ) :
                         $roha_slide_image_url = ! empty( $roha_slide['image']['url'] ) ? $roha_slide['image']['url'] : '';
                         ?>
@@ -52,7 +52,80 @@ if ( ! $roha_esgpage_community_gallery ) {
                     </div>
                     <?php endforeach; ?>
                 </div>
+                <?php if ( count( $roha_esgpage_community_gallery ) > 1 ) : ?>
+                <div class="esg-carousel-dots" id="communityCarouselDots">
+                    <?php foreach ( $roha_esgpage_community_gallery as $roha_dot_index => $roha_dot ) : ?>
+                    <button type="button" class="esg-carousel-dot<?php echo 0 === $roha_dot_index ? ' active' : ''; ?>" aria-label="<?php echo esc_attr( sprintf( 'Go to slide %d', $roha_dot_index + 1 ) ); ?>" data-slide-index="<?php echo esc_attr( $roha_dot_index ); ?>"></button>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
             </div>
         </div>
     </div>
 </section>
+
+<?php if ( count( $roha_esgpage_community_gallery ) > 1 ) : ?>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const track = document.getElementById('communityCarouselTrack');
+    if (!track) return;
+    const slides = track.children;
+    if (slides.length < 2) return;
+
+    const dotsWrap = document.getElementById('communityCarouselDots');
+    const dots = dotsWrap ? dotsWrap.querySelectorAll('.esg-carousel-dot') : [];
+
+    const intervalMs = 2000;
+    let current = 0;
+    let autoplay;
+
+    function updateDots() {
+        dots.forEach(function( dot, index ) {
+            dot.classList.toggle('active', index === current);
+        });
+    }
+
+    function goToSlide(index) {
+        current = ( index + slides.length ) % slides.length;
+        track.scrollTo({ left: current * track.clientWidth, behavior: 'smooth' });
+        updateDots();
+    }
+
+    function stopAutoplay() {
+        clearInterval(autoplay);
+    }
+
+    function startAutoplay() {
+        stopAutoplay();
+        autoplay = setInterval(function() {
+            goToSlide(current + 1);
+        }, intervalMs);
+    }
+
+    function syncCurrentFromScroll() {
+        current = Math.round(track.scrollLeft / track.clientWidth);
+        updateDots();
+    }
+
+    track.addEventListener('mouseenter', stopAutoplay);
+    track.addEventListener('touchstart', stopAutoplay, { passive: true });
+    track.addEventListener('mouseleave', function() {
+        syncCurrentFromScroll();
+        startAutoplay();
+    });
+    track.addEventListener('touchend', function() {
+        syncCurrentFromScroll();
+        startAutoplay();
+    });
+
+    dots.forEach(function( dot, index ) {
+        dot.addEventListener('click', function() {
+            goToSlide(index);
+            startAutoplay();
+        });
+    });
+
+    startAutoplay();
+});
+</script>
+<?php endif; ?>

@@ -970,12 +970,12 @@
   <h2 class="fade-up">Everything needed<br>for <em>complete</em> healing</h2>
   <p class="lead fade-up">Six pillars — built together, working together — so that no one ever has to leave Ethiopia to receive the care they deserve.</p>
   <div class="features-grid">
-    <div class="feature-cell fade-up"><div class="feature-icon">🏥</div><h3>Advanced Multispecialty Hospital</h3><p>A 350-bed hospital with 12 centers of excellence spanning cardiology, oncology, orthopedics, pediatrics, and more.</p></div>
-    <div class="feature-cell fade-up fade-up-delay-1"><div class="feature-icon">🎓</div><h3>World-Class Medical School</h3><p>Training the next generation of African healthcare leaders — physicians, nurses, and specialists who will serve this continent.</p></div>
-    <div class="feature-cell fade-up fade-up-delay-2"><div class="feature-icon">🔬</div><h3>Research &amp; Innovation Hub</h3><p>Dedicated facilities for medical research relevant to African health challenges, from infectious disease to maternal care.</p></div>
-    <div class="feature-cell fade-up"><div class="feature-icon">🌳</div><h3>Urban Healing Forest</h3><p>12,000 native trees planted using the Miyawaki method — creating a living, breathing green lung at the heart of the campus.</p></div>
-    <div class="feature-cell fade-up fade-up-delay-1"><div class="feature-icon">♻️</div><h3>Sustainable Infrastructure</h3><p>Advanced waste management, rainwater harvesting, and clean technology systems designed to achieve net-zero emissions.</p></div>
-    <div class="feature-cell fade-up fade-up-delay-2"><div class="feature-icon">💡</div><h3>Technology-Driven Care</h3><p>Digital tools, electronic health records, and world-class medical equipment — care that is connected and future-ready.</p></div>
+    <div class="feature-cell fade-up"><div class="feature-icon"><i class="fas fa-building"></i></div><h3>Advanced Multispecialty Hospital</h3><p>A 350-bed hospital with 12 centers of excellence spanning cardiology, oncology, orthopedics, pediatrics, and more.</p></div>
+    <div class="feature-cell fade-up fade-up-delay-1"><div class="feature-icon"><i class="fas fa-graduation-cap"></i></div><h3>World-Class Medical School</h3><p>Training the next generation of African healthcare leaders — physicians, nurses, and specialists who will serve this continent.</p></div>
+    <div class="feature-cell fade-up fade-up-delay-2"><div class="feature-icon"><i class="fas fa-microscope"></i></div><h3>Research &amp; Innovation Hub</h3><p>Dedicated facilities for medical research relevant to African health challenges, from infectious disease to maternal care.</p></div>
+    <div class="feature-cell fade-up"><div class="feature-icon"><i class="fas fa-tree"></i></div><h3>Urban Healing Forest</h3><p>12,000 native trees planted using the Miyawaki method — creating a living, breathing green lung at the heart of the campus.</p></div>
+    <div class="feature-cell fade-up fade-up-delay-1"><div class="feature-icon"><i class="fas fa-recycle"></i></div><h3>Sustainable Infrastructure</h3><p>Advanced waste management, rainwater harvesting, and clean technology systems designed to achieve net-zero emissions.</p></div>
+    <div class="feature-cell fade-up fade-up-delay-2"><div class="feature-icon"><i class="fas fa-lightbulb"></i></div><h3>Technology-Driven Care</h3><p>Digital tools, electronic health records, and world-class medical equipment — care that is connected and future-ready.</p></div>
   </div>
 </section>
 

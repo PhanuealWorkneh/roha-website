@@ -48,7 +48,7 @@ $roha_hero_total = count( $roha_hero_slides );
       <?php foreach ( $roha_hero_slides as $roha_hero_index => $roha_slide ) :
         $roha_image_url = ! empty( $roha_slide['slide_image']['url'] ) ? $roha_slide['slide_image']['url'] : '';
         ?>
-      <div class="h-hero-slide slide-bg-<?php echo (int) $roha_hero_index; ?><?php echo 0 === $roha_hero_index ? ' active' : ''; ?>" data-index="<?php echo (int) $roha_hero_index; ?>">
+      <div class="h-hero-slide slide-bg-<?php echo (int) $roha_hero_index; ?><?php echo 0 === $roha_hero_index ? ' active' : ''; ?>" data-index="<?php echo (int) $roha_hero_index; ?>" data-label="<?php echo esc_attr( $roha_slide['chapter_label'] ); ?>">
         <div class="hero-slide-content">
           <div class="hero-chapter hero-s-in">
             <span class="hero-chapter-line"></span>

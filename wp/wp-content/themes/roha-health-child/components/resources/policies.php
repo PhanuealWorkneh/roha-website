@@ -70,11 +70,12 @@ foreach ( $roha_resource_categories as $roha_category ) :
 endforeach;
 
 if ( ! $roha_resource_total ) :
+	$roha_resources_placeholder_text = get_field( 'resources_placeholder_text' ) ?: "All downloads on this page are placeholders — add resources from the Resources menu in wp-admin and they'll appear here, grouped by category.";
 	?>
 <section class="resources-section resources-policies">
     <div class="resources-wrap">
         <div class="resources-placeholder">
-            <p>All downloads on this page are placeholders — add resources from the Resources menu in wp-admin and they'll appear here, grouped by category.</p>
+            <p><?php echo esc_html( $roha_resources_placeholder_text ); ?></p>
         </div>
     </div>
 </section>

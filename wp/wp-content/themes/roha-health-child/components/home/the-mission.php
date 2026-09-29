@@ -16,6 +16,8 @@ $roha_mission_defaults = array(
 	'cta_label'              => 'Explore the hospital →',
 	'cta_link'               => '#building',
 	'visual_quote'           => "Bringing global standards of medicine to Addis Ababa, rooted in a deep understanding of our community's needs",
+	'visual_quote_name'      => '',
+	'visual_quote_role'      => '',
 	'visual_accent_heading'  => '3 International accreditations targeted at opening',
 );
 
@@ -33,6 +35,8 @@ $roha_mission = wp_parse_args(
 			'cta_label'             => get_field( 'mission_cta_label' ),
 			'cta_link'              => get_field( 'mission_cta_link' ),
 			'visual_quote'          => get_field( 'mission_visual_quote' ),
+			'visual_quote_name'     => get_field( 'mission_visual_quote_name' ),
+			'visual_quote_role'     => get_field( 'mission_visual_quote_role' ),
 			'visual_accent_heading' => get_field( 'mission_visual_accent_heading' ),
 		)
 	),
@@ -61,9 +65,17 @@ $roha_mission = wp_parse_args(
     </div>
     <div class="mission-visual fade-up">
       <div class="mission-card large">
-        <blockquote>"<?php echo esc_html( $roha_mission['visual_quote'] ); ?>"</blockquote>
+        <div>
+          <blockquote>"<?php echo esc_html( $roha_mission['visual_quote'] ); ?>"</blockquote>
+          <?php if ( $roha_mission['visual_quote_name'] || $roha_mission['visual_quote_role'] ) : ?>
+            <div class="mission-quote-attribution">
+              <?php if ( $roha_mission['visual_quote_name'] ) : ?><span class="mission-quote-name text-yellow"><?php echo esc_html( $roha_mission['visual_quote_name'] ); ?></span><?php endif; ?>
+              <?php if ( $roha_mission['visual_quote_role'] ) : ?><span class="mission-quote-role"><?php echo esc_html( $roha_mission['visual_quote_role'] ); ?></span><?php endif; ?>
+            </div>
+          <?php endif; ?>
+        </div>
       </div>
-      <div class="mission-card accent">
+      <div class="mission-card accent d-none">
         <h4><?php echo esc_html( $roha_mission['visual_accent_heading'] ); ?></h4>
       </div>
     </div>

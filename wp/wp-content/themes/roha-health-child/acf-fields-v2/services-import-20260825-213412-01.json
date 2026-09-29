@@ -1,0 +1,169 @@
+[
+  {
+    "key": "group_roha_services",
+    "title": "Services",
+    "fields": [
+      { "key": "field_roha_services_tab_sections", "label": "Sections", "type": "tab", "placement": "left" },
+      {
+        "key": "field_roha_services_sections_order",
+        "label": "Section Order &amp; Visibility",
+        "name": "services_sections_order",
+        "type": "repeater",
+        "instructions": "Drag rows to reorder sections on the page. Untick Enabled to hide a section without deleting its content. \"Page Builder Components\" renders whatever's added under the Page Components panel below (Custom Fields) at that position in the order — add it once, wherever in the sequence you want your custom components to appear.",
+        "min": 0,
+        "max": 10,
+        "layout": "table",
+        "button_label": "Add Section",
+        "sub_fields": [
+          {
+            "key": "field_roha_services_section_key",
+            "label": "Section",
+            "name": "section",
+            "type": "select",
+            "required": 1,
+            "choices": {
+              "hero": "Hero",
+              "centers": "Centers of Excellence",
+              "specialties": "Specialized Departments",
+              "surgical": "Surgical Specialties",
+              "cta": "CTA Banner",
+              "builder": "Page Builder Components"
+            },
+            "default_value": "hero",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0
+          },
+          {
+            "key": "field_roha_services_section_enabled",
+            "label": "Enabled",
+            "name": "enabled",
+            "type": "true_false",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "On",
+            "ui_off_text": "Off"
+          }
+        ]
+      },
+
+      { "key": "field_roha_services_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      { "key": "field_roha_services_hero_eyebrow", "label": "Eyebrow", "name": "services_hero_eyebrow", "type": "text", "default_value": "Services" },
+      { "key": "field_roha_services_hero_heading", "label": "Heading", "name": "services_hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_services_hero_lede", "label": "Lede", "name": "services_hero_lede", "type": "textarea", "rows": 3 },
+      {
+        "key": "field_roha_services_hero_slides",
+        "label": "Visual Slider",
+        "name": "services_hero_slides",
+        "type": "repeater",
+        "instructions": "Images shown in the hero visual, auto-rotating in order.",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Slide",
+        "sub_fields": [
+          { "key": "field_roha_services_hero_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" },
+          { "key": "field_roha_services_hero_slide_caption", "label": "Caption", "name": "caption", "type": "text", "default_value": "Comprehensive Care for Every Patient" }
+        ]
+      },
+
+      { "key": "field_roha_services_tab_centers", "label": "Centers", "type": "tab", "placement": "left" },
+      { "key": "field_roha_services_centers_eyebrow", "label": "Eyebrow", "name": "services_centers_eyebrow", "type": "text", "default_value": "Centers of Excellence" },
+      { "key": "field_roha_services_centers_heading", "label": "Heading", "name": "services_centers_heading", "type": "text" },
+      { "key": "field_roha_services_centers_desc", "label": "Description", "name": "services_centers_desc", "type": "textarea", "rows": 3 },
+      {
+        "key": "field_roha_services_centers_items",
+        "label": "Centers",
+        "name": "services_centers_items",
+        "type": "repeater",
+        "instructions": "Optional per-center icon can be uploaded below. If left empty, a built-in icon is used and icons cycle by position.",
+        "min": 1,
+        "max": 10,
+        "layout": "block",
+        "button_label": "Add Center",
+        "sub_fields": [
+          { "key": "field_roha_services_center_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+          {
+            "key": "field_roha_services_center_icon",
+            "label": "Icon Image",
+            "name": "icon",
+            "type": "image",
+            "instructions": "Optional. Upload a small square icon, WebP or PNG recommended (transparent background, roughly 64×64px). SVG uploads aren't allowed in the WordPress Media Library by default — export your icon as WebP/PNG before uploading. Leave empty to use the built-in icon.",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "webp,png,jpg,jpeg"
+          },
+          { "key": "field_roha_services_center_lede", "label": "Lede", "name": "lede", "type": "textarea", "rows": 2 },
+          {
+            "key": "field_roha_services_center_bullets",
+            "label": "Bullets",
+            "name": "bullets",
+            "type": "repeater",
+            "min": 0,
+            "max": 8,
+            "layout": "table",
+            "button_label": "Add Bullet",
+            "sub_fields": [
+              { "key": "field_roha_services_center_bullet_text", "label": "Text", "name": "text", "type": "text" }
+            ]
+          }
+        ]
+      },
+
+      { "key": "field_roha_services_tab_specialties", "label": "Specialties", "type": "tab", "placement": "left" },
+      { "key": "field_roha_services_specialties_eyebrow", "label": "Eyebrow", "name": "services_specialties_eyebrow", "type": "text", "default_value": "Specialized Departments" },
+      { "key": "field_roha_services_specialties_heading", "label": "Heading", "name": "services_specialties_heading", "type": "text" },
+      { "key": "field_roha_services_specialties_desc", "label": "Description", "name": "services_specialties_desc", "type": "textarea", "rows": 3 },
+      {
+        "key": "field_roha_services_specialties_tags",
+        "label": "Department Tags",
+        "name": "services_specialties_tags",
+        "type": "repeater",
+        "min": 1,
+        "max": 80,
+        "layout": "table",
+        "button_label": "Add Department",
+        "sub_fields": [
+          { "key": "field_roha_services_specialty_tag_label", "label": "Label", "name": "label", "type": "text", "required": 1 }
+        ]
+      },
+
+      { "key": "field_roha_services_tab_surgical", "label": "Surgical", "type": "tab", "placement": "left" },
+      { "key": "field_roha_services_surgical_eyebrow", "label": "Eyebrow", "name": "services_surgical_eyebrow", "type": "text", "default_value": "Surgical Specialties" },
+      { "key": "field_roha_services_surgical_heading", "label": "Heading", "name": "services_surgical_heading", "type": "text" },
+      { "key": "field_roha_services_surgical_desc", "label": "Description", "name": "services_surgical_desc", "type": "textarea", "rows": 3 },
+      {
+        "key": "field_roha_services_surgical_tags",
+        "label": "Surgical Specialty Tags",
+        "name": "services_surgical_tags",
+        "type": "repeater",
+        "min": 1,
+        "max": 60,
+        "layout": "table",
+        "button_label": "Add Specialty",
+        "sub_fields": [
+          { "key": "field_roha_services_surgical_tag_label", "label": "Label", "name": "label", "type": "text", "required": 1 }
+        ]
+      },
+
+      { "key": "field_roha_services_tab_cta", "label": "CTA", "type": "tab", "placement": "left" },
+      { "key": "field_roha_services_cta_eyebrow", "label": "Eyebrow", "name": "services_cta_eyebrow", "type": "text", "default_value": "Get in touch" },
+      { "key": "field_roha_services_cta_heading", "label": "Heading", "name": "services_cta_heading", "type": "text" },
+      { "key": "field_roha_services_cta_desc", "label": "Description", "name": "services_cta_desc", "type": "textarea", "rows": 2 },
+      { "key": "field_roha_services_cta_button_label", "label": "Button Label", "name": "services_cta_button_label", "type": "text", "default_value": "Book an Appointment" },
+      { "key": "field_roha_services_cta_button_url", "label": "Button URL", "name": "services_cta_button_url", "type": "url" }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-services.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

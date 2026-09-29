@@ -658,7 +658,12 @@
     gap: 16px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 12px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.arh-gallery-scroll::-webkit-scrollbar {
+    display: none;
 }
 
 .arh-gallery-item {
@@ -734,4 +739,34 @@
     font-size: 12.5px;
     font-style: italic;
     color: #566B75;
+}
+
+/* ---- Gallery Dots ---- */
+.arh-gallery-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.arh-gallery-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: background 0.25s ease, width 0.25s ease;
+}
+
+.arh-gallery-dot:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.arh-gallery-dot.active {
+    width: 22px;
+    border-radius: 4px;
+    background: #fff;
 }

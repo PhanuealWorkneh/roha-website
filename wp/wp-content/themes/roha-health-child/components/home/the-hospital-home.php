@@ -57,9 +57,9 @@ $roha_fade_delays = array( '', ' fade-up-delay-1', ' fade-up-delay-2' );
     <?php foreach ( $roha_principles as $roha_principle_index => $roha_principle ) : ?>
     <div class="feature-cell fade-up<?php echo esc_attr( $roha_fade_delays[ $roha_principle_index % 3 ] ); ?>">
       <div class="feature-icon">
-        <!-- Icon -->
+       <i class="<?php echo esc_html( $roha_principle['icon'] ); ?>"></i>
       </div>
-
+        
       <h3><?php echo wp_kses_post( $roha_principle['title'] ); ?></h3>
 
       <p><?php echo esc_html( $roha_principle['description'] ); ?></p>

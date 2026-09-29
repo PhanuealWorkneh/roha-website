@@ -25,7 +25,8 @@
     "layout": "block",
     "button_label": "Add Slide",
     "sub_fields": [
-      { "key": "field_roha_hospital_accred_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" }
+      { "key": "field_roha_hospital_accred_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" },
+      { "key": "field_roha_hospital_accred_slide_caption", "label": "Caption", "name": "caption", "type": "text", "default_value": "Accreditation Aspirations" }
     ]
   }
 ]

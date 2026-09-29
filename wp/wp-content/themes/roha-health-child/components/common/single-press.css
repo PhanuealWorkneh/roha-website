@@ -106,6 +106,23 @@
     background: #F7FAF9;
 }
 
+/* ---- Press Image ---- */
+.press-image {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 32px 48px;
+}
+
+.press-image-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 56, 84, 0.14);
+}
+
 /* ---- Press Body ---- */
 .press-body {
     padding: 0 0 80px;
@@ -134,6 +151,72 @@
     line-height: 1.8;
     color: #3A4B48;
     font-size: 16px;
+}
+
+.press-paragraph img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---- Social Share ---- */
+.press-share {
+    border-top: 1px solid rgba(0, 56, 84, 0.12);
+    margin-top: 36px;
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.press-share--top {
+    border-top: none;
+    border-bottom: 1px solid rgba(0, 56, 84, 0.12);
+    margin-top: 0;
+    margin-bottom: 32px;
+    padding-top: 0;
+    padding-bottom: 24px;
+}
+
+.press-share-label {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3A4B48;
+    margin-right: 4px;
+}
+
+.press-share-link {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 56, 84, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #003854;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.press-share-link:hover {
+    background: #007E76;
+    border-color: #007E76;
+    color: #fff;
+}
+
+button.press-share-link {
+    background: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.press-share-link.is-copied {
+    background: #007E76;
+    border-color: #007E76;
+    color: #fff;
 }
 
 /* ---- About Section ---- */
@@ -271,6 +354,10 @@
 
     .press-paragraph {
         font-size: 15px;
+    }
+
+    .press-share {
+        flex-wrap: wrap;
     }
 }
 

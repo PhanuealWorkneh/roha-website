@@ -3,8 +3,9 @@
  * ========== 01: ABOUT ROHA HEALTH ==========
  * Content editable on this page's edit screen, About Roha Health tab.
  */
-
-$roha_about_health_lead = get_field( 'about_health_lead' ) ?: 'Building the healthcare infrastructure Africa deserves — one world-class hospital at a time.';
+$roha_about_health_section_title = get_field( 'about_roha_health_section_header' ) ?: 'About Roha Health';
+$roha_about_health_num  = get_field( 'about_health_num' ) ?: '01';
+$roha_about_health_lead = get_field( 'about_health_lead' ) ?: '';
 
 $roha_about_health_paragraphs = get_field( 'about_health_paragraphs' );
 if ( ! $roha_about_health_paragraphs ) {
@@ -22,11 +23,13 @@ $roha_about_health_quote_role = get_field( 'about_health_quote_role' ) ?: 'Gener
 <section class="">
     <div class="arh-section-grid">
         <div class="arh-section-num-col">
-            <div class="arh-section-num">01</div>
+            <div class="arh-section-num"><?php echo esc_html( $roha_about_health_num ); ?></div>
         </div>
         <div class="arh-section-body">
             <div class="arh-section-head">
-                <h2 class="arh-section-title">About Roha Health</h2>
+                <h2 class="arh-section-title">
+                    <?php echo esc_html($roha_about_health_section_title); ?>
+                </h2>
             </div>
             <p class="arh-section-lead"><?php echo esc_html( $roha_about_health_lead ); ?></p>
             <div class="arh-section-content">

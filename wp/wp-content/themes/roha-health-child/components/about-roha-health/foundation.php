@@ -4,6 +4,7 @@
  * Content editable on this page's edit screen, Foundation tab.
  */
 
+$roha_about_foundation_num     = get_field( 'about_foundation_num' ) ?: '04';
 $roha_about_foundation_heading = get_field( 'about_foundation_heading' ) ?: 'The Roha Health Foundation';
 $roha_about_foundation_lead    = get_field( 'about_foundation_lead' ) ?: 'Care extends beyond our hospital walls — into the community.';
 $roha_about_foundation_desc    = get_field( 'about_foundation_desc' ) ?: 'The Roha Health Foundation is the social impact arm of Roha Health, established to advance healthier, more resilient communities through sustainable healthcare, education, and environmental initiatives. Founded in 2021, the Foundation works alongside Roha Medical Campus and a network of partners to create meaningful, long-term impact across Ethiopia.';
@@ -34,7 +35,7 @@ if ( ! $roha_about_gallery ) {
     <div class="arh-foundation-inner">
         <div class="arh-foundation-head">
             <div class="arh-foundation-head-top">
-                <span class="arh-eyebrow-num">04</span>
+                <span class="arh-eyebrow-num"><?php echo esc_html( $roha_about_foundation_num ); ?></span>
                 <h2><?php echo esc_html( $roha_about_foundation_heading ); ?></h2>
             </div>
             <p class="arh-foundation-lead"><?php echo esc_html( $roha_about_foundation_lead ); ?></p>
@@ -55,7 +56,7 @@ if ( ! $roha_about_gallery ) {
     <!-- IMAGE SLIDER -->
     <section class="arh-gallery">
         <div class="arh-wrap">
-            <div class="arh-gallery-scroll">
+            <div class="arh-gallery-scroll" id="foundationGalleryTrack">
                 <?php foreach ( $roha_about_gallery as $roha_gallery_item ) :
                     $roha_gallery_image_url = ! empty( $roha_gallery_item['image']['url'] ) ? $roha_gallery_item['image']['url'] : '';
                     $roha_gallery_class     = 'arh-gallery-item' . ( ! empty( $roha_gallery_item['dark'] ) ? ' arh-gallery-item-dark' : '' );
@@ -68,6 +69,90 @@ if ( ! $roha_about_gallery ) {
                 </div>
                 <?php endforeach; ?>
             </div>
+            <?php if ( count( $roha_about_gallery ) > 1 ) : ?>
+            <div class="arh-gallery-dots" id="foundationGalleryDots">
+                <?php foreach ( $roha_about_gallery as $roha_dot_index => $roha_dot ) : ?>
+                <button type="button" class="arh-gallery-dot<?php echo 0 === $roha_dot_index ? ' active' : ''; ?>" aria-label="<?php echo esc_attr( sprintf( 'Go to slide %d', $roha_dot_index + 1 ) ); ?>" data-slide-index="<?php echo esc_attr( $roha_dot_index ); ?>"></button>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
         </div>
     </section>
 </section>
+
+<?php if ( count( $roha_about_gallery ) > 1 ) : ?>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const track = document.getElementById('foundationGalleryTrack');
+    if (!track) return;
+    const slides = track.children;
+    if (slides.length < 2) return;
+
+    const dotsWrap = document.getElementById('foundationGalleryDots');
+    const dots = dotsWrap ? dotsWrap.querySelectorAll('.arh-gallery-dot') : [];
+
+    const intervalMs = 2600;
+    let current = 0;
+    let autoplay;
+
+    function slideLeft(index) {
+        return slides[index].offsetLeft;
+    }
+
+    function updateDots() {
+        dots.forEach(function( dot, index ) {
+            dot.classList.toggle('active', index === current);
+        });
+    }
+
+    function goToSlide(index) {
+        current = ( index + slides.length ) % slides.length;
+        track.scrollTo({ left: slideLeft(current), behavior: 'smooth' });
+        updateDots();
+    }
+
+    function stopAutoplay() {
+        clearInterval(autoplay);
+    }
+
+    function startAutoplay() {
+        stopAutoplay();
+        autoplay = setInterval(function() {
+            goToSlide(current + 1);
+        }, intervalMs);
+    }
+
+    function syncCurrentFromScroll() {
+        let closest = 0;
+        let closestDist = Infinity;
+        for (let i = 0; i < slides.length; i++) {
+            const dist = Math.abs(slideLeft(i) - track.scrollLeft);
+            if (dist < closestDist) {
+                closestDist = dist;
+                closest = i;
+            }
+        }
+        current = closest;
+        updateDots();
+    }
+
+    track.addEventListener('scroll', function() {
+        window.requestAnimationFrame(syncCurrentFromScroll);
+    }, { passive: true });
+
+    track.addEventListener('mouseenter', stopAutoplay);
+    track.addEventListener('touchstart', stopAutoplay, { passive: true });
+    track.addEventListener('mouseleave', startAutoplay);
+    track.addEventListener('touchend', startAutoplay);
+
+    dots.forEach(function( dot, index ) {
+        dot.addEventListener('click', function() {
+            goToSlide(index);
+            startAutoplay();
+        });
+    });
+
+    startAutoplay();
+});
+</script>
+<?php endif; ?>

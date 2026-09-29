@@ -23,8 +23,8 @@ if ( ! $roha_hospital_pillars ) {
         <div class="sec-head">
             <div class="sec-num">01</div>
             <div>
-                <div class="sec-lede"><?php echo esc_html( $roha_hospital_pillars_lede ); ?></div>
-                <h2><?php echo wp_kses_post( $roha_hospital_pillars_heading ); ?></h2>
+                <h2><?php echo wp_kses_post( $roha_hospital_pillars_lede ); ?></h2>
+                <div class="sec-lede"><?php echo wp_kses_post( $roha_hospital_pillars_heading ); ?></div>
             </div>
         </div>
         <div class="pillar-grid">

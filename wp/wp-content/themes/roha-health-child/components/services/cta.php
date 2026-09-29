@@ -14,8 +14,8 @@ $roha_services_cta_button_url   = get_field( 'services_cta_button_url' ) ?: '#';
 <section class="services-cta-banner">
     <div class="wrap services-cta-wrap">
         <div>
-            <div class="services-eyebrow services-eyebrow-light"><?php echo esc_html( $roha_services_cta_eyebrow ); ?></div>
-            <h2 class="services-cta-title"><?php echo esc_html( $roha_services_cta_heading ); ?></h2>
+            <h2 class="services-cta-title"><?php echo wp_kses_post( $roha_services_cta_eyebrow ); ?></h2>
+            <div class="services-eyebrow services-eyebrow-light"><?php echo esc_html( $roha_services_cta_heading ); ?></div>
             <p class="services-cta-desc"><?php echo esc_html( $roha_services_cta_desc ); ?></p>
         </div>
         <a class="services-btn services-btn-accent" href="<?php echo esc_url( $roha_services_cta_button_url ); ?>"><?php echo esc_html( $roha_services_cta_button_label ); ?></a>

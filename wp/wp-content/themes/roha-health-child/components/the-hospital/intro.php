@@ -18,8 +18,8 @@ if ( ! $roha_hospital_intro_paragraphs ) {
 <section class="intro section">
     <div class="wrap">
         <div class="intro-inner">
-            <div class="intro-lede"><?php echo esc_html( $roha_hospital_intro_lede ); ?></div>
-            <h2><?php echo wp_kses_post( $roha_hospital_intro_heading ); ?></h2>
+            <h2><?php echo wp_kses_post( $roha_hospital_intro_lede ); ?></h2>
+            <div class="intro-lede"><?php echo wp_kses_post( $roha_hospital_intro_heading ); ?></div>
             <?php foreach ( $roha_hospital_intro_paragraphs as $roha_paragraph ) : ?>
             <p><?php echo esc_html( $roha_paragraph['text'] ); ?></p>
             <?php endforeach; ?>

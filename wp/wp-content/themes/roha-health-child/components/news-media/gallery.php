@@ -3,37 +3,32 @@
  * ========== GALLERY PREVIEW ==========
  * Content editable on this page's edit screen, Gallery tab for the heading;
  * items themselves come from the Gallery post type (wp-admin > Gallery),
- * tagged with the matching Gallery Category (Events / Construction Updates
- * / Others). "Logo Files" was dropped from this preview — it only ever
- * showed here, not on the full Gallery page.
+ * tagged with a Gallery Category. Categories are loaded dynamically from
+ * the gallery_category taxonomy (wp-admin > Gallery > Categories) and any
+ * category with no items is skipped entirely. Tiles link through to their
+ * single-gallery_item.php page, same as the full Gallery page grid.
+ *
+ * Shown as nav tabs — "All" (the newest items across every category,
+ * capped for a preview) plus one tab per category — so the section stays
+ * compact instead of stacking every category's grid on the page.
  */
 
 $roha_gallery_eyebrow = get_field( 'news_gallery_eyebrow' ) ?: 'Gallery';
 $roha_gallery_heading = get_field( 'news_gallery_heading' ) ?: 'Photos, footage &amp; <em>brand assets</em>';
 
-$roha_gallery_groups = array(
-	array(
-		'label' => 'Events',
-		'sub'   => 'Launch ceremony, site visits, awards',
-		'term'  => 'Events',
-		'dark'  => false,
-	),
-	array(
-		'label' => 'Construction Updates',
-		'sub'   => 'Progress photos, drone footage, milestones',
-		'term'  => 'Construction Updates',
-		'dark'  => true,
-	),
-	array(
-		'label' => 'Others',
-		'sub'   => 'Renders, campus maps, misc. assets',
-		'term'  => 'Others',
-		'dark'  => false,
-	),
-);
+$roha_gallery_terms = get_terms( array(
+	'taxonomy'   => 'gallery_category',
+	'hide_empty' => true,
+	'orderby'    => 'term_order',
+	'order'      => 'ASC',
+) );
+if ( is_wp_error( $roha_gallery_terms ) ) {
+	$roha_gallery_terms = array();
+}
 
-$roha_gallery_has_any_items = false;
-foreach ( $roha_gallery_groups as &$roha_group ) {
+$roha_gallery_groups   = array();
+$roha_gallery_all_items = array();
+foreach ( $roha_gallery_terms as $roha_gallery_term_index => $roha_gallery_term ) {
 	$roha_group_query = new WP_Query( array(
 		'post_type'      => 'gallery_item',
 		'posts_per_page' => 4,
@@ -43,17 +38,34 @@ foreach ( $roha_gallery_groups as &$roha_group ) {
 		'tax_query'      => array(
 			array(
 				'taxonomy' => 'gallery_category',
-				'field'    => 'name',
-				'terms'    => $roha_group['term'],
+				'field'    => 'term_id',
+				'terms'    => $roha_gallery_term->term_id,
 			),
 		),
 	) );
-	$roha_group['items'] = $roha_group_query->posts;
-	if ( $roha_group['items'] ) {
-		$roha_gallery_has_any_items = true;
+	if ( ! $roha_group_query->posts ) {
+		continue;
+	}
+	$roha_group_dark = ( 1 === $roha_gallery_term_index % 2 );
+	$roha_gallery_groups[] = array(
+		'slug'  => $roha_gallery_term->slug,
+		'label' => $roha_gallery_term->name,
+		'sub'   => $roha_gallery_term->description,
+		'dark'  => $roha_group_dark,
+		'items' => $roha_group_query->posts,
+	);
+	foreach ( $roha_group_query->posts as $roha_group_item ) {
+		$roha_gallery_all_items[] = array(
+			'post' => $roha_group_item,
+			'dark' => $roha_group_dark,
+		);
 	}
 }
-unset( $roha_group );
+
+usort( $roha_gallery_all_items, function ( $roha_item_a, $roha_item_b ) {
+	return strtotime( $roha_item_b['post']->post_date ) <=> strtotime( $roha_item_a['post']->post_date );
+} );
+$roha_gallery_all_items = array_slice( $roha_gallery_all_items, 0, 8 );
 ?>
 <!-- GALLERY -->
 <section class="news-section news-gallery">
@@ -70,33 +82,81 @@ unset( $roha_group );
             </div>
         </div>
 
-        <?php foreach ( $roha_gallery_groups as $roha_group ) : ?>
-        <div class="news-gallery-group">
-            <div class="news-gallery-group-header">
-                <div class="news-gallery-group-label"><?php echo esc_html( $roha_group['label'] ); ?></div>
-                <span class="news-gallery-group-sub"><?php echo esc_html( $roha_group['sub'] ); ?></span>
-            </div>
-            <?php if ( $roha_group['items'] ) : ?>
-            <div class="news-gallery-grid">
-                <?php foreach ( $roha_group['items'] as $roha_item ) :
-                    $roha_item_class = 'news-gallery-item' . ( $roha_group['dark'] ? ' news-gallery-item-dark' : '' );
-                    $roha_thumb_id   = get_post_thumbnail_id( $roha_item->ID );
-                    ?>
-                <div class="<?php echo esc_attr( $roha_item_class ); ?>"<?php echo $roha_thumb_id ? ' style="background-image:url(' . esc_url( wp_get_attachment_image_url( $roha_thumb_id, 'medium' ) ) . ');background-size:cover;background-position:center;"' : ''; ?>>
-                    <span><?php echo esc_html( get_the_title( $roha_item ) ); ?></span>
-                </div>
-                <?php endforeach; ?>
-            </div>
-            <?php else : ?>
-            <p class="news-gallery-empty" style="font-size:13px;font-style:italic;color:#566B75;">No <?php echo esc_html( strtolower( $roha_group['label'] ) ); ?> uploaded yet — add some from the Gallery menu in wp-admin.</p>
-            <?php endif; ?>
-        </div>
-        <?php endforeach; ?>
+        <?php if ( $roha_gallery_groups ) : ?>
+        <ul class="nav nav-tabs news-gallery-nav-tabs" id="newsGalleryTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link news-gallery-filter active" id="news-gallery-tab-all" type="button" role="tab" data-gallery-tab="news-gallery-pane-all" aria-controls="news-gallery-pane-all" aria-selected="true">All</button>
+            </li>
+            <?php foreach ( $roha_gallery_groups as $roha_group ) :
+                $roha_group_slug = esc_attr( $roha_group['slug'] );
+            ?>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link news-gallery-filter" id="news-gallery-tab-<?php echo $roha_group_slug; ?>" type="button" role="tab" data-gallery-tab="news-gallery-pane-<?php echo $roha_group_slug; ?>" aria-controls="news-gallery-pane-<?php echo $roha_group_slug; ?>" aria-selected="false"><?php echo esc_html( $roha_group['label'] ); ?></button>
+            </li>
+            <?php endforeach; ?>
+        </ul>
 
-        <?php if ( ! $roha_gallery_has_any_items ) : ?>
-        <!-- <div class="news-gallery-note">
-            <p>Gallery tiles are placeholders — drop in real event photos, construction footage, and logo files and I'll wire them into this grid.</p>
-        </div> -->
+        <div class="tab-content news-gallery-tab-content" id="newsGalleryTabContent">
+            <div class="tab-pane news-gallery-tab-pane active" id="news-gallery-pane-all" role="tabpanel" aria-labelledby="news-gallery-tab-all">
+                <div class="news-gallery-grid">
+                    <?php foreach ( $roha_gallery_all_items as $roha_all_item ) :
+                        $roha_item        = $roha_all_item['post'];
+                        $roha_item_class  = 'news-gallery-item' . ( $roha_all_item['dark'] ? ' news-gallery-item-dark' : '' );
+                        $roha_cover_url   = roha_get_gallery_item_cover_url( $roha_item->ID );
+                        $roha_item_url    = get_permalink( $roha_item );
+                    ?>
+                    <a href="<?php echo esc_url( $roha_item_url ); ?>" class="<?php echo esc_attr( $roha_item_class ); ?>">
+                        <span class="news-gallery-item-media"<?php echo $roha_cover_url ? ' style="background-image:url(' . esc_url( $roha_cover_url ) . ');background-size:cover;background-position:center;"' : ''; ?>></span>
+                        <span class="news-gallery-item-title"><?php echo esc_html( get_the_title( $roha_item ) ); ?></span>
+                    </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <?php foreach ( $roha_gallery_groups as $roha_group ) : ?>
+            <div class="tab-pane news-gallery-tab-pane" id="news-gallery-pane-<?php echo esc_attr( $roha_group['slug'] ); ?>" role="tabpanel" aria-labelledby="news-gallery-tab-<?php echo esc_attr( $roha_group['slug'] ); ?>">
+                <?php if ( $roha_group['sub'] ) : ?>
+                <p class="news-gallery-group-sub"><?php echo esc_html( $roha_group['sub'] ); ?></p>
+                <?php endif; ?>
+                <div class="news-gallery-grid">
+                    <?php foreach ( $roha_group['items'] as $roha_item ) :
+                        $roha_item_class = 'news-gallery-item' . ( $roha_group['dark'] ? ' news-gallery-item-dark' : '' );
+                        $roha_cover_url  = roha_get_gallery_item_cover_url( $roha_item->ID );
+                        $roha_item_url   = get_permalink( $roha_item );
+                        ?>
+                    <a href="<?php echo esc_url( $roha_item_url ); ?>" class="<?php echo esc_attr( $roha_item_class ); ?>">
+                        <span class="news-gallery-item-media"<?php echo $roha_cover_url ? ' style="background-image:url(' . esc_url( $roha_cover_url ) . ');background-size:cover;background-position:center;"' : ''; ?>></span>
+                        <span class="news-gallery-item-title"><?php echo esc_html( get_the_title( $roha_item ) ); ?></span>
+                    </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabButtons = document.querySelectorAll('#newsGalleryTab .news-gallery-filter');
+            var tabPanes   = document.querySelectorAll('#newsGalleryTabContent .news-gallery-tab-pane');
+
+            tabButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var targetId = button.getAttribute('data-gallery-tab');
+
+                    tabButtons.forEach(function (btn) {
+                        btn.classList.remove('active');
+                        btn.setAttribute('aria-selected', 'false');
+                    });
+                    button.classList.add('active');
+                    button.setAttribute('aria-selected', 'true');
+
+                    tabPanes.forEach(function (pane) {
+                        pane.classList.toggle('active', pane.id === targetId);
+                    });
+                });
+            });
+        });
+        </script>
         <?php endif; ?>
     </div>
 </section>

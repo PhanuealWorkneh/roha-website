@@ -387,6 +387,10 @@ h1, h2, h3, h4, h5, h6, .logo, .stat-number, .hero-slide-content h1 {
   pointer-events:none; opacity:0; transition:opacity .2s;
 }
 .hero-tl-dot.active .dot-label, .hero-tl-dot:hover .dot-label { opacity:1; }
+.hero-tl-dot.active .dot-label { color:var(--text-muted); font-weight:600; }
+/* Keep the first/last labels on screen (dots sit at the track edges) */
+.hero-tl-dot:first-child .dot-label { left:0; transform:none; }
+.hero-tl-dot:last-child .dot-label { left:auto; right:0; transform:none; }
 
 /* ========== STATS BAR ========== */
 .stats-bar {
@@ -474,6 +478,9 @@ h2 em {
   font-family:'Roboto Serif',serif; font-size:1.35rem;
   font-style:italic; font-weight:300; color:white; line-height:1.6;
 }
+.mission-quote-attribution { margin-top:1.2rem; font-family:'Poppins',sans-serif; color:white; }
+.mission-quote-name { display:block; font-weight:600; font-size:0.95rem; }
+.mission-quote-role { display:block; font-size:0.8rem; opacity:0.8; margin-top:0.2rem; }
 .mission-card.accent {
   position:absolute; bottom:0; right:0; width:52%;
   background:var(--roha-section-soft); padding:1.8rem;
@@ -532,7 +539,7 @@ h2 em {
 }
 .chapter-break-label em {
   font-style:italic; font-family:'Roboto Serif',serif;
-  font-weight:300; color:var(--roha-primary-action) !important;
+  font-weight:300; color:var(--roha-primary-action);
 }
 
 .chapter-break-title {
@@ -786,6 +793,16 @@ footer {
   font-size:0.8rem; line-height:1.8; color:rgba(255,255,255,0.4);
   margin-top:1rem;
 }
+.footer-brand address a { color:inherit; text-decoration:none; transition: color 0.2s; }
+.footer-brand address a:hover { color:var(--roha-structure); }
+.footer-social { display:flex; gap:0.75rem; margin-top:1.25rem; }
+.footer-social-link {
+  display:flex; align-items:center; justify-content:center;
+  width:34px; height:34px; border-radius:50%;
+  border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.7);
+  font-size:0.85rem; text-decoration:none; transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.footer-social-link:hover { color:#fff; border-color:var(--roha-structure); background:var(--roha-structure); }
 .footer-col h4 {
   font-family:'Poppins',sans-serif; font-size:0.65rem; font-weight:700;
   letter-spacing:0.2em; text-transform:uppercase; color:var(--roha-structure);
@@ -799,10 +816,6 @@ footer {
   transition: color 0.2s;
 }
 .footer-col ul li a:hover { color:var(--roha-structure); }
-.footer-progress-quicklinks a {
-  font-size:13px; color:rgba(255,255,255,.7); text-decoration:none; transition: color 0.2s;
-}
-.footer-progress-quicklinks a:hover { color:#fff; }
 .footer-bottom {
   border-top:1px solid rgba(255,255,255,0.08); margin-top:2.5rem;
   padding-top:1.5rem; text-align:center;
@@ -1233,6 +1246,12 @@ footer .footer-brand address,
 footer .footer-col ul li a,
 .footer-bottom {
   color: rgba(255,255,255,0.76);
+}
+
+footer .footer-social-link:hover {
+  border-color: var(--roha-soothing-cream);
+  background: var(--roha-soothing-cream);
+  color: var(--roha-primary-action);
 }
 
 .footer-bottom,

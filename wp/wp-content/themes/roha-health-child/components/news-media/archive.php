@@ -14,6 +14,13 @@ $roha_archive_query = new WP_Query( array(
 	'orderby'        => 'date',
 	'order'          => 'DESC',
 	'no_found_rows'  => true,
+	'tax_query'      => array(
+		array(
+			'taxonomy' => 'press_release_category',
+			'field'    => 'name',
+			'terms'    => 'Press Release',
+		),
+	),
 ) );
 ?>
 <!-- PRESS RELEASE ARCHIVE -->

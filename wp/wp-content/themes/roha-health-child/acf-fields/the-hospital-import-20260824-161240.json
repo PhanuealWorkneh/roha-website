@@ -17,7 +17,8 @@
         "layout": "block",
         "button_label": "Add Slide",
         "sub_fields": [
-          { "key": "field_roha_hospital_hero_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" }
+          { "key": "field_roha_hospital_hero_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" },
+          { "key": "field_roha_hospital_hero_slide_caption", "label": "Caption", "name": "caption", "type": "text", "default_value": "The Hospital" }
         ]
       },
 
@@ -110,7 +111,20 @@
       { "key": "field_roha_hospital_medtech_lede", "label": "Eyebrow", "name": "hospital_medtech_lede", "type": "text", "default_value": "Medical technology" },
       { "key": "field_roha_hospital_medtech_heading", "label": "Heading", "name": "hospital_medtech_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
       { "key": "field_roha_hospital_medtech_text", "label": "Body Text", "name": "hospital_medtech_text", "type": "textarea", "rows": 5 },
-      { "key": "field_roha_hospital_medtech_image", "label": "Image", "name": "hospital_medtech_image", "type": "image", "return_format": "array", "preview_size": "medium" },
+      {
+        "key": "field_roha_hospital_medtech_images",
+        "label": "Slider Images",
+        "name": "hospital_medtech_images",
+        "type": "repeater",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Slide",
+        "sub_fields": [
+          { "key": "field_roha_hospital_medtech_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" },
+          { "key": "field_roha_hospital_medtech_slide_caption", "label": "Caption", "name": "caption", "type": "text", "default_value": "Medical Technology" }
+        ]
+      },
 
       { "key": "field_roha_hospital_tab_accred", "label": "Accreditation", "type": "tab", "placement": "left" },
       { "key": "field_roha_hospital_accred_lede", "label": "Eyebrow", "name": "hospital_accred_lede", "type": "text", "default_value": "Accreditation aspirations" },
@@ -138,7 +152,8 @@
         "layout": "block",
         "button_label": "Add Slide",
         "sub_fields": [
-          { "key": "field_roha_hospital_accred_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" }
+          { "key": "field_roha_hospital_accred_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium" },
+          { "key": "field_roha_hospital_accred_slide_caption", "label": "Caption", "name": "caption", "type": "text", "default_value": "Accreditation Aspirations" }
         ]
       },
 

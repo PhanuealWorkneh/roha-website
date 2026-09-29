@@ -1,28 +1,37 @@
 <?php
 /**
  * Template Name: News & Media
- *
- * gallery.php's tile groups (Events, Construction Updates, Logo Files,
- * Others) are still static placeholders — the gallery_item post type is
- * registered (inc/post-types.php) but this section hasn't been wired to
- * query it yet; that's a follow-up pass, same as page-gallery.php and
- * page-resources.php.
  */
 get_header();
 ?>
 
 <style>
 <?php require ROHA_THEME_DIR . '/components/news-media/news.css'; ?>
+<?php require ROHA_THEME_DIR . '/components/builder/builder.css'; ?>
 </style>
 
 <!-- News & Media Page Components -->
 <?php
-require ROHA_THEME_DIR . '/components/news-media/hero.php';
-require ROHA_THEME_DIR . '/components/news-media/featured.php';
-require ROHA_THEME_DIR . '/components/news-media/grid.php';
-require ROHA_THEME_DIR . '/components/news-media/archive.php';
-require ROHA_THEME_DIR . '/components/news-media/gallery.php';
-require ROHA_THEME_DIR . '/components/news-media/newsletter.php';
+// Order & visibility editable on this page's edit screen, Sections tab.
+roha_render_ordered_sections(
+	'news_sections_order',
+	array(
+		'hero'       => '/components/news-media/hero.php',
+		'featured'   => '/components/news-media/featured.php',
+		'grid'       => '/components/news-media/grid.php',
+		'archive'    => '/components/news-media/archive.php',
+		'gallery'    => '/components/news-media/gallery.php',
+		'newsletter' => '/components/news-media/newsletter.php',
+	),
+	array(
+		array( 'section' => 'hero', 'enabled' => true ),
+		array( 'section' => 'featured', 'enabled' => true ),
+		array( 'section' => 'grid', 'enabled' => true ),
+		array( 'section' => 'archive', 'enabled' => true ),
+		array( 'section' => 'gallery', 'enabled' => true ),
+		array( 'section' => 'newsletter', 'enabled' => true ),
+	)
+);
 ?>
 
 <?php get_footer(); ?>

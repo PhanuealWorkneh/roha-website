@@ -243,7 +243,7 @@
     color: var(--roha-body-text);
     font-size: clamp(26px, 3.4vw, 38px);
     line-height: 1.18;
-    margin-top: 6px;
+    margin: 0 0 5px;
 }
 
 .services-sec-desc {
@@ -286,9 +286,11 @@
     flex-shrink: 0;
 }
 
-.services-center-icon svg {
+.services-center-icon svg,
+.services-center-icon img {
     width: 26px;
     height: 26px;
+    object-fit: contain;
 }
 
 .services-h3 {
@@ -402,7 +404,7 @@
     color: #fff;
     font-weight: 500;
     font-size: clamp(24px, 3vw, 32px);
-    margin-top: 8px;
+    margin: 0 0 5px;
     line-height: 1.2;
 }
 

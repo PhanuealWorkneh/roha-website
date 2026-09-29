@@ -6,7 +6,11 @@
       { "key": "field_roha_resources_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
       { "key": "field_roha_resources_hero_tag", "label": "Tag", "name": "resources_hero_tag", "type": "text", "default_value": "Resources" },
       { "key": "field_roha_resources_hero_heading", "label": "Heading", "name": "resources_hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
-      { "key": "field_roha_resources_hero_sub", "label": "Subtext", "name": "resources_hero_sub", "type": "textarea", "rows": 2 }
+      { "key": "field_roha_resources_hero_sub", "label": "Subtext", "name": "resources_hero_sub", "type": "textarea", "rows": 2 },
+      { "key": "field_roha_resources_back_label", "label": "Back Link Text", "name": "resources_back_label", "type": "text", "default_value": "← Back to News & Media" },
+      { "key": "field_roha_resources_back_slug", "label": "Back Link Page", "name": "resources_back_slug", "type": "text", "instructions": "Page slug this links back to, e.g. news-media.", "default_value": "news-media" },
+      { "key": "field_roha_resources_tab_policies", "label": "Policies", "type": "tab", "placement": "left" },
+      { "key": "field_roha_resources_placeholder_text", "label": "Empty State Text", "name": "resources_placeholder_text", "type": "textarea", "rows": 2, "instructions": "Shown in place of the category list when no resources have been added yet.", "default_value": "All downloads on this page are placeholders — add resources from the Resources menu in wp-admin and they'll appear here, grouped by category." }
     ],
     "location": [
       [ { "param": "page_template", "operator": "==", "value": "page-resources.php" } ]

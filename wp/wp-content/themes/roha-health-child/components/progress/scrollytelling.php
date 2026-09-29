@@ -5,7 +5,7 @@
  * in inc/post-types.php), ordered by Menu Order — drag to reorder on the
  * Milestones list screen — since entries like "2026 · Target" aren't real
  * dates to sort by. Date / Short Caption / Image come from the "Milestone
- * Details" ACF group (acf-fields/progress-milestones-import.json).
+ * Details" ACF group (acf-fields/progress-milestones-import-20260820-182328.json).
  */
 
 $roha_milestones_query = new WP_Query( array(
@@ -34,15 +34,36 @@ $roha_milestone_gradients = array(
             <?php
             $roha_step_index = 0;
             while ( $roha_milestones_query->have_posts() ) : $roha_milestones_query->the_post();
-                $roha_accent = $roha_milestone_accents[ $roha_step_index % count( $roha_milestone_accents ) ];
-                $roha_date   = get_field( 'milestone_date' );
+                $roha_accent      = $roha_milestone_accents[ $roha_step_index % count( $roha_milestone_accents ) ];
+                $roha_date        = get_field( 'milestone_date' );
+                $roha_short_title = get_field( 'milestone_short_title' );
+                $roha_permalink   = get_permalink();
+
+                // Body text: full content trimmed to a fixed character count
+                // (falling back to the short caption), so long entries don't
+                // blow out the sticky-scroll rhythm of the timeline.
+                $roha_char_limit = 160;
+                $roha_body       = wp_strip_all_tags( get_the_content(), true );
+                if ( ! $roha_body ) {
+                    $roha_body = $roha_short_title;
+                }
+                $roha_truncated = false;
+                if ( mb_strlen( $roha_body ) > $roha_char_limit ) {
+                    $roha_body      = rtrim( preg_replace( '/\s+?(\S+)?$/', '', mb_substr( $roha_body, 0, $roha_char_limit ) ) );
+                    $roha_truncated = true;
+                }
             ?>
             <div class="progress-step" data-step="<?php echo esc_attr( $roha_step_index ); ?>">
                 <?php if ( $roha_date ) : ?>
                 <div class="progress-step-date" style="color:<?php echo esc_attr( $roha_accent ); ?>;"><?php echo esc_html( $roha_date ); ?></div>
                 <?php endif; ?>
-                <h3 class="progress-step-title"><?php the_title(); ?></h3>
-                <div class="progress-step-body"><?php the_content(); ?></div>
+                <h3 class="progress-step-title"><a href="<?php echo esc_url( $roha_permalink ); ?>"><?php the_title(); ?></a></h3>
+                <div class="progress-step-body">
+                    <?php if ( $roha_body ) : ?>
+                    <p><?php echo esc_html( $roha_body ); ?><?php echo $roha_truncated ? '&hellip;' : ''; ?></p>
+                    <?php endif; ?>
+                    <a href="<?php echo esc_url( $roha_permalink ); ?>" class="progress-step-readmore" style="color:<?php echo esc_attr( $roha_accent ); ?>;">Read more &nbsp;→</a>
+                </div>
             </div>
             <?php
                 $roha_step_index++;
@@ -66,9 +87,7 @@ $roha_milestone_gradients = array(
                 ?>
                 <div class="progress-media-slide<?php echo 0 === $roha_step_index ? ' active' : ''; ?>" data-step="<?php echo esc_attr( $roha_step_index ); ?>">
                     <div class="progress-media-content" style="background:<?php echo esc_attr( $roha_background ); ?>;background-size:cover;background-position:center;">
-                        <?php if ( $roha_short_title ) : ?>
-                        <span class="progress-media-caption"><?php echo esc_html( $roha_short_title ); ?></span>
-                        <?php endif; ?>
+                        
                     </div>
                 </div>
                 <?php
@@ -82,7 +101,7 @@ $roha_milestone_gradients = array(
         <?php else : ?>
 
         <div class="progress-placeholder">
-            <p>No milestones published yet — add entries from the Milestones menu in wp-admin and they'll appear here in order.</p>
+            <p>No milestones published yet</p>
         </div>
 
         <?php endif; ?>

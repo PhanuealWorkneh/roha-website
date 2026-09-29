@@ -19,8 +19,8 @@ if ( ! $roha_esgpage_intro_paragraphs ) {
 <section class="esg-section esg-intro">
     <div class="esg-wrap">
         <div class="esg-intro-inner">
-            <div class="esg-eyebrow"><?php echo esc_html( $roha_esgpage_intro_eyebrow ); ?></div>
-            <h2><?php echo wp_kses_post( $roha_esgpage_intro_heading ); ?></h2>
+            <h2><?php echo wp_kses_post( $roha_esgpage_intro_eyebrow ); ?></h2>
+            <div class="esg-eyebrow"><?php echo wp_kses_post( $roha_esgpage_intro_heading ); ?></div>
             <?php foreach ( $roha_esgpage_intro_paragraphs as $roha_paragraph ) : ?>
             <p><?php echo esc_html( $roha_paragraph['text'] ); ?></p>
             <?php endforeach; ?>

@@ -5,7 +5,7 @@
  */
 
 $roha_contact_details_eyebrow = get_field( 'contact_details_eyebrow' ) ?: 'Visit Us';
-$roha_contact_details_heading = get_field( 'contact_details_heading' ) ?: 'Roha Medical <em>Campus</em>';
+$roha_contact_details_heading = get_field( 'contact_details_heading' ) ?: 'Roha Health';
 $roha_contact_details_address = get_field( 'contact_details_address' ) ?: '379 Cape Verde Street, A4 Building, 6th Floor, Addis Ababa, Ethiopia';
 
 $roha_contact_phone_label = get_field( 'contact_details_phone_label' ) ?: 'Tel';
@@ -61,7 +61,7 @@ $roha_contact_map_url = get_field( 'contact_details_map_embed_url' ) ?: 'https:/
 
             <div class="contact-map">
                 <iframe
-                    title="Roha Medical Campus location"
+                    title="Roha Health location"
                     src="<?php echo esc_url( $roha_contact_map_url ); ?>"
                     allowfullscreen>
                 </iframe>

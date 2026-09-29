@@ -1,0 +1,160 @@
+[
+    {
+        "key": "group_roha_resources_page",
+        "title": "Resources",
+        "fields": [
+            {
+                "key": "field_roha_resources_tab_sections",
+                "label": "Sections",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_resources_sections_order",
+                "label": "Section Order &amp; Visibility",
+                "name": "resources_sections_order",
+                "type": "repeater",
+                "instructions": "Drag rows to reorder sections on the page. Untick Enabled to hide a section without deleting its content. \"Page Builder Components (all)\" drops in every component from the Page Components panel (Custom Fields) as one block; once you've added components there and saved the page, each one also appears here individually so you can slot a single component in anywhere among the fixed sections.",
+                "min": 0,
+                "max": 10,
+                "layout": "table",
+                "button_label": "Add Section",
+                "sub_fields": [
+                    {
+                        "key": "field_roha_resources_section_key",
+                        "label": "Section",
+                        "name": "section",
+                        "type": "select",
+                        "required": 1,
+                        "instructions": "Individual Page Component rows only appear here after you've added them below and saved the page once.",
+                        "choices": {
+                            "hero": "Hero",
+                            "policies": "Policies",
+                            "builder": "Page Builder Components (all)"
+                        },
+                        "default_value": "hero",
+                        "allow_null": 0,
+                        "multiple": 0,
+                        "ui": 0
+                    },
+                    {
+                        "key": "field_roha_resources_section_enabled",
+                        "label": "Enabled",
+                        "name": "enabled",
+                        "type": "true_false",
+                        "default_value": 1,
+                        "ui": 1,
+                        "ui_on_text": "On",
+                        "ui_off_text": "Off"
+                    }
+                ]
+            },
+            {
+                "key": "field_roha_resources_tab_hero",
+                "label": "Hero",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_resources_hero_tag",
+                "label": "Tag",
+                "name": "resources_hero_tag",
+                "type": "text",
+                "default_value": "Resources"
+            },
+            {
+                "key": "field_roha_resources_hero_heading",
+                "label": "Heading",
+                "name": "resources_hero_heading",
+                "type": "textarea",
+                "rows": 2,
+                "instructions": "HTML allowed, e.g. <em>...</em>."
+            },
+            {
+                "key": "field_roha_resources_hero_sub",
+                "label": "Subtext",
+                "name": "resources_hero_sub",
+                "type": "textarea",
+                "rows": 2
+            },
+            {
+                "key": "field_roha_resources_back_label",
+                "label": "Back Link Text",
+                "name": "resources_back_label",
+                "type": "text",
+                "default_value": "← Back to News & Media"
+            },
+            {
+                "key": "field_roha_resources_back_slug",
+                "label": "Back Link Page",
+                "name": "resources_back_slug",
+                "type": "text",
+                "instructions": "Page slug this links back to, e.g. news-media.",
+                "default_value": "news-media"
+            },
+            {
+                "key": "field_roha_resources_tab_policies",
+                "label": "Policies",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_resources_placeholder_text",
+                "label": "Empty State Text",
+                "name": "resources_placeholder_text",
+                "type": "textarea",
+                "rows": 2,
+                "instructions": "Shown in place of the category list when no resources have been added yet.",
+                "default_value": "All downloads on this page are placeholders — add resources from the Resources menu in wp-admin and they'll appear here, grouped by category."
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-resources.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_roha_resource_fields",
+        "title": "Resource File",
+        "fields": [
+            {
+                "key": "field_roha_resource_file",
+                "label": "File",
+                "name": "resource_file",
+                "type": "file",
+                "return_format": "array",
+                "instructions": "The download this resource links to. Until this is set, it shows as \"Pending\" on the Resources page."
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "resource"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "show_in_rest": 0
+    }
+]

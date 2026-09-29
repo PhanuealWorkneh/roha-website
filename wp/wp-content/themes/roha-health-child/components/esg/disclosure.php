@@ -15,12 +15,12 @@ $roha_esgpage_disclosure_documents = get_field( 'esgpage_disclosure_documents' )
         <div class="esg-sec-head">
             <div class="esg-sec-num">02</div>
             <div>
-                <div class="esg-eyebrow"><?php echo wp_kses_post( $roha_esgpage_disclosure_eyebrow ); ?></div>
-                <h2><?php echo esc_html( $roha_esgpage_disclosure_heading ); ?></h2>
+                <h2><?php echo wp_kses_post( $roha_esgpage_disclosure_eyebrow ); ?></h2>
+                <div class="esg-eyebrow"><?php echo esc_html( $roha_esgpage_disclosure_heading ); ?></div>
             </div>
         </div>
         <?php if ( $roha_esgpage_disclosure_documents ) : ?>
-        <div class="esg-objective-grid">
+        <div class="esg-disclosure-flex">
             <?php foreach ( $roha_esgpage_disclosure_documents as $roha_document ) :
                 $roha_document_url = ! empty( $roha_document['file']['url'] ) ? $roha_document['file']['url'] : '';
                 if ( ! $roha_document_url ) {

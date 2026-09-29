@@ -327,6 +327,33 @@
     text-align: center;
 }
 
+.contact-form-notice {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    border-radius: 3px;
+    font-family: 'Roboto Serif', Georgia, serif;
+    font-size: 13.5px;
+}
+
+.contact-form-notice--success {
+    background: rgba(0, 126, 118, 0.08);
+    border: 1px solid rgba(0, 126, 118, 0.3);
+    color: #007E76;
+}
+
+.contact-form-notice--error {
+    background: rgba(169, 39, 36, 0.08);
+    border: 1px solid rgba(169, 39, 36, 0.3);
+    color: #A92724;
+}
+
+.contact-newsletter-notice {
+    margin: 12px 0 0;
+    font-family: 'Roboto Serif', Georgia, serif;
+    font-size: 13.5px;
+    color: #F6F222;
+}
+
 @media (max-width: 640px) {
     .contact-form-row {
         grid-template-columns: 1fr;

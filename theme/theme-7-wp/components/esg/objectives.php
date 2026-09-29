@@ -30,5 +30,19 @@
                 <p><strong>Community Investment:</strong> Support the wider campus community through Roha's charitable foundation — knowledge and skills transfer, job creation, food security, and health education.</p>
             </div>
         </div>
+
+        <div class="esg-policy-inline">
+            <div>
+                <div class="esg-eyebrow esg-eyebrow-light">ESG Policy</div>
+                <h2>Read our full ESG policy</h2>
+            </div>
+            <a href="#" class="esg-btn esg-btn-download">
+                <span class="esg-download-icon"></span>
+                Download PDF
+            </a>
+        </div>
+        <div class="esg-placeholder-box esg-placeholder-box-dark">
+            <p>Placeholder — link this button to the ESG Policy PDF once supplied.</p>
+        </div>
     </div>
 </section>

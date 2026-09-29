@@ -14,4 +14,10 @@ endwhile;
 ?>
 </main>
 
+<style>
+<?php require ROHA_THEME_DIR . '/components/builder/builder.css'; ?>
+</style>
+
+<?php roha_render_page_builder( 'page_builder_v2' ); ?>
+
 <?php get_footer(); ?>

@@ -1,0 +1,489 @@
+[
+  {
+    "key": "group_roha_page_builder_v2",
+    "title": "Page Builder Components",
+    "fields": [
+      {
+        "key": "field_roha_pbv2",
+        "label": "Page Components",
+        "name": "page_builder_v2",
+        "type": "flexible_content",
+        "instructions": "Add, reorder, and remove components. Each one is a reusable section shared across the site — changing its design updates every page that uses it.",
+        "button_label": "Add Component",
+        "layouts": {
+          "layout_roha_pbv2_hero": {
+            "key": "layout_roha_pbv2_hero",
+            "name": "hero",
+            "label": "Hero",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_hero_style", "label": "Layout", "name": "hero_style", "type": "select", "choices": { "centered": "Centered", "split": "Split (text + image)" }, "default_value": "centered", "ui": 1 },
+              { "key": "field_roha_pbv2_hero_tag", "label": "Eyebrow / Tag", "name": "hero_tag", "type": "text", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_hero_image", "label": "Image", "name": "hero_image", "type": "image", "return_format": "array", "preview_size": "medium", "instructions": "Used when Layout = Split.", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_hero_heading", "label": "Heading", "name": "hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+              { "key": "field_roha_pbv2_hero_sub", "label": "Subtext", "name": "hero_sub", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_hero_buttons", "label": "Buttons", "name": "hero_buttons", "type": "repeater",
+                "min": 0, "max": 2, "layout": "block", "button_label": "Add Button",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_hero_button_link", "label": "Link", "name": "link", "type": "link", "return_format": "array", "wrapper": { "width": "70" } },
+                  { "key": "field_roha_pbv2_hero_button_style", "label": "Style", "name": "style", "type": "select", "choices": { "primary": "Primary", "secondary": "Secondary", "ghost": "Ghost" }, "default_value": "primary", "ui": 1, "wrapper": { "width": "30" } }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_cta": {
+            "key": "layout_roha_pbv2_cta",
+            "name": "cta",
+            "label": "Call to Action",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_cta_theme", "label": "Theme", "name": "cta_theme", "type": "select", "choices": { "dark": "Dark (navy)", "brand": "Brand (teal)", "light": "Light" }, "default_value": "dark", "ui": 1 },
+              { "key": "field_roha_pbv2_cta_tag", "label": "Eyebrow / Tag", "name": "cta_tag", "type": "text" },
+              { "key": "field_roha_pbv2_cta_heading", "label": "Heading", "name": "cta_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+              { "key": "field_roha_pbv2_cta_sub", "label": "Subtext", "name": "cta_sub", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_cta_buttons", "label": "Buttons", "name": "cta_buttons", "type": "repeater",
+                "min": 0, "max": 2, "layout": "block", "button_label": "Add Button",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_cta_button_link", "label": "Link", "name": "link", "type": "link", "return_format": "array", "wrapper": { "width": "70" } },
+                  { "key": "field_roha_pbv2_cta_button_style", "label": "Style", "name": "style", "type": "select", "choices": { "primary": "Primary", "secondary": "Secondary", "ghost": "Ghost" }, "default_value": "primary", "ui": 1, "wrapper": { "width": "30" } }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_rich_text": {
+            "key": "layout_roha_pbv2_rich_text",
+            "name": "rich_text",
+            "label": "Rich Text",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_rt_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_rt_align", "label": "Alignment", "name": "align", "type": "select", "choices": { "left": "Left", "center": "Center" }, "default_value": "left", "ui": 1, "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_rt_heading", "label": "Heading", "name": "heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+              {
+                "key": "field_roha_pbv2_rt_paragraphs", "label": "Paragraphs", "name": "paragraphs", "type": "repeater",
+                "min": 1, "max": 8, "layout": "block", "button_label": "Add Paragraph",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_rt_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 4, "instructions": "HTML allowed, e.g. <strong>...</strong>." }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_quote": {
+            "key": "layout_roha_pbv2_quote",
+            "name": "quote",
+            "label": "Pull Quote",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_quote_style", "label": "Style", "name": "style", "type": "select", "choices": { "card": "Card", "simple": "Simple / centered" }, "default_value": "card", "ui": 1 },
+              { "key": "field_roha_pbv2_quote_text", "label": "Quote Text", "name": "quote_text", "type": "textarea", "rows": 3, "instructions": "Quotation marks are added automatically." },
+              { "key": "field_roha_pbv2_quote_photo", "label": "Photo", "name": "photo", "type": "image", "return_format": "array", "preview_size": "thumbnail", "instructions": "Optional.", "wrapper": { "width": "30" } },
+              { "key": "field_roha_pbv2_quote_name", "label": "Name", "name": "name", "type": "text", "wrapper": { "width": "35" } },
+              { "key": "field_roha_pbv2_quote_role", "label": "Role", "name": "role", "type": "text", "wrapper": { "width": "35" } }
+            ]
+          },
+          "layout_roha_pbv2_split_media": {
+            "key": "layout_roha_pbv2_split_media",
+            "name": "split_media",
+            "label": "Split Content + Media",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_sm_reverse", "label": "Media on left", "name": "reverse", "type": "true_false", "ui": 1, "default_value": 0, "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_sm_media_type", "label": "Media Type", "name": "media_type", "type": "select", "choices": { "image": "Single Image", "carousel": "Image Carousel" }, "default_value": "image", "ui": 1, "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_sm_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_sm_heading", "label": "Heading", "name": "heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+              {
+                "key": "field_roha_pbv2_sm_paragraphs", "label": "Paragraphs", "name": "paragraphs", "type": "repeater",
+                "min": 0, "max": 6, "layout": "block", "button_label": "Add Paragraph",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_sm_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 4 }
+                ]
+              },
+              { "key": "field_roha_pbv2_sm_button", "label": "Button", "name": "button", "type": "link", "return_format": "array", "instructions": "Optional." },
+              { "key": "field_roha_pbv2_sm_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium", "instructions": "Used when Media Type = Single Image.", "conditional_logic": [ [ { "field": "field_roha_pbv2_sm_media_type", "operator": "==", "value": "image" } ] ] },
+              {
+                "key": "field_roha_pbv2_sm_slides", "label": "Carousel Slides", "name": "slides", "type": "repeater",
+                "min": 1, "max": 10, "layout": "block", "button_label": "Add Slide",
+                "conditional_logic": [ [ { "field": "field_roha_pbv2_sm_media_type", "operator": "==", "value": "carousel" } ] ],
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_sm_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium", "wrapper": { "width": "40" } },
+                  { "key": "field_roha_pbv2_sm_slide_caption_title", "label": "Caption (title)", "name": "caption_title", "type": "text", "wrapper": { "width": "30" } },
+                  { "key": "field_roha_pbv2_sm_slide_caption_text", "label": "Caption (text)", "name": "caption_text", "type": "text", "wrapper": { "width": "30" } }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_feature_grid": {
+            "key": "layout_roha_pbv2_feature_grid",
+            "name": "feature_grid",
+            "label": "Feature / Card Grid",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_fg_columns", "label": "Columns", "name": "columns", "type": "select", "choices": { "2": "2", "3": "3", "4": "4" }, "default_value": "3", "ui": 1, "wrapper": { "width": "34" } },
+              { "key": "field_roha_pbv2_fg_numbered", "label": "Show numbering (01, 02, ...)", "name": "numbered", "type": "true_false", "ui": 1, "default_value": 0, "wrapper": { "width": "33" } },
+              { "key": "field_roha_pbv2_fg_theme", "label": "Theme", "name": "theme", "type": "select", "choices": { "light": "Light", "dark": "Dark" }, "default_value": "light", "ui": 1, "wrapper": { "width": "33" } },
+              { "key": "field_roha_pbv2_fg_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_fg_heading", "label": "Heading", "name": "heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+              { "key": "field_roha_pbv2_fg_description", "label": "Description", "name": "description", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_fg_items", "label": "Items", "name": "items", "type": "repeater",
+                "min": 1, "max": 12, "layout": "block", "button_label": "Add Item",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_fg_item_icon", "label": "Icon Class", "name": "icon_class", "type": "text", "instructions": "A Font Awesome class, e.g. fa-solid fa-seedling.", "wrapper": { "width": "30" } },
+                  { "key": "field_roha_pbv2_fg_item_title", "label": "Title", "name": "title", "type": "text", "required": 1, "wrapper": { "width": "70" } },
+                  { "key": "field_roha_pbv2_fg_item_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3 }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_stats": {
+            "key": "layout_roha_pbv2_stats",
+            "name": "stats",
+            "label": "Stats / Counters",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_stats_theme", "label": "Theme", "name": "theme", "type": "select", "choices": { "light": "Light", "dark": "Dark" }, "default_value": "dark", "ui": 1 },
+              {
+                "key": "field_roha_pbv2_stats_items", "label": "Stats", "name": "items", "type": "repeater",
+                "min": 1, "max": 6, "layout": "table", "button_label": "Add Stat",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_stats_item_target", "label": "Number", "name": "target", "type": "number", "required": 1 },
+                  { "key": "field_roha_pbv2_stats_item_prefix", "label": "Prefix", "name": "prefix", "type": "text", "placeholder": "$" },
+                  { "key": "field_roha_pbv2_stats_item_suffix", "label": "Suffix", "name": "suffix", "type": "text", "placeholder": "+" },
+                  { "key": "field_roha_pbv2_stats_item_label", "label": "Label", "name": "label", "type": "text", "required": 1 },
+                  { "key": "field_roha_pbv2_stats_item_description", "label": "Description", "name": "description", "type": "text" }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_tag_cloud": {
+            "key": "layout_roha_pbv2_tag_cloud",
+            "name": "tag_cloud",
+            "label": "Tag Cloud",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_tc_theme", "label": "Theme", "name": "theme", "type": "select", "choices": { "light": "Light", "dark": "Dark" }, "default_value": "light", "ui": 1 },
+              { "key": "field_roha_pbv2_tc_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_tc_heading", "label": "Heading", "name": "heading", "type": "text" },
+              { "key": "field_roha_pbv2_tc_description", "label": "Description", "name": "description", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_tc_tags", "label": "Tags", "name": "tags", "type": "repeater",
+                "min": 1, "max": 100, "layout": "table", "button_label": "Add Tag",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_tc_tag_label", "label": "Label", "name": "label", "type": "text", "required": 1 }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_logo_grid": {
+            "key": "layout_roha_pbv2_logo_grid",
+            "name": "logo_grid",
+            "label": "Logo Grid",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_lg_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_lg_heading", "label": "Heading", "name": "heading", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_lg_logos", "label": "Logos", "name": "logos", "type": "repeater",
+                "min": 1, "max": 30, "layout": "block", "button_label": "Add Logo",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_lg_logo_name", "label": "Name", "name": "name", "type": "text", "required": 1, "instructions": "Used for alt text." },
+                  { "key": "field_roha_pbv2_lg_logo_image", "label": "Logo", "name": "logo", "type": "image", "return_format": "array", "preview_size": "medium" },
+                  { "key": "field_roha_pbv2_lg_logo_url", "label": "Website URL", "name": "website_url", "type": "url" }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_gallery_slider": {
+            "key": "layout_roha_pbv2_gallery_slider",
+            "name": "gallery_slider",
+            "label": "Image Gallery / Slider",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_gs_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_gs_autoplay", "label": "Autoplay", "name": "autoplay", "type": "true_false", "ui": 1, "default_value": 1, "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_gs_heading", "label": "Heading", "name": "heading", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_gs_slides", "label": "Slides", "name": "slides", "type": "repeater",
+                "min": 1, "max": 12, "layout": "block", "button_label": "Add Slide",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_gs_slide_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium", "wrapper": { "width": "40" } },
+                  { "key": "field_roha_pbv2_gs_slide_caption_title", "label": "Caption (title)", "name": "caption_title", "type": "text", "wrapper": { "width": "30" } },
+                  { "key": "field_roha_pbv2_gs_slide_caption_text", "label": "Caption (text)", "name": "caption_text", "type": "text", "wrapper": { "width": "30" } }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_photo_mosaic": {
+            "key": "layout_roha_pbv2_photo_mosaic",
+            "name": "photo_mosaic",
+            "label": "Photo Mosaic",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_pm_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_pm_heading", "label": "Heading", "name": "heading", "type": "text" },
+              { "key": "field_roha_pbv2_pm_description", "label": "Description", "name": "description", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_pm_photos", "label": "Photos", "name": "photos", "type": "repeater",
+                "min": 1, "max": 8, "layout": "block", "button_label": "Add Photo",
+                "instructions": "For the default mosaic layout, use 6 photos in this order: Tall, Square, Square, Wide, Wide, Square.",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_pm_photo_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium", "wrapper": { "width": "40" } },
+                  { "key": "field_roha_pbv2_pm_photo_caption", "label": "Caption", "name": "caption", "type": "text", "wrapper": { "width": "30" } },
+                  { "key": "field_roha_pbv2_pm_photo_size", "label": "Slot Size", "name": "size", "type": "select", "choices": { "square": "Square", "tall": "Tall", "wide": "Wide" }, "default_value": "square", "ui": 0, "wrapper": { "width": "30" } }
+                ]
+              },
+              { "key": "field_roha_pbv2_pm_note", "label": "Note", "name": "note", "type": "text", "instructions": "Optional footnote shown below the grid." }
+            ]
+          },
+          "layout_roha_pbv2_document_list": {
+            "key": "layout_roha_pbv2_document_list",
+            "name": "document_list",
+            "label": "Document Download List",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_dl_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_dl_heading", "label": "Heading", "name": "heading", "type": "text" },
+              {
+                "key": "field_roha_pbv2_dl_documents", "label": "Documents", "name": "documents", "type": "repeater",
+                "min": 0, "max": 30, "layout": "table", "button_label": "Add Document",
+                "instructions": "Leave empty to show the placeholder text below instead.",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_dl_doc_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+                  { "key": "field_roha_pbv2_dl_doc_file", "label": "File", "name": "file", "type": "file", "return_format": "array" }
+                ]
+              },
+              { "key": "field_roha_pbv2_dl_empty_text", "label": "Empty State Text", "name": "empty_text", "type": "textarea", "rows": 2, "instructions": "Shown when there are no documents yet." }
+            ]
+          },
+          "layout_roha_pbv2_card_grid": {
+            "key": "layout_roha_pbv2_card_grid",
+            "name": "card_grid",
+            "label": "Link / Preview Card Grid",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_cg_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_cg_heading", "label": "Heading", "name": "heading", "type": "text" },
+              { "key": "field_roha_pbv2_cg_description", "label": "Description", "name": "description", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_cg_cards", "label": "Cards", "name": "cards", "type": "repeater",
+                "min": 1, "max": 12, "layout": "block", "button_label": "Add Card",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_cg_card_icon", "label": "Icon Class", "name": "icon_class", "type": "text", "instructions": "A Font Awesome class, e.g. fas fa-building.", "wrapper": { "width": "50" } },
+                  { "key": "field_roha_pbv2_cg_card_large", "label": "Show as large / full-width card", "name": "is_large", "type": "true_false", "ui": 1, "default_value": 0, "wrapper": { "width": "50" } },
+                  { "key": "field_roha_pbv2_cg_card_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+                  { "key": "field_roha_pbv2_cg_card_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3 },
+                  { "key": "field_roha_pbv2_cg_card_link", "label": "Link", "name": "link", "type": "link", "return_format": "array", "wrapper": { "width": "70" } },
+                  {
+                    "key": "field_roha_pbv2_cg_card_button_label", "label": "Button Label (large card only)", "name": "button_label", "type": "text", "wrapper": { "width": "30" },
+                    "conditional_logic": [ [ { "field": "field_roha_pbv2_cg_card_large", "operator": "==", "value": "1" } ] ]
+                  }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_team_grid": {
+            "key": "layout_roha_pbv2_team_grid",
+            "name": "team_grid",
+            "label": "Team / Leadership Grid",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_tg_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_tg_heading", "label": "Heading", "name": "heading", "type": "text" },
+              { "key": "field_roha_pbv2_tg_description", "label": "Description", "name": "description", "type": "textarea", "rows": 2 },
+              {
+                "key": "field_roha_pbv2_tg_groups", "label": "Groups", "name": "groups", "type": "repeater",
+                "min": 1, "max": 6, "layout": "block", "button_label": "Add Group",
+                "instructions": "e.g. Executive Team, Core Team, Advisors.",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_tg_group_label", "label": "Group Label", "name": "group_label", "type": "text", "required": 1 },
+                  { "key": "field_roha_pbv2_tg_group_layout", "label": "Layout", "name": "layout", "type": "select", "choices": { "grid": "Grid", "scroll": "Horizontal scroll" }, "default_value": "grid", "ui": 1 },
+                  {
+                    "key": "field_roha_pbv2_tg_members", "label": "Members", "name": "members", "type": "repeater",
+                    "min": 1, "max": 20, "layout": "table", "button_label": "Add Member",
+                    "sub_fields": [
+                      { "key": "field_roha_pbv2_tg_member_photo", "label": "Photo", "name": "photo", "type": "image", "return_format": "array", "preview_size": "thumbnail", "wrapper": { "width": "20" } },
+                      { "key": "field_roha_pbv2_tg_member_name", "label": "Full Name", "name": "name", "type": "text", "required": 1, "wrapper": { "width": "40" } },
+                      { "key": "field_roha_pbv2_tg_member_role", "label": "Role", "name": "role", "type": "text", "wrapper": { "width": "40" } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_contact_block": {
+            "key": "layout_roha_pbv2_contact_block",
+            "name": "contact_block",
+            "label": "Contact Details + Map",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_cb_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_cb_heading", "label": "Heading", "name": "heading", "type": "text" },
+              { "key": "field_roha_pbv2_cb_address", "label": "Address", "name": "address", "type": "textarea", "rows": 2 },
+              { "key": "field_roha_pbv2_cb_phone_label", "label": "Phone Label", "name": "phone_label", "type": "text", "default_value": "Tel", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_cb_phone", "label": "Phone Number", "name": "phone", "type": "text", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_cb_email_label", "label": "Email Label", "name": "email_label", "type": "text", "default_value": "Mail", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_cb_email", "label": "Email Address", "name": "email", "type": "email", "wrapper": { "width": "50" } },
+              {
+                "key": "field_roha_pbv2_cb_social_links", "label": "Social Links", "name": "social_links", "type": "repeater",
+                "min": 0, "max": 10, "layout": "table", "button_label": "Add Social Link",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_cb_social_label", "label": "Label", "name": "label", "type": "text", "instructions": "Short badge text, e.g. \"in\" or \"FB\".", "wrapper": { "width": "20" } },
+                  { "key": "field_roha_pbv2_cb_social_aria_label", "label": "Platform Name", "name": "aria_label", "type": "text", "placeholder": "LinkedIn", "wrapper": { "width": "30" } },
+                  { "key": "field_roha_pbv2_cb_social_url", "label": "URL", "name": "url", "type": "url", "wrapper": { "width": "50" } }
+                ]
+              },
+              { "key": "field_roha_pbv2_cb_map_url", "label": "Map Embed URL", "name": "map_embed_url", "type": "url", "instructions": "The Google Maps embed src URL." }
+            ]
+          },
+          "layout_roha_pbv2_faq": {
+            "key": "layout_roha_pbv2_faq",
+            "name": "faq",
+            "label": "FAQ / Accordion",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_faq_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_faq_heading", "label": "Heading", "name": "heading", "type": "text" },
+              { "key": "field_roha_pbv2_faq_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium", "instructions": "Optional, shown beside the accordion." },
+              {
+                "key": "field_roha_pbv2_faq_items", "label": "FAQ Items", "name": "items", "type": "repeater",
+                "min": 1, "max": 20, "layout": "block", "button_label": "Add FAQ",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_faq_question", "label": "Question", "name": "question", "type": "text", "required": 1 },
+                  { "key": "field_roha_pbv2_faq_answer", "label": "Answer", "name": "answer", "type": "textarea", "rows": 3, "instructions": "HTML allowed, e.g. <a href=\"...\">...</a>." }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_tabs": {
+            "key": "layout_roha_pbv2_tabs",
+            "name": "tabs",
+            "label": "Tabs",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_tabs_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text" },
+              { "key": "field_roha_pbv2_tabs_heading", "label": "Heading", "name": "heading", "type": "text" },
+              {
+                "key": "field_roha_pbv2_tabs_items", "label": "Tab Items", "name": "items", "type": "repeater",
+                "min": 1, "max": 10, "layout": "block", "button_label": "Add Tab",
+                "sub_fields": [
+                  { "key": "field_roha_pbv2_tabs_item_title", "label": "Tab Title", "name": "tab_title", "type": "text", "required": 1 },
+                  { "key": "field_roha_pbv2_tabs_item_content", "label": "Tab Content", "name": "tab_content", "type": "textarea", "rows": 5, "instructions": "HTML allowed." }
+                ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_newsletter": {
+            "key": "layout_roha_pbv2_newsletter",
+            "name": "newsletter",
+            "label": "Newsletter Signup",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_nl_heading", "label": "Heading", "name": "heading", "type": "text", "instructions": "HTML allowed, e.g. <em>...</em>." },
+              { "key": "field_roha_pbv2_nl_text", "label": "Text", "name": "text", "type": "textarea", "rows": 2 },
+              { "key": "field_roha_pbv2_nl_placeholder", "label": "Email Field Placeholder", "name": "placeholder", "type": "text", "default_value": "Your email address", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_nl_button_label", "label": "Button Label", "name": "button_label", "type": "text", "default_value": "Subscribe", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_nl_action_url", "label": "Form Submit Endpoint", "name": "action_url", "type": "url", "instructions": "Until set, the form shows a placeholder note and submits to \"#\"." }
+            ]
+          },
+          "layout_roha_pbv2_news_featured": {
+            "key": "layout_roha_pbv2_news_featured",
+            "name": "news_featured",
+            "label": "News: Featured Item",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_roha_pbv2_nf_type", "label": "Featured Type", "name": "featured_type", "type": "select",
+                "instructions": "Which kind of item to feature. Each type has its own design below.",
+                "choices": { "press_release": "Press Release", "news": "News Article", "media": "Gallery / Media", "resource": "Resource" },
+                "default_value": "press_release", "allow_null": 0, "ui": 1, "multiple": 0
+              },
+              {
+                "key": "field_roha_pbv2_nf_press_release", "label": "Press Release", "name": "featured_press_release", "type": "post_object",
+                "instructions": "Leave empty to auto-feature the most recent press release.",
+                "post_type": [ "press_release" ], "return_format": "id", "ui": 1, "allow_null": 1,
+                "conditional_logic": [ [ { "field": "field_roha_pbv2_nf_type", "operator": "==", "value": "press_release" } ] ]
+              },
+              {
+                "key": "field_roha_pbv2_nf_news", "label": "News Article", "name": "featured_news", "type": "post_object",
+                "instructions": "Leave empty to auto-feature the most recent news article.",
+                "post_type": [ "news" ], "return_format": "id", "ui": 1, "allow_null": 1,
+                "conditional_logic": [ [ { "field": "field_roha_pbv2_nf_type", "operator": "==", "value": "news" } ] ]
+              },
+              {
+                "key": "field_roha_pbv2_nf_media", "label": "Gallery Item", "name": "featured_media", "type": "post_object",
+                "instructions": "Leave empty to auto-feature the most recent gallery item.",
+                "post_type": [ "gallery_item" ], "return_format": "id", "ui": 1, "allow_null": 1,
+                "conditional_logic": [ [ { "field": "field_roha_pbv2_nf_type", "operator": "==", "value": "media" } ] ]
+              },
+              {
+                "key": "field_roha_pbv2_nf_resource", "label": "Resource", "name": "featured_resource", "type": "post_object",
+                "instructions": "Leave empty to auto-feature the most recently added resource.",
+                "post_type": [ "resource" ], "return_format": "id", "ui": 1, "allow_null": 1,
+                "conditional_logic": [ [ { "field": "field_roha_pbv2_nf_type", "operator": "==", "value": "resource" } ] ]
+              }
+            ]
+          },
+          "layout_roha_pbv2_news_archive": {
+            "key": "layout_roha_pbv2_news_archive",
+            "name": "news_archive",
+            "label": "News: Archive List",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_na_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text", "default_value": "Press Releases", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_na_heading", "label": "Heading", "name": "heading", "type": "textarea", "rows": 2, "default_value": "Official announcements <em>archive</em>", "instructions": "HTML allowed, e.g. <em>...</em>." },
+              {
+                "key": "field_roha_pbv2_na_articles", "label": "Articles", "name": "articles", "type": "post_object",
+                "instructions": "Pick the exact articles to list, in the order you want them shown — drag rows inside the field to reorder. Nothing is pulled in automatically; leave empty to show nothing.",
+                "post_type": [ "news", "press_release" ], "multiple": 1, "return_format": "id", "ui": 1, "allow_null": 1
+              }
+            ]
+          },
+          "layout_roha_pbv2_news_grid": {
+            "key": "layout_roha_pbv2_news_grid",
+            "name": "news_grid",
+            "label": "News: Card Grid",
+            "display": "block",
+            "sub_fields": [
+              { "key": "field_roha_pbv2_ng_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text", "default_value": "Library", "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_ng_post_type", "label": "Source", "name": "post_type", "type": "select", "choices": { "news": "News Articles", "press_release": "Press Releases" }, "default_value": "news", "ui": 1, "wrapper": { "width": "50" } },
+              { "key": "field_roha_pbv2_ng_heading", "label": "Heading", "name": "heading", "type": "text", "default_value": "News & Insights" },
+              { "key": "field_roha_pbv2_ng_count", "label": "Number of items", "name": "count", "type": "number", "default_value": 9 }
+            ]
+          }
+        }
+      }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "default" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-builder.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-services.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-about-roha-health.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-the-hospital.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-esg-sustainability.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-career.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-contact-us.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-resources.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-news-media.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-press-release.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-progress-milestones.php" } ],
+      [ { "param": "page_template", "operator": "==", "value": "page-gallery.php" } ],
+      [ { "param": "page_type", "operator": "==", "value": "front_page" } ],
+      [ { "param": "post_type", "operator": "==", "value": "news" } ],
+      [ { "param": "post_type", "operator": "==", "value": "press_release" } ],
+      [ { "param": "post_type", "operator": "==", "value": "gallery_item" } ],
+      [ { "param": "post_type", "operator": "==", "value": "job_vacancy" } ],
+      [ { "param": "post_type", "operator": "==", "value": "milestone" } ],
+      [ { "param": "post_type", "operator": "==", "value": "resource" } ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

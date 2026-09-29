@@ -151,8 +151,21 @@
       },
       { "key": "field_roha_esgpage_safety_button_label", "label": "Button Label", "name": "esgpage_safety_button_label", "type": "text", "default_value": "Download Health & Safety Policy" },
       { "key": "field_roha_esgpage_safety_pdf", "label": "Policy PDF", "name": "esgpage_safety_pdf", "type": "file", "return_format": "array" },
-      { "key": "field_roha_esgpage_safety_image", "label": "Image", "name": "esgpage_safety_image", "type": "image", "return_format": "array", "preview_size": "medium" },
-      { "key": "field_roha_esgpage_safety_image_caption", "label": "Image Caption", "name": "esgpage_safety_image_caption", "type": "text", "default_value": "Health & Safety on Site" },
+      {
+        "key": "field_roha_esgpage_safety_gallery",
+        "label": "Gallery Slides",
+        "name": "esgpage_safety_gallery",
+        "type": "repeater",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Slide",
+        "sub_fields": [
+          { "key": "field_roha_esgpage_safety_gallery_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium", "wrapper": { "width": "40" } },
+          { "key": "field_roha_esgpage_safety_gallery_caption_title", "label": "Caption (on image)", "name": "caption_title", "type": "text", "default_value": "Health & Safety on Site", "wrapper": { "width": "30" } },
+          { "key": "field_roha_esgpage_safety_gallery_caption_text", "label": "Caption (below image)", "name": "caption_text", "type": "text", "wrapper": { "width": "30" } }
+        ]
+      },
 
       { "key": "field_roha_esgpage_tab_disclosure", "label": "Disclosure", "type": "tab", "placement": "left" },
       { "key": "field_roha_esgpage_disclosure_eyebrow", "label": "Eyebrow", "name": "esgpage_disclosure_eyebrow", "type": "text", "default_value": "Disclosure & Certifications" },

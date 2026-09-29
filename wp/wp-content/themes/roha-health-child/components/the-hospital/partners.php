@@ -26,8 +26,8 @@ if ( ! $roha_hospital_partners ) {
         <div class="sec-head">
             <div class="sec-num">05</div>
             <div>
-                <div class="sec-lede"><?php echo esc_html( $roha_hospital_partners_lede ); ?></div>
-                <h2><?php echo wp_kses_post( $roha_hospital_partners_heading ); ?></h2>
+                <h2><?php echo wp_kses_post( $roha_hospital_partners_lede ); ?></h2>
+                <div class="sec-lede"><?php echo wp_kses_post( $roha_hospital_partners_heading ); ?></div>
             </div>
         </div>
         <div class="partner-grid visual-logos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; align-items: stretch; margin-top: 3rem;">

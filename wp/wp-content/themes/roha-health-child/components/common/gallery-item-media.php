@@ -1,28 +1,81 @@
 <?php
-$roha_gallery_media_ids = roha_get_gallery_media_ids( get_the_ID() );
+$roha_gallery_layout = get_field( 'gallery_layout' ) ?: 'photos_videos';
+
+$roha_share_url     = get_permalink();
+$roha_share_url_enc = urlencode( $roha_share_url );
+$roha_share_title   = urlencode( get_the_title() );
 ?>
 <!-- GALLERY ITEM MEDIA -->
-<div class="gallery-item-media">
-    <?php if ( $roha_gallery_media_ids ) : ?>
-        <div class="gallery-item-media-grid">
-            <?php foreach ( $roha_gallery_media_ids as $roha_gallery_media_index => $roha_gallery_media_id ) :
-                $roha_gallery_is_video = wp_attachment_is( 'video', $roha_gallery_media_id );
-                $roha_gallery_media_url = $roha_gallery_is_video ? wp_get_attachment_url( $roha_gallery_media_id ) : wp_get_attachment_image_url( $roha_gallery_media_id, 'large' );
-            ?>
-                <div class="gallery-item-media-cell<?php echo ( 0 === $roha_gallery_media_index ) ? ' gallery-item-media-cell-lead' : ''; ?>">
-                    <?php if ( $roha_gallery_is_video ) : ?>
-                        <video src="<?php echo esc_url( $roha_gallery_media_url ); ?>" controls></video>
-                    <?php else : ?>
-                        <img src="<?php echo esc_url( $roha_gallery_media_url ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" />
-                    <?php endif; ?>
-                </div>
-            <?php endforeach; ?>
-        </div>
-    <?php elseif ( has_post_thumbnail() ) : ?>
-        <div class="gallery-item-media-grid">
-            <div class="gallery-item-media-cell gallery-item-media-cell-lead">
-                <?php the_post_thumbnail( 'large' ); ?>
-            </div>
-        </div>
+<div class="gallery-item-media py-5 pt-1">
+    <?php if ( 'photos' === $roha_gallery_layout ) : ?>
+
+        <?php if ( have_rows( 'media_sections' ) ) : while ( have_rows( 'media_sections' ) ) : the_row();
+            roha_render_gallery_photo_section();
+        endwhile; endif; ?>
+
+    <?php elseif ( 'videos' === $roha_gallery_layout ) : ?>
+
+        <?php if ( have_rows( 'video_links' ) ) : while ( have_rows( 'video_links' ) ) : the_row();
+            roha_render_gallery_video_section();
+        endwhile; endif; ?>
+
+    <?php else : ?>
+
+        <?php if ( have_rows( 'gallery_content' ) ) : while ( have_rows( 'gallery_content' ) ) : the_row();
+            $roha_layout = get_row_layout();
+            if ( 'photo_section' === $roha_layout ) {
+                roha_render_gallery_photo_section();
+            } elseif ( 'video_section' === $roha_layout ) {
+                roha_render_gallery_video_section();
+            }
+        endwhile; endif; ?>
+
     <?php endif; ?>
 </div>
+
+<div class="gallery-item-media-foot py-5">
+    <div class="gallery-item-share">
+        <span class="gallery-item-share-label">Share this article</span>
+        <a href="https://twitter.com/intent/tweet?url=<?php echo $roha_share_url_enc; ?>&text=<?php echo $roha_share_title; ?>" class="gallery-item-share-link" target="_blank" rel="noopener" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo $roha_share_url_enc; ?>" class="gallery-item-share-link" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo $roha_share_url_enc; ?>" class="gallery-item-share-link" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:?subject=<?php echo $roha_share_title; ?>&body=<?php echo $roha_share_url_enc; ?>" class="gallery-item-share-link" aria-label="Share by email"><i class="fa-solid fa-envelope"></i></a>
+        <button type="button" class="gallery-item-share-link gallery-item-share-copy" data-share-url="<?php echo esc_url( $roha_share_url ); ?>" aria-label="Copy link"><i class="fa-solid fa-link"></i></button>
+    </div>
+</div>
+
+<script>
+(function () {
+    var copyButtons = document.querySelectorAll( '.gallery-item-share-copy' );
+
+    copyButtons.forEach( function ( button ) {
+        button.addEventListener( 'click', function () {
+            var url  = button.getAttribute( 'data-share-url' );
+            var icon = button.querySelector( 'i' );
+
+            var showCopied = function () {
+                icon.className = 'fa-solid fa-check';
+                button.classList.add( 'is-copied' );
+                setTimeout( function () {
+                    icon.className = 'fa-solid fa-link';
+                    button.classList.remove( 'is-copied' );
+                }, 2000 );
+            };
+
+            if ( navigator.clipboard && navigator.clipboard.writeText ) {
+                navigator.clipboard.writeText( url ).then( showCopied );
+            } else {
+                var temp = document.createElement( 'textarea' );
+                temp.value = url;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild( temp );
+                temp.select();
+                document.execCommand( 'copy' );
+                document.body.removeChild( temp );
+                showCopied();
+            }
+        } );
+    } );
+})();
+</script>

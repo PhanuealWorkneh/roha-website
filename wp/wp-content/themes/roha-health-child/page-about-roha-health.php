@@ -11,17 +11,28 @@ get_header();
 
 <style>
 <?php require ROHA_THEME_DIR . '/components/about-roha-health/about-roha-health.css'; ?>
+<?php require ROHA_THEME_DIR . '/components/builder/builder.css'; ?>
 </style>
 
 <!-- About Roha Health Page Components -->
 <div class="arh-page">
 <?php
-require ROHA_THEME_DIR . '/components/about-roha-health/hero.php';
-require ROHA_THEME_DIR . '/components/about-roha-health/about-health.php';
-require ROHA_THEME_DIR . '/components/about-roha-health/about-group.php';
-// require ROHA_THEME_DIR . '/components/about-roha-health/leadership.php';
-require ROHA_THEME_DIR . '/components/about-roha-health/foundation.php';
-require ROHA_THEME_DIR . '/components/about-roha-health/gallery.php';
+// Order & visibility editable on this page's edit screen, Sections tab.
+roha_render_ordered_sections(
+	'about_sections_order',
+	array(
+		'hero'         => '/components/about-roha-health/hero.php',
+		'about_health' => '/components/about-roha-health/about-health.php',
+		'about_group'  => '/components/about-roha-health/about-group.php',
+		'foundation'   => '/components/about-roha-health/foundation.php',
+	),
+	array(
+		array( 'section' => 'hero', 'enabled' => true ),
+		array( 'section' => 'about_health', 'enabled' => true ),
+		array( 'section' => 'about_group', 'enabled' => true ),
+		array( 'section' => 'foundation', 'enabled' => true ),
+	)
+);
 ?>
 </div>
 

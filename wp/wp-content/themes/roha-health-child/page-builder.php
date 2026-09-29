@@ -17,4 +17,6 @@ get_header();
 
 <?php roha_render_page_builder(); ?>
 
+<?php roha_render_page_builder( 'page_builder_v2' ); ?>
+
 <?php get_footer(); ?>

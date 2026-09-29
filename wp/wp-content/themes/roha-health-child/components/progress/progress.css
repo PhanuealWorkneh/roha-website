@@ -151,12 +151,40 @@
     color: #003854;
 }
 
+.progress-step-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.progress-step-title a:hover {
+    color: #007E76;
+}
+
 .progress-step-body {
     margin: 0;
     font-size: 15px;
     line-height: 1.75;
     color: #566B75;
     max-width: 420px;
+}
+
+.progress-step-body p {
+    margin: 0 0 12px;
+}
+
+.progress-step-readmore {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+}
+
+.progress-step-readmore:hover {
+    opacity: 0.75;
 }
 
 .progress-step-body p {
@@ -167,7 +195,10 @@
     margin-top: 12px;
 }
 
-/* ---- Media Panel (FIXED STICKY) ---- */
+/* ---- Media Panel ----
+   `position: sticky` here is a fallback only — it doesn't actually stick in
+   this page (see the ScrollTrigger.matchMedia pin in page-progress-milestones.php
+   for why and the real fix). Keep it in case that JS pin is ever removed. */
 .progress-media-wrapper {
     position: relative;
     align-self: start;
@@ -176,7 +207,7 @@
 
 .progress-media-panel {
     position: sticky;
-    top: 96px;
+    top: 96px !important;
     height: calc(100vh - 140px);
     max-height: 600px;
     border-radius: 4px;
@@ -337,6 +368,13 @@
     color: rgba(255, 255, 255, 0.82);
     font-size: 14.5px;
     line-height: 1.6;
+}
+
+.progress-newsletter-notice {
+    margin: 12px 0 0;
+    font-family: 'Roboto Serif', Georgia, serif;
+    font-size: 13.5px;
+    color: #F6F222;
 }
 
 .progress-newsletter-form {

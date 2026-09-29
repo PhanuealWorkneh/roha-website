@@ -1,0 +1,65 @@
+[
+  {
+    "key": "group_roha_gallery",
+    "title": "Gallery",
+    "fields": [
+      { "key": "field_roha_gallery_tab_sections", "label": "Sections", "type": "tab", "placement": "left" },
+      {
+        "key": "field_roha_gallery_sections_order",
+        "label": "Section Order &amp; Visibility",
+        "name": "gallery_sections_order",
+        "type": "repeater",
+        "instructions": "Drag rows to reorder sections on the page. Untick Enabled to hide a section without deleting its content. \"Page Builder Components (all)\" drops in every component from the Page Components panel (Custom Fields) as one block; once you've added components there and saved the page, each one also appears here individually so you can slot a single component in anywhere among the fixed sections.",
+        "min": 0,
+        "max": 10,
+        "layout": "table",
+        "button_label": "Add Section",
+        "sub_fields": [
+          {
+            "key": "field_roha_gallery_section_key",
+            "label": "Section",
+            "name": "section",
+            "type": "select",
+            "required": 1,
+            "instructions": "Individual Page Component rows only appear here after you've added them below and saved the page once. \"Grid\" is the filter tabs and tabbed item grid together — they stay one section since the tabs need to sit directly next to their content.",
+            "choices": {
+              "hero": "Hero",
+              "grid": "Grid (Filters + Items)",
+              "builder": "Page Builder Components (all)"
+            },
+            "default_value": "hero",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0
+          },
+          {
+            "key": "field_roha_gallery_section_enabled",
+            "label": "Enabled",
+            "name": "enabled",
+            "type": "true_false",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "On",
+            "ui_off_text": "Off"
+          }
+        ]
+      },
+
+      { "key": "field_roha_gallery_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      { "key": "field_roha_gallery_hero_tag", "label": "Tag", "name": "gallery_hero_tag", "type": "text", "default_value": "Gallery" },
+      { "key": "field_roha_gallery_hero_heading", "label": "Heading", "name": "gallery_hero_heading", "type": "textarea", "rows": 2, "default_value": "Photos & <em>videos</em>", "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_gallery_hero_sub", "label": "Subtext", "name": "gallery_hero_sub", "type": "textarea", "rows": 2, "default_value": "The campus, our people, and our progress — captured across events and construction milestones." }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-gallery.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

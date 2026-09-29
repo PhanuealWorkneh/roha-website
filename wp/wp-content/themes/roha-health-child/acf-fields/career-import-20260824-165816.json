@@ -1,0 +1,143 @@
+[
+  {
+    "key": "group_roha_career",
+    "title": "Careers",
+    "fields": [
+      { "key": "field_roha_career_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      { "key": "field_roha_career_hero_tag", "label": "Tag", "name": "career_hero_tag", "type": "text", "default_value": "Join the team" },
+      { "key": "field_roha_career_hero_heading", "label": "Heading", "name": "career_hero_heading", "type": "textarea", "rows": 2, "instructions": "HTML allowed, e.g. <em>...</em>." },
+      {
+        "key": "field_roha_career_hero_paragraphs",
+        "label": "Lead Paragraphs",
+        "name": "career_hero_paragraphs",
+        "type": "repeater",
+        "min": 1,
+        "max": 4,
+        "layout": "block",
+        "button_label": "Add Paragraph",
+        "sub_fields": [
+          { "key": "field_roha_career_hero_paragraph_text", "label": "Paragraph", "name": "text", "type": "textarea", "rows": 3, "instructions": "HTML allowed, e.g. <strong>...</strong>." }
+        ]
+      },
+      { "key": "field_roha_career_hero_cta_primary_label", "label": "Primary Button Label", "name": "career_hero_cta_primary_label", "type": "text", "default_value": "Register your interest", "wrapper": { "width": "50" } },
+      { "key": "field_roha_career_hero_cta_secondary_label", "label": "Secondary Button Label", "name": "career_hero_cta_secondary_label", "type": "text", "default_value": "View open positions", "wrapper": { "width": "50" } },
+
+      { "key": "field_roha_career_tab_why", "label": "Why Roha", "type": "tab", "placement": "left" },
+      { "key": "field_roha_career_why_eyebrow", "label": "Eyebrow", "name": "career_why_eyebrow", "type": "text", "default_value": "Why Roha" },
+      { "key": "field_roha_career_why_heading", "label": "Heading", "name": "career_why_heading", "type": "text", "default_value": "Why work at Roha Medical Campus" },
+      {
+        "key": "field_roha_career_why_items",
+        "label": "Reasons",
+        "name": "career_why_items",
+        "type": "repeater",
+        "instructions": "Icons are fixed in code and cycle by position — only the text here is editable.",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Reason",
+        "sub_fields": [
+          { "key": "field_roha_career_why_item_title", "label": "Title", "name": "title", "type": "text", "required": 1 },
+          { "key": "field_roha_career_why_item_desc", "label": "Description", "name": "description", "type": "textarea", "rows": 3 }
+        ]
+      },
+
+      { "key": "field_roha_career_tab_culture", "label": "Culture", "type": "tab", "placement": "left" },
+      { "key": "field_roha_career_culture_eyebrow", "label": "Eyebrow", "name": "career_culture_eyebrow", "type": "text", "default_value": "Our culture" },
+      { "key": "field_roha_career_culture_heading", "label": "Heading", "name": "career_culture_heading", "type": "text", "default_value": "Life at Roha" },
+      { "key": "field_roha_career_culture_desc", "label": "Description", "name": "career_culture_desc", "type": "textarea", "rows": 2 },
+      {
+        "key": "field_roha_career_culture_photos",
+        "label": "Photos",
+        "name": "career_culture_photos",
+        "type": "repeater",
+        "instructions": "For the default mosaic layout, use 6 photos in this order: Tall, Square, Square, Wide, Wide, Square.",
+        "min": 1,
+        "max": 8,
+        "layout": "block",
+        "button_label": "Add Photo",
+        "sub_fields": [
+          { "key": "field_roha_career_culture_photo_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "preview_size": "medium", "wrapper": { "width": "40" } },
+          { "key": "field_roha_career_culture_photo_caption", "label": "Caption", "name": "caption", "type": "text", "wrapper": { "width": "30" } },
+          {
+            "key": "field_roha_career_culture_photo_size",
+            "label": "Slot Size",
+            "name": "size",
+            "type": "select",
+            "choices": { "square": "Square", "tall": "Tall", "wide": "Wide" },
+            "default_value": "square",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "wrapper": { "width": "30" }
+          }
+        ]
+      },
+      { "key": "field_roha_career_culture_note", "label": "Note", "name": "career_culture_note", "type": "text", "default_value": "Replace each slot with a real photo — candid moments from actual team activities always land better than staged shots." },
+
+      { "key": "field_roha_career_tab_positions", "label": "Positions", "type": "tab", "placement": "left" },
+      { "key": "field_roha_career_positions_eyebrow", "label": "Eyebrow", "name": "career_positions_eyebrow", "type": "text", "default_value": "Opportunities" },
+      { "key": "field_roha_career_positions_heading", "label": "Heading", "name": "career_positions_heading", "type": "text", "default_value": "Currently open positions" },
+      {
+        "key": "field_roha_career_positions_items",
+        "label": "Open Positions",
+        "name": "career_positions_items",
+        "type": "repeater",
+        "instructions": "Leave empty to show the \"no positions currently open\" placeholder message instead.",
+        "min": 0,
+        "max": 40,
+        "layout": "block",
+        "button_label": "Add Position",
+        "sub_fields": [
+          { "key": "field_roha_career_position_title", "label": "Title", "name": "title", "type": "text", "required": 1, "wrapper": { "width": "40" } },
+          { "key": "field_roha_career_position_department", "label": "Department", "name": "department", "type": "text", "wrapper": { "width": "20" } },
+          { "key": "field_roha_career_position_type", "label": "Type", "name": "type", "type": "text", "default_value": "Full-time", "wrapper": { "width": "20" } },
+          { "key": "field_roha_career_position_location", "label": "Location", "name": "location", "type": "text", "default_value": "Addis Ababa, Ethiopia", "wrapper": { "width": "20" } }
+        ]
+      },
+      { "key": "field_roha_career_positions_apply_label", "label": "Apply Button Label", "name": "career_positions_apply_label", "type": "text", "default_value": "Apply now", "wrapper": { "width": "50" } },
+      { "key": "field_roha_career_positions_note", "label": "Note", "name": "career_positions_note", "type": "text", "default_value": "More positions will be advertised here as the campus approaches opening. Register your interest below to be notified first.", "wrapper": { "width": "50" } },
+      { "key": "field_roha_career_positions_empty_title", "label": "Empty State Title", "name": "career_positions_empty_title", "type": "text", "default_value": "No positions currently open", "instructions": "Shown instead of the list above when there are no open positions." },
+      { "key": "field_roha_career_positions_empty_text", "label": "Empty State Text", "name": "career_positions_empty_text", "type": "textarea", "rows": 2, "default_value": "We are still in the pre-opening phase. Register your interest below and we will reach out as soon as roles matching your profile are advertised — often before any external posting." },
+
+      { "key": "field_roha_career_tab_form", "label": "Form", "type": "tab", "placement": "left" },
+      { "key": "field_roha_career_form_eyebrow", "label": "Eyebrow", "name": "career_form_eyebrow", "type": "text", "default_value": "Get in touch" },
+      { "key": "field_roha_career_form_heading", "label": "Heading", "name": "career_form_heading", "type": "text", "default_value": "Register your interest" },
+      { "key": "field_roha_career_form_desc", "label": "Description", "name": "career_form_desc", "type": "textarea", "rows": 3 },
+      {
+        "key": "field_roha_career_form_button_label",
+        "label": "Submit Button Label",
+        "name": "career_form_button_label",
+        "type": "text",
+        "default_value": "Submit expression of interest"
+      },
+      {
+        "key": "field_roha_career_form_note",
+        "label": "Privacy Note",
+        "name": "career_form_note",
+        "type": "textarea",
+        "rows": 2,
+        "instructions": "Shown below the submit button."
+      },
+      { "key": "field_roha_career_form_success_heading", "label": "Success Heading", "name": "career_form_success_heading", "type": "text", "default_value": "Thank you — we've received your interest." },
+      {
+        "key": "field_roha_career_form_success_text",
+        "label": "Success Text",
+        "name": "career_form_success_text",
+        "type": "textarea",
+        "rows": 2,
+        "instructions": "Shown after a successful submission. HTML allowed, e.g. a link to the Newsroom."
+      }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-career.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

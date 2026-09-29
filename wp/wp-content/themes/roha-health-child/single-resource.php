@@ -1,21 +1,10 @@
 <?php
 /**
  * Single template for the "resource" post type.
- * Deliberately minimal: title, category, and a link to the file — the
- * post itself only has those three things to edit.
  */
 
 get_header( 'home' );
-
-while ( have_posts() ) :
-	the_post();
-
-	$roha_resource_terms = get_the_terms( get_the_ID(), 'resource_category' );
-	$roha_resource_category = ( $roha_resource_terms && ! is_wp_error( $roha_resource_terms ) ) ? $roha_resource_terms[0]->name : '';
-
-	$roha_resource_file     = get_field( 'resource_file' );
-	$roha_resource_file_url = ! empty( $roha_resource_file['url'] ) ? $roha_resource_file['url'] : '';
-	?>
+?>
 
 <style>
 .resource-single { max-width: 640px; margin: 0 auto; padding: 140px 32px 100px; text-align: center; font-family: 'Roboto Serif', Georgia, serif; }
@@ -25,25 +14,24 @@ while ( have_posts() ) :
 .resource-single-btn:hover { background: #002A40; }
 .resource-single-pending { font-style: italic; color: #566B75; }
 .resource-single-back { display: inline-flex; margin-top: 40px; color: #566B75; font-family: 'Poppins', Arial, sans-serif; font-size: 12.5px; text-decoration: none; }
+<?php require ROHA_THEME_DIR . '/components/builder/builder.css'; ?>
 </style>
 
-<div class="resource-single">
-    <?php if ( $roha_resource_category ) : ?>
-    <div class="resource-single-category"><?php echo esc_html( $roha_resource_category ); ?></div>
-    <?php endif; ?>
+<?php while ( have_posts() ) : the_post(); ?>
 
-    <h1><?php the_title(); ?></h1>
-
-    <?php if ( $roha_resource_file_url ) : ?>
-    <a href="<?php echo esc_url( $roha_resource_file_url ); ?>" class="resource-single-btn" target="_blank" rel="noopener noreferrer">Download ↓</a>
-    <?php else : ?>
-    <p class="resource-single-pending">No file uploaded yet.</p>
-    <?php endif; ?>
-
-    <br>
-    <a href="<?php echo esc_url( roha_page_url( 'resources' ) ); ?>" class="resource-single-back">← Back to Resources</a>
-</div>
+<?php
+// Order & visibility editable on this resource's edit screen, Sections tab.
+roha_render_ordered_sections(
+	'resource_sections_order',
+	array(
+		'details' => '/components/common/resource-details.php',
+	),
+	array(
+		array( 'section' => 'details', 'enabled' => true ),
+	)
+);
+?>
 
 <?php endwhile; ?>
 
-<?php get_footer( 'home' ); ?>
+<?php get_footer(); ?>

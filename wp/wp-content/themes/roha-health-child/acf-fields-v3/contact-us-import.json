@@ -1,0 +1,298 @@
+[
+    {
+        "key": "group_roha_contact",
+        "title": "Contact Us",
+        "fields": [
+            {
+                "key": "field_roha_contact_tab_sections",
+                "label": "Sections",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_contact_sections_order",
+                "label": "Section Order &amp; Visibility",
+                "name": "contact_sections_order",
+                "type": "repeater",
+                "instructions": "Drag rows to reorder sections on the page. Untick Enabled to hide a section without deleting its content. \"Page Builder Components (all)\" drops in every component from the Page Components panel (Custom Fields) as one block; once you've added components there and saved the page, each one also appears here individually so you can slot a single component in anywhere among the fixed sections.",
+                "min": 0,
+                "max": 10,
+                "layout": "table",
+                "button_label": "Add Section",
+                "sub_fields": [
+                    {
+                        "key": "field_roha_contact_section_key",
+                        "label": "Section",
+                        "name": "section",
+                        "type": "select",
+                        "required": 1,
+                        "instructions": "Individual Page Component rows only appear here after you've added them below and saved the page once.",
+                        "choices": {
+                            "hero": "Hero",
+                            "details": "Details",
+                            "form": "Form",
+                            "newsletter": "Newsletter",
+                            "builder": "Page Builder Components (all)"
+                        },
+                        "default_value": "hero",
+                        "allow_null": 0,
+                        "multiple": 0,
+                        "ui": 0
+                    },
+                    {
+                        "key": "field_roha_contact_section_enabled",
+                        "label": "Enabled",
+                        "name": "enabled",
+                        "type": "true_false",
+                        "default_value": 1,
+                        "ui": 1,
+                        "ui_on_text": "On",
+                        "ui_off_text": "Off"
+                    }
+                ]
+            },
+            {
+                "key": "field_roha_contact_tab_hero",
+                "label": "Hero",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_contact_hero_tag",
+                "label": "Tag",
+                "name": "contact_hero_tag",
+                "type": "text",
+                "default_value": "Contact Us"
+            },
+            {
+                "key": "field_roha_contact_hero_heading",
+                "label": "Heading",
+                "name": "contact_hero_heading",
+                "type": "textarea",
+                "rows": 2,
+                "instructions": "HTML allowed, e.g. <em>...</em>."
+            },
+            {
+                "key": "field_roha_contact_hero_sub",
+                "label": "Subtext",
+                "name": "contact_hero_sub",
+                "type": "textarea",
+                "rows": 2
+            },
+            {
+                "key": "field_roha_contact_tab_details",
+                "label": "Details",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_contact_details_eyebrow",
+                "label": "Eyebrow",
+                "name": "contact_details_eyebrow",
+                "type": "text",
+                "default_value": "Visit Us"
+            },
+            {
+                "key": "field_roha_contact_details_heading",
+                "label": "Heading",
+                "name": "contact_details_heading",
+                "type": "textarea",
+                "rows": 2,
+                "instructions": "HTML allowed, e.g. <em>...</em>."
+            },
+            {
+                "key": "field_roha_contact_details_address",
+                "label": "Address",
+                "name": "contact_details_address",
+                "type": "textarea",
+                "rows": 2
+            },
+            {
+                "key": "field_roha_contact_details_phone_label",
+                "label": "Phone Label",
+                "name": "contact_details_phone_label",
+                "type": "text",
+                "default_value": "Tel",
+                "wrapper": {
+                    "width": "50"
+                }
+            },
+            {
+                "key": "field_roha_contact_details_phone",
+                "label": "Phone Number",
+                "name": "contact_details_phone",
+                "type": "text",
+                "instructions": "Displayed as-is; the tel: link is generated automatically from the digits.",
+                "wrapper": {
+                    "width": "50"
+                }
+            },
+            {
+                "key": "field_roha_contact_details_email_label",
+                "label": "Email Label",
+                "name": "contact_details_email_label",
+                "type": "text",
+                "default_value": "Mail",
+                "wrapper": {
+                    "width": "50"
+                }
+            },
+            {
+                "key": "field_roha_contact_details_email",
+                "label": "Email Address",
+                "name": "contact_details_email",
+                "type": "email",
+                "wrapper": {
+                    "width": "50"
+                }
+            },
+            {
+                "key": "field_roha_contact_details_social_links",
+                "label": "Social Links",
+                "name": "contact_details_social_links",
+                "type": "repeater",
+                "min": 0,
+                "max": 10,
+                "layout": "table",
+                "button_label": "Add Social Link",
+                "sub_fields": [
+                    {
+                        "key": "field_roha_contact_social_label",
+                        "label": "Label",
+                        "name": "label",
+                        "type": "text",
+                        "instructions": "Short badge text, e.g. \"in\" or \"FB\".",
+                        "wrapper": {
+                            "width": "20"
+                        }
+                    },
+                    {
+                        "key": "field_roha_contact_social_aria_label",
+                        "label": "Platform Name",
+                        "name": "aria_label",
+                        "type": "text",
+                        "placeholder": "LinkedIn",
+                        "wrapper": {
+                            "width": "30"
+                        }
+                    },
+                    {
+                        "key": "field_roha_contact_social_url",
+                        "label": "URL",
+                        "name": "url",
+                        "type": "url",
+                        "wrapper": {
+                            "width": "50"
+                        }
+                    }
+                ]
+            },
+            {
+                "key": "field_roha_contact_details_map_embed_url",
+                "label": "Map Embed URL",
+                "name": "contact_details_map_embed_url",
+                "type": "url",
+                "instructions": "The Google Maps embed src URL."
+            },
+            {
+                "key": "field_roha_contact_tab_form",
+                "label": "Form",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_contact_form_eyebrow",
+                "label": "Eyebrow",
+                "name": "contact_form_eyebrow",
+                "type": "text",
+                "default_value": "Send a Message"
+            },
+            {
+                "key": "field_roha_contact_form_heading",
+                "label": "Heading",
+                "name": "contact_form_heading",
+                "type": "textarea",
+                "rows": 2,
+                "instructions": "HTML allowed, e.g. <em>...</em>."
+            },
+            {
+                "key": "field_roha_contact_form_button_label",
+                "label": "Button Label",
+                "name": "contact_form_button_label",
+                "type": "text",
+                "default_value": "Send Message"
+            },
+            {
+                "key": "field_roha_contact_form_action_url",
+                "label": "Form Submit Endpoint",
+                "name": "contact_form_action_url",
+                "type": "url",
+                "instructions": "e.g. the Zoho form endpoint. Until this is set, the page shows a placeholder note and the form submits to \"#\"."
+            },
+            {
+                "key": "field_roha_contact_form_note",
+                "label": "Placeholder Note",
+                "name": "contact_form_note",
+                "type": "text",
+                "instructions": "Only shown while the submit endpoint above is empty."
+            },
+            {
+                "key": "field_roha_contact_tab_newsletter",
+                "label": "Newsletter",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_contact_newsletter_eyebrow",
+                "label": "Eyebrow",
+                "name": "contact_newsletter_eyebrow",
+                "type": "text",
+                "default_value": "Stay Updated"
+            },
+            {
+                "key": "field_roha_contact_newsletter_heading",
+                "label": "Heading",
+                "name": "contact_newsletter_heading",
+                "type": "textarea",
+                "rows": 2,
+                "instructions": "HTML allowed, e.g. <em>...</em>."
+            },
+            {
+                "key": "field_roha_contact_newsletter_text",
+                "label": "Text",
+                "name": "contact_newsletter_text",
+                "type": "text"
+            },
+            {
+                "key": "field_roha_contact_newsletter_button_label",
+                "label": "Button Label",
+                "name": "contact_newsletter_button_label",
+                "type": "text",
+                "default_value": "Join"
+            },
+            {
+                "key": "field_roha_contact_newsletter_action_url",
+                "label": "Form Submit Endpoint",
+                "name": "contact_newsletter_action_url",
+                "type": "url"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-contact-us.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "show_in_rest": 0
+    }
+]

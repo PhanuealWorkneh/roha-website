@@ -44,8 +44,8 @@ if ( ! $roha_hospital_standards_features ) {
         <div class="sec-head">
             <div class="sec-num">02</div>
             <div>
-                <div class="sec-lede"><?php echo esc_html( $roha_hospital_standards_lede ); ?></div>
-                <h2 style="color:#fff;"><?php echo wp_kses_post( $roha_hospital_standards_heading ); ?></h2>
+                <h2 style="color:#fff;"><?php echo wp_kses_post( $roha_hospital_standards_lede ); ?></h2>
+                <div class="sec-lede"><?php echo wp_kses_post( $roha_hospital_standards_heading ); ?></div>
             </div>
         </div>
 

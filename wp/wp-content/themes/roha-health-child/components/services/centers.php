@@ -2,7 +2,8 @@
 /**
  * ========== CENTERS OF EXCELLENCE ==========
  * Content editable on this page's edit screen, Centers tab.
- * Icons are fixed in code and cycle by position — only the text is editable.
+ * Each center can optionally upload its own icon image (WebP/PNG); when
+ * none is uploaded, a built-in icon is used and cycles by position.
  */
 
 $roha_services_centers_eyebrow = get_field( 'services_centers_eyebrow' ) ?: 'Centers of Excellence';
@@ -94,8 +95,8 @@ $roha_services_icon_count = count( $roha_services_center_icons );
 <section class="services-section services-section-soft">
     <div class="wrap">
         <div class="services-sec-top">
-            <div class="services-eyebrow"><?php echo esc_html( $roha_services_centers_eyebrow ); ?></div>
-            <h2 class="services-h2"><?php echo esc_html( $roha_services_centers_heading ); ?></h2>
+            <h2 class="services-h2"><?php echo wp_kses_post( $roha_services_centers_eyebrow ); ?></h2>
+            <div class="services-eyebrow"><?php echo esc_html( $roha_services_centers_heading ); ?></div>
             <p class="services-sec-desc"><?php echo esc_html( $roha_services_centers_desc ); ?></p>
         </div>
 
@@ -105,7 +106,11 @@ $roha_services_icon_count = count( $roha_services_center_icons );
                 ?>
             <div class="services-center-card">
                 <div class="services-center-icon" style="background:<?php echo esc_attr( $roha_center_icon['bg'] ); ?>;">
-                    <?php echo $roha_center_icon['svg']; ?>
+                    <?php if ( ! empty( $roha_center['icon']['url'] ) ) : ?>
+                        <img src="<?php echo esc_url( $roha_center['icon']['url'] ); ?>" alt="" width="24" height="24" loading="lazy" />
+                    <?php else : ?>
+                        <?php echo $roha_center_icon['svg']; ?>
+                    <?php endif; ?>
                 </div>
                 <h3 class="services-h3"><?php echo wp_kses_post( $roha_center['title'] ); ?></h3>
                 <p class="services-center-lede"><?php echo esc_html( $roha_center['lede'] ); ?></p>

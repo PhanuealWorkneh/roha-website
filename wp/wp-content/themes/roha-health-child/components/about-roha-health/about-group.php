@@ -3,7 +3,8 @@
  * ========== 02: ABOUT ROHA GROUP ==========
  * Content editable on this page's edit screen, About Roha Group tab.
  */
-
+$roha_about_group_section_title = get_field( 'about_roha_group_section_header' ) ?: 'About Roha Group';
+$roha_about_group_num  = get_field( 'about_group_num' ) ?: '02';
 $roha_about_group_lead = get_field( 'about_group_lead' ) ?: 'Responsible investment. Lasting impact.';
 
 $roha_about_group_paragraphs = get_field( 'about_group_paragraphs' );
@@ -21,11 +22,13 @@ $roha_about_group_quote_role = get_field( 'about_group_quote_role' ) ?: 'Executi
 <section class="arh-section-dark">
     <div class="arh-section-grid">
         <div class="arh-section-num-col">
-            <div class="arh-section-num">02</div>
+            <div class="arh-section-num"><?php echo esc_html( $roha_about_group_num ); ?></div>
         </div>
         <div class="arh-section-body">
             <div class="arh-section-head">
-                <h2 class="arh-section-title">About Roha Group</h2>
+                  <h2 class="arh-section-title">
+                    <?php echo esc_html($roha_about_group_section_title); ?>
+                </h2>
             </div>
             <p class="arh-section-lead"><?php echo esc_html( $roha_about_group_lead ); ?></p>
             <div class="arh-section-content">

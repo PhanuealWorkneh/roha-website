@@ -1,0 +1,133 @@
+[
+    {
+        "key": "group_roha_footer_settings",
+        "title": "Footer Settings",
+        "fields": [
+            {
+                "key": "field_roha_footer_logo",
+                "label": "Logo",
+                "name": "footer_logo",
+                "type": "image",
+                "return_format": "url",
+                "preview_size": "medium"
+            },
+            {
+                "key": "field_roha_footer_brand_title",
+                "label": "Brand Title",
+                "name": "footer_brand_title",
+                "type": "text",
+                "default_value": "Roha Medical Campus"
+            },
+            {
+                "key": "field_roha_footer_tagline",
+                "label": "Tagline",
+                "name": "footer_tagline",
+                "type": "textarea",
+                "rows": 3,
+                "default_value": "An integrated health campus under development in Addis Ababa, Ethiopia — built for the continent."
+            },
+            {
+                "key": "field_roha_footer_contact_details",
+                "label": "Contact Details",
+                "name": "footer_contact_details",
+                "type": "repeater",
+                "instructions": "Add as many addresses, phone numbers, or email addresses as needed. Each renders on its own line; Phone and Email automatically become tel:/mailto: links.",
+                "layout": "table",
+                "button_label": "Add Contact Detail",
+                "sub_fields": [
+                    {
+                        "key": "field_roha_footer_contact_type",
+                        "label": "Type",
+                        "name": "type",
+                        "type": "select",
+                        "choices": {
+                            "address": "Address",
+                            "phone": "Phone",
+                            "email": "Email"
+                        },
+                        "default_value": "address",
+                        "allow_null": 0,
+                        "wrapper": {
+                            "width": "25"
+                        }
+                    },
+                    {
+                        "key": "field_roha_footer_contact_value",
+                        "label": "Value",
+                        "name": "value",
+                        "type": "text",
+                        "wrapper": {
+                            "width": "75"
+                        }
+                    }
+                ]
+            },
+            {
+                "key": "field_roha_footer_copyright",
+                "label": "Copyright Name",
+                "name": "footer_copyright",
+                "type": "text",
+                "instructions": "Shown as \"© {year} {this}. All rights reserved.\" at the bottom of the footer.",
+                "default_value": "Roha Health"
+            },
+            {
+                "key": "field_roha_footer_social_links",
+                "label": "Social Media Links",
+                "name": "footer_social_links",
+                "type": "repeater",
+                "instructions": "Add, remove, and reorder social icons freely. \"Icon Class\" is a Font Awesome class, e.g. fa-brands fa-tiktok.",
+                "layout": "table",
+                "button_label": "Add Social Link",
+                "sub_fields": [
+                    {
+                        "key": "field_roha_footer_social_icon",
+                        "label": "Icon Class",
+                        "name": "icon_class",
+                        "type": "text",
+                        "placeholder": "fa-brands fa-tiktok",
+                        "wrapper": {
+                            "width": "40"
+                        }
+                    },
+                    {
+                        "key": "field_roha_footer_social_label",
+                        "label": "Label",
+                        "name": "label",
+                        "type": "text",
+                        "instructions": "For accessibility, e.g. TikTok.",
+                        "placeholder": "TikTok",
+                        "wrapper": {
+                            "width": "30"
+                        }
+                    },
+                    {
+                        "key": "field_roha_footer_social_url",
+                        "label": "URL",
+                        "name": "url",
+                        "type": "url",
+                        "wrapper": {
+                            "width": "30"
+                        }
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "roha-footer-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "show_in_rest": 0
+    }
+]

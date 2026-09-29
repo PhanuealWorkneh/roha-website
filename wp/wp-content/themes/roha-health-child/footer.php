@@ -1,11 +1,56 @@
 <!-- ========== FOOTER ========== -->
+<?php
+$roha_footer_logo      = get_field( 'footer_logo', 'option' ) ?: ROHA_THEME_URI . '/assets/images/roha logo-01.png';
+$roha_footer_title     = get_field( 'footer_brand_title', 'option' ) ?: 'Roha Medical Campus';
+$roha_footer_tagline   = get_field( 'footer_tagline', 'option' ) ?: 'An integrated health campus under development in Addis Ababa, Ethiopia — built for the continent.';
+$roha_footer_contacts  = get_field( 'footer_contact_details', 'option' );
+$roha_footer_copyright = get_field( 'footer_copyright', 'option' ) ?: 'Roha Health';
+$roha_footer_socials   = get_field( 'footer_social_links', 'option' );
+
+if ( ! $roha_footer_contacts ) {
+	$roha_footer_contacts = array(
+		array( 'type' => 'address', 'value' => '379 Cape Verde Street' ),
+		array( 'type' => 'phone', 'value' => '+251 1163 93 910' ),
+		array( 'type' => 'email', 'value' => 'info@rohahealth.com' ),
+	);
+}
+?>
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <img class="footer-logo" src="<?php echo esc_url( get_theme_mod( 'roha_footer_logo', ROHA_THEME_URI . '/assets/images/roha logo-01.png' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" height="40">
-      <h3><?php echo esc_html( get_theme_mod( 'roha_footer_brand_title', 'Roha Medical Campus' ) ); ?></h3>
-      <p><?php echo esc_html( get_theme_mod( 'roha_footer_tagline', 'An integrated health campus under development in Addis Ababa, Ethiopia — built for the continent.' ) ); ?></p>
-      <address><?php echo esc_html( get_theme_mod( 'roha_footer_address', '379 Cape Verde Street' ) ); ?><br><?php echo esc_html( get_theme_mod( 'roha_footer_phone', '+251 1163 93 910' ) ); ?><br><?php echo esc_html( get_theme_mod( 'roha_footer_email', 'info@rohahealth.com' ) ); ?></address>
+      <img class="footer-logo" src="<?php echo esc_url( $roha_footer_logo ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" height="40">
+      <h3><?php echo esc_html( $roha_footer_title ); ?></h3>
+      <p><?php echo esc_html( $roha_footer_tagline ); ?></p>
+      <address>
+        <?php foreach ( $roha_footer_contacts as $roha_i => $roha_contact ) :
+          if ( empty( $roha_contact['value'] ) ) {
+            continue;
+          }
+          if ( $roha_i > 0 ) {
+            echo '<br>';
+          }
+          $roha_href = roha_footer_contact_href( $roha_contact['type'], $roha_contact['value'] );
+          if ( $roha_href ) :
+        ?>
+          <a href="<?php echo esc_attr( $roha_href ); ?>"><?php echo esc_html( $roha_contact['value'] ); ?></a>
+        <?php else : ?>
+          <?php echo esc_html( $roha_contact['value'] ); ?>
+        <?php endif; ?>
+        <?php endforeach; ?>
+      </address>
+      <?php if ( $roha_footer_socials ) : ?>
+        <div class="footer-social">
+          <?php foreach ( $roha_footer_socials as $roha_social ) :
+            if ( empty( $roha_social['url'] ) || empty( $roha_social['icon_class'] ) ) {
+              continue;
+            }
+          ?>
+            <a href="<?php echo esc_url( $roha_social['url'] ); ?>" class="footer-social-link" aria-label="<?php echo esc_attr( $roha_social['label'] ? $roha_social['label'] : 'Social link' ); ?>" target="_blank" rel="noopener">
+              <i class="<?php echo esc_attr( $roha_social['icon_class'] ); ?>"></i>
+            </a>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
     </div>
     <div class="footer-col">
       <h4>Explore</h4>
@@ -32,7 +77,7 @@
       ?>
     </div>
   </div>
-  <div class="footer-bottom">© <?php echo esc_html( date( 'Y' ) ); ?> <?php echo esc_html( get_theme_mod( 'roha_footer_copyright', 'Roha Health' ) ); ?>. All rights reserved.</div>
+  <div class="footer-bottom">© <?php echo esc_html( date( 'Y' ) ); ?> <?php echo esc_html( $roha_footer_copyright ); ?>. All rights reserved.</div>
 </footer>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -67,6 +112,109 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
+// Hero Slider
+(function() {
+  const heroSection = document.getElementById('heroSection');
+  if (!heroSection) return;
+
+  const track = document.getElementById('heroTrack');
+  const tlFill = document.getElementById('heroTlFill');
+  const tlDots = document.getElementById('heroTlDots');
+  const downHint = document.getElementById('heroDownHint');
+  const heroTimeline = document.getElementById('heroTimeline');
+
+  // Slide count and labels come from the rendered slides (ACF repeater), not hardcoded
+  const slides = document.querySelectorAll('.h-hero-slide');
+  const H_SLIDES = slides.length;
+  if (!H_SLIDES) return;
+  let currentIndex = 0;
+  let isAnimating = false;
+  let autoInterval;
+
+  // Size the filmstrip to the slide count (CSS default assumes 4: 400% / 25%)
+  track.style.width = (H_SLIDES * 100) + '%';
+  slides.forEach(slide => { slide.style.width = (100 / H_SLIDES) + '%'; });
+
+  slides.forEach((slide, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'hero-tl-dot';
+    const label = document.createElement('span');
+    label.className = 'dot-label';
+    label.textContent = slide.dataset.label || '';
+    dot.appendChild(label);
+    dot.addEventListener('click', () => goToSlide(i));
+    tlDots.appendChild(dot);
+  });
+
+  const dots = document.querySelectorAll('.hero-tl-dot');
+
+  function goToSlide(index, force) {
+    if (index < 0) index = 0;
+    if (index >= H_SLIDES) index = H_SLIDES - 1;
+    if (!force && (isAnimating || index === currentIndex)) return;
+    isAnimating = true;
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+    track.style.transform = `translateX(-${index * (100 / H_SLIDES)}%)`;
+    tlFill.style.width = (H_SLIDES > 1 ? (index / (H_SLIDES - 1)) * 100 : 100) + '%';
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('reached', i <= index);
+      dot.classList.toggle('active', i === index);
+    });
+    if (downHint) downHint.style.opacity = index === H_SLIDES - 1 ? '1' : '0.4';
+    currentIndex = index;
+    setTimeout(() => { isAnimating = false; }, 750);
+  }
+
+  function updateTimelineVisibility() {
+    if (heroSection && heroTimeline) {
+      const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+      heroTimeline.classList.toggle('hidden', window.scrollY + 100 > heroBottom);
+    }
+  }
+
+  heroSection.addEventListener('wheel', function(e) {
+    const rect = heroSection.getBoundingClientRect();
+    if (rect.top > 100 || rect.bottom < 100) return;
+    const goingDown = e.deltaY > 0;
+    const atEdge = goingDown ? currentIndex === H_SLIDES - 1 : currentIndex === 0;
+    // At the first/last slide, let the page scroll normally (e.g. on to the next section),
+    // but not while the final slide is still animating in
+    if (atEdge && !isAnimating) return;
+    e.preventDefault();
+    goToSlide(currentIndex + (goingDown ? 1 : -1));
+  }, { passive: false });
+
+  let touchStart = 0;
+  heroSection.addEventListener('touchstart', (e) => { touchStart = e.changedTouches[0].screenX; });
+  heroSection.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - touchStart;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0 && currentIndex > 0) goToSlide(currentIndex - 1);
+      else if (diff < 0 && currentIndex < H_SLIDES - 1) goToSlide(currentIndex + 1);
+    }
+  });
+
+  if (downHint) downHint.addEventListener('click', () => {
+    const stats = document.querySelector('.stats-bar');
+    if (stats) stats.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function startAutoAdvance() {
+    if (autoInterval) clearInterval(autoInterval);
+    autoInterval = setInterval(() => {
+      if (currentIndex < H_SLIDES - 1) goToSlide(currentIndex + 1);
+      else clearInterval(autoInterval);
+    }, 6000);
+  }
+
+  heroSection.addEventListener('click', () => clearInterval(autoInterval));
+  heroSection.addEventListener('wheel', () => clearInterval(autoInterval));
+  window.addEventListener('scroll', updateTimelineVisibility);
+
+  goToSlide(0, true);
+  startAutoAdvance();
+  updateTimelineVisibility();
+})();
 
 // Fade-up on scroll
 const fadeEls = document.querySelectorAll('.fade-up');

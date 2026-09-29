@@ -122,6 +122,8 @@
           { "key": "field_roha_home_milestones_item_current", "label": "Highlight as current milestone", "name": "is_current", "type": "true_false", "ui": 1, "default_value": 0 }
         ]
       },
+      { "key": "field_roha_home_milestones_cta_label", "label": "All-Milestones Link Label", "name": "milestones_cta_label", "type": "text", "default_value": "View All Milestones →" },
+      { "key": "field_roha_home_milestones_cta_link", "label": "All-Milestones Link URL", "name": "milestones_cta_link", "type": "link", "return_format": "url", "instructions": "Typically the Milestones page." },
 
       { "key": "field_roha_home_tab_news", "label": "News & Updates", "type": "tab", "placement": "left" },
       { "key": "field_roha_home_news_chapter_number", "label": "Chapter Number", "name": "news_chapter_number", "type": "text", "default_value": "04" },

@@ -1,0 +1,72 @@
+[
+  {
+    "key": "group_roha_progress",
+    "title": "Progress & Milestones",
+    "fields": [
+      { "key": "field_roha_progress_tab_sections", "label": "Sections", "type": "tab", "placement": "left" },
+      {
+        "key": "field_roha_progress_sections_order",
+        "label": "Section Order &amp; Visibility",
+        "name": "progress_sections_order",
+        "type": "repeater",
+        "instructions": "Drag rows to reorder sections on the page. Untick Enabled to hide a section without deleting its content. \"Page Builder Components (all)\" drops in every component from the Page Components panel (Custom Fields) as one block; once you've added components there and saved the page, each one also appears here individually so you can slot a single component in anywhere among the fixed sections.",
+        "min": 0,
+        "max": 10,
+        "layout": "table",
+        "button_label": "Add Section",
+        "sub_fields": [
+          {
+            "key": "field_roha_progress_section_key",
+            "label": "Section",
+            "name": "section",
+            "type": "select",
+            "required": 1,
+            "instructions": "Individual Page Component rows only appear here after you've added them below and saved the page once. \"Scrollytelling\" is the milestone timeline itself, pulled from the Milestones list — reordering it moves the whole timeline, not individual milestones (reorder those from the Milestones list screen).",
+            "choices": {
+              "hero": "Hero",
+              "scrollytelling": "Scrollytelling (Milestone Timeline)",
+              "newsletter": "Newsletter",
+              "builder": "Page Builder Components (all)"
+            },
+            "default_value": "hero",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0
+          },
+          {
+            "key": "field_roha_progress_section_enabled",
+            "label": "Enabled",
+            "name": "enabled",
+            "type": "true_false",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "On",
+            "ui_off_text": "Off"
+          }
+        ]
+      },
+
+      { "key": "field_roha_progress_tab_hero", "label": "Hero", "type": "tab", "placement": "left" },
+      { "key": "field_roha_progress_hero_tag", "label": "Tag", "name": "progress_hero_tag", "type": "text", "default_value": "Roha Milestones" },
+      { "key": "field_roha_progress_hero_heading", "label": "Heading", "name": "progress_hero_heading", "type": "textarea", "rows": 2, "default_value": "Scroll through <em>the journey</em>", "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_progress_hero_sub", "label": "Subtext", "name": "progress_hero_sub", "type": "textarea", "rows": 2, "default_value": "Keep scrolling — the visual on the right follows each milestone as you read." },
+
+      { "key": "field_roha_progress_tab_newsletter", "label": "Newsletter", "type": "tab", "placement": "left" },
+      { "key": "field_roha_progress_newsletter_eyebrow", "label": "Eyebrow", "name": "progress_newsletter_eyebrow", "type": "text", "default_value": "Stay Updated" },
+      { "key": "field_roha_progress_newsletter_heading", "label": "Heading", "name": "progress_newsletter_heading", "type": "textarea", "rows": 2, "default_value": "Sign up for our <em>newsletter</em>", "instructions": "HTML allowed, e.g. <em>...</em>." },
+      { "key": "field_roha_progress_newsletter_text", "label": "Text", "name": "progress_newsletter_text", "type": "text", "default_value": "Be the first to discover what's happening at Roha Medical Campus." },
+      { "key": "field_roha_progress_newsletter_button_label", "label": "Button Label", "name": "progress_newsletter_button_label", "type": "text", "default_value": "Join" }
+    ],
+    "location": [
+      [ { "param": "page_template", "operator": "==", "value": "page-progress-milestones.php" } ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0
+  }
+]

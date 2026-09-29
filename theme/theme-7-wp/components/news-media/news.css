@@ -254,11 +254,11 @@
     gap: 12px;
     text-decoration: none;
     color: inherit;
-    transition: background 0.3s ease;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .news-card:hover {
-    background: #F7FAF9;
+    background: var(--roha-trustworthy-navy);
 }
 
 .news-card-tag {
@@ -267,6 +267,7 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    transition: color 0.3s ease;
 }
 
 .news-card-tag-news {
@@ -277,12 +278,17 @@
     color: #501195;
 }
 
+.news-card:hover .news-card-tag {
+    color: #fff;
+}
+
 .news-card-title {
     font-family: 'Poppins', Arial, sans-serif;
     font-weight: 600;
     font-size: 15px;
     line-height: 1.35;
     color: #003854;
+    transition: color 0.3s ease;
 }
 
 .news-card p {
@@ -290,6 +296,12 @@
     line-height: 1.55;
     color: #566B75;
     margin: 0;
+    transition: color 0.3s ease;
+}
+
+.news-card:hover .news-card-title,
+.news-card:hover p {
+    color: #fff;
 }
 
 @media (max-width: 860px) {
