@@ -53,7 +53,7 @@ if ( ! $roha_footer_contacts ) {
       <?php endif; ?>
     </div>
     <div class="footer-col">
-      <h4>Explore</h4>
+      <h4><?php echo esc_html( roha_nav_menu_name( 'footer_explore', 'Explore' ) ); ?></h4>
       <?php
       wp_nav_menu( array(
         'theme_location' => 'footer_explore',
@@ -65,7 +65,7 @@ if ( ! $roha_footer_contacts ) {
       ?>
     </div>
     <div class="footer-col">
-      <h4>Resources</h4>
+      <h4><?php echo esc_html( roha_nav_menu_name( 'footer_resources', 'Resources' ) ); ?></h4>
       <?php
       wp_nav_menu( array(
         'theme_location' => 'footer_resources',

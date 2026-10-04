@@ -496,6 +496,44 @@
                 "placeholder": ""
             },
             {
+                "key": "field_roha_home_mission_pull_quote_name",
+                "label": "Pull Quote Name",
+                "name": "mission_pull_quote_name",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_roha_home_mission_pull_quote_role",
+                "label": "Pull Quote Role",
+                "name": "mission_pull_quote_role",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
                 "key": "field_roha_home_mission_body_2",
                 "label": "Body Text (after quote)",
                 "name": "mission_body_text_2",

@@ -113,20 +113,59 @@
       },
 
       { "key": "field_roha_services_tab_specialties", "label": "Specialties", "type": "tab", "placement": "left" },
-      { "key": "field_roha_services_specialties_eyebrow", "label": "Eyebrow", "name": "services_specialties_eyebrow", "type": "text", "default_value": "Specialized Departments" },
-      { "key": "field_roha_services_specialties_heading", "label": "Heading", "name": "services_specialties_heading", "type": "text" },
-      { "key": "field_roha_services_specialties_desc", "label": "Description", "name": "services_specialties_desc", "type": "textarea", "rows": 3 },
+      { "key": "field_roha_services_specialties_eyebrow", "label": "Section Title", "name": "services_specialties_eyebrow", "type": "text", "default_value": "Clinical Specialties" },
+      { "key": "field_roha_services_specialties_heading", "label": "Sub-text", "name": "services_specialties_heading", "type": "text", "default_value": "Broad specialist expertise across the continuum of care" },
+      { "key": "field_roha_services_specialties_desc", "label": "Body Text", "name": "services_specialties_desc", "type": "textarea", "rows": 4, "default_value": "Roha will offer more than 40 specialties, from medicine and surgery to women's and children's health, emergency care, diagnostics and rehabilitation. Nine operating theaters will support our surgical specialties, with procedures ranging from minimally invasive to complex open surgery. Working as one multidisciplinary team, our specialists will diagnose, treat and care for patients in one place." },
       {
-        "key": "field_roha_services_specialties_tags",
-        "label": "Department Tags",
-        "name": "services_specialties_tags",
+        "key": "field_roha_services_specialties_groups",
+        "label": "Specialty Groups",
+        "name": "services_specialties_groups",
         "type": "repeater",
-        "min": 1,
-        "max": 80,
-        "layout": "table",
-        "button_label": "Add Department",
+        "instructions": "Each group renders as a card. The count badge is calculated automatically from the specialties (plus sub-group specialties). Leave empty to show the built-in default list.",
+        "min": 0,
+        "max": 12,
+        "layout": "block",
+        "collapsed": "field_roha_services_specialty_group_title",
+        "button_label": "Add Group",
         "sub_fields": [
-          { "key": "field_roha_services_specialty_tag_label", "label": "Label", "name": "label", "type": "text", "required": 1 }
+          { "key": "field_roha_services_specialty_group_title", "label": "Group Title", "name": "title", "type": "text", "required": 1, "wrapper": { "width": "60" } },
+          {
+            "key": "field_roha_services_specialty_group_span",
+            "label": "Card Width (desktop)",
+            "name": "span",
+            "type": "select",
+            "choices": { "2": "One third", "3": "Half", "4": "Two thirds", "6": "Full width" },
+            "default_value": "2",
+            "return_format": "value",
+            "wrapper": { "width": "40" }
+          },
+          {
+            "key": "field_roha_services_specialty_group_items",
+            "label": "Specialties",
+            "name": "items",
+            "type": "repeater",
+            "min": 1,
+            "max": 40,
+            "layout": "table",
+            "button_label": "Add Specialty",
+            "sub_fields": [
+              { "key": "field_roha_services_specialty_group_item_label", "label": "Label", "name": "label", "type": "text", "required": 1 }
+            ]
+          },
+          { "key": "field_roha_services_specialty_group_sub_title", "label": "Sub-group Title (optional)", "name": "sub_title", "type": "text", "instructions": "e.g. Pediatric subspecialties. Leave empty if this group has no sub-group." },
+          {
+            "key": "field_roha_services_specialty_group_sub_items",
+            "label": "Sub-group Specialties",
+            "name": "sub_items",
+            "type": "repeater",
+            "min": 0,
+            "max": 30,
+            "layout": "table",
+            "button_label": "Add Sub-specialty",
+            "sub_fields": [
+              { "key": "field_roha_services_specialty_group_sub_item_label", "label": "Label", "name": "label", "type": "text", "required": 1 }
+            ]
+          }
         ]
       },
 

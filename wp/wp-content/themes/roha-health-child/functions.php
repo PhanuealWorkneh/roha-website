@@ -131,6 +131,18 @@ function roha_footer_nav_fallback_output( $args, $links ) {
 	printf( '<ul id="%s" class="%s">%s</ul>', esc_attr( $args['menu_id'] ), esc_attr( $args['menu_class'] ), $items );
 }
 
+/**
+ * Name of the menu assigned to a nav location, or $default when none is assigned.
+ */
+function roha_nav_menu_name( $location, $default = '' ) {
+	$locations = get_nav_menu_locations();
+	if ( empty( $locations[ $location ] ) ) {
+		return $default;
+	}
+	$menu = wp_get_nav_menu_object( $locations[ $location ] );
+	return $menu ? $menu->name : $default;
+}
+
 function roha_footer_explore_nav_fallback( $args ) {
 	roha_footer_nav_fallback_output( $args, array(
 		'about-roha-health'     => 'About',

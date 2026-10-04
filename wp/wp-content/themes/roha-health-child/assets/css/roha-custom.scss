@@ -927,6 +927,10 @@ h2 em {
   margin: 2.5rem 0;
 }
 
+.pull-quote-attribution { margin-top:1rem; font-family:'Poppins',sans-serif; font-style:normal; }
+.pull-quote-name { display:block; font-weight:600; font-size:0.95rem; }
+.pull-quote-role { display:block; font-size:0.8rem; opacity:0.8; margin-top:0.2rem; }
+
 /* ---- Mission ---- */
 .mission { background: var(--roha-white); }
 .mission-inner { display:grid; grid-template-columns:1fr 1fr; gap:clamp(3rem,8vw,7rem); align-items:center; }
