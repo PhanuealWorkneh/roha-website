@@ -17,3 +17,8 @@ wp/wp-content/plugins/all-in-one-wp-migration/storage/*.log
 
 # WordPress temporary upgrade folder
 wp/wp-content/upgrade/
+
+wp/*
+!wp/wp-content/
+wp/wp-content/*
+!wp/wp-content/themes/
