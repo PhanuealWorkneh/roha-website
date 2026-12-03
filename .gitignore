@@ -1,0 +1,16 @@
+# Local environment & secrets: database credentials and security keys.
+# Each site (local, live) keeps its own copy; never commit it.
+wp/wp-config.php
+
+# Full site backups (All-in-One WP Migration) contain the whole database:
+# users, form submissions, settings. Keep them out of git.
+*.wpress
+wp/wp-content/ai1wm-backups/*
+!wp/wp-content/ai1wm-backups/index.php
+!wp/wp-content/ai1wm-backups/index.html
+!wp/wp-content/ai1wm-backups/.htaccess
+!wp/wp-content/ai1wm-backups/web.config
+!wp/wp-content/ai1wm-backups/robots.txt
+
+# Plugin runtime logs
+wp/wp-content/plugins/all-in-one-wp-migration/storage/*.log
