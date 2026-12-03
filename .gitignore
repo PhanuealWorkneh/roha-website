@@ -14,3 +14,6 @@ wp/wp-content/ai1wm-backups/*
 
 # Plugin runtime logs
 wp/wp-content/plugins/all-in-one-wp-migration/storage/*.log
+
+# WordPress temporary upgrade folder
+wp/wp-content/upgrade/
