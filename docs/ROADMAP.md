@@ -76,6 +76,50 @@ Branch at time of writing: `merge-july26-page-update`
 
 **Archived draft (not sent):** [correspondence/2026-12-03-welela-mailbox-name-and-domain.md](correspondence/2026-12-03-welela-mailbox-name-and-domain.md). It asks Roha to rename the mailbox display name to "Roha Health Comms" and covers optionally moving to comms@roha.health.
 
+### 2026-12-03: Mobile responsiveness audit and fixes (whole `roha-health-child` theme)
+
+**Asked:** Do a mobile responsiveness check on each section of each page in the theme, and fix what's broken.
+
+**How it was checked**
+- A headless Chrome script (puppeteer-core) loaded all 22 front-end URLs: every page template, one single post of each type, the archive and the 404 page. It ran at **360, 390 and 768 px**.
+- For each URL it listed elements that run past the viewport, text that overflows its box, tap targets under 44 px, and how close the first section's heading sits to the fixed navbar. It also took full-page screenshots.
+- `html` and `body` both have `overflow-x: hidden`. That hides horizontal scroll but **clips** content, so the check measured elements rather than page width. Leave that global rule in place: removing it affects the sticky and GSAP-pinned sections.
+- **Result after the fixes:** 0 overflowing elements on all 22 URLs at all three widths, and no header hidden under the navbar.
+
+**Done** (committed in `11d40280` with the Media Features work; all files under `wp/wp-content/themes/roha-health-child/`)
+- **Global (`assets/css/roha-custom.css`, new "MOBILE / TABLET RESPONSIVENESS" block at the end):**
+  - Desktop nav links are hidden below 992 px, where the burger takes over.
+  - The burger and close buttons are at least 44 px.
+  - The sidebar is `min(340px, 86vw)` wide.
+  - Home: the hero, stats bar, mission card and ESG pillars stack, and the news and preview cards get mobile padding.
+  - The "Read more" link on news cards was cream on white. It's now teal.
+  - The newsletter input no longer forces overflow, and the form stacks at 480 px or less.
+  - The footer has 2 columns at 560 px or less, with the brand block spanning both.
+- **Heroes cleared the fixed navbar** (72 px; 62 px once scrolled):
+  - They now have 104 px top padding on mobile.
+  - This covers Career, Contact, Gallery, News & Media, Press Release, Progress, Resources, ESG, Services, About and page-builder pages, plus the single Gallery, Milestone and Press headers and `page.php`/`index.php`.
+  - On single press releases, the header also overlapped the navbar by 8 px on desktop; that's fixed too.
+- **The Hospital:** the green-features grid now uses `minmax(0,1fr)` columns, with 2 columns at 980 px or less and 1 column at 560 px or less. Its inline grid style needs `!important` to override. There are also spacing fixes.
+- **ESG:** long download-button labels now wrap instead of running off screen. The carousel dots have a larger tap area.
+- **Progress:** the sticky image panel is hidden on mobile, so the timeline showed text only.
+  - Each step now carries its own image below 861 px (`scrollytelling.php` and `progress.css`, class `.progress-step-media`).
+  - Steps are fully visible on mobile instead of faded.
+- **Contact:** the map is a fixed 300 px tall on mobile instead of a squashed aspect ratio.
+- **Gallery:** 2 columns at 560 px or less, and category labels wrap.
+- **Smaller fixes:**
+  - **Career:** the grid uses `dense` packing so it doesn't leave gaps.
+  - **About:** mobile spacing and larger dot tap areas.
+  - **404:** buttons stack.
+  - **Page builder:** news archive items, mosaic, documents, team and tabs all stack properly.
+
+**Content issues found (not changed: they need copy or content decisions)**
+- The Progress hero copy says "visual on the right". On mobile the visual is below.
+- The address says "1st Floor" on Contact but "6th Floor" in the footer.
+- All five footer social icons are LinkedIn icons.
+- The Resources hero text starts mid-sentence.
+- The Hospital's green-feature cards have no icons set.
+- Home's "All News" link shows a double arrow (`→` in the ACF text plus the one the template adds).
+
 ---
 
 ## Next steps
@@ -96,3 +140,12 @@ Branch at time of writing: `merge-july26-page-update`
 - [ ] Consider making the GitHub repo **private**, or purging `wp-config.php` from history (needs a force push).
 - [ ] Optional: rate-limit form submissions (there's no flood protection; recipients are fixed, so it can't be used as an open relay).
 - [ ] **Reminder for Nov 2028:** the Microsoft client secret expires on 1 December 2028.
+- [ ] **Content fixes from the mobile audit** (ask Welela or Roha comms where needed):
+  - [ ] Confirm the correct floor (1st or 6th) and make Contact and the footer agree.
+  - [ ] Set the real social links and icons in the footer. All five are LinkedIn today.
+  - [ ] Reword the Progress hero ("visual on the right") so it reads on mobile too.
+  - [ ] Fix the Resources hero text, which starts mid-sentence.
+  - [ ] Add icons to The Hospital's green-feature cards.
+  - [ ] Remove the `→` from Home's "All News" ACF text, so only the template's arrow shows.
+- [ ] **Check the mobile fixes on a real phone** (iOS Safari and Android Chrome): the sidebar scroll lock, the hero and slider swipes, and the Progress timeline images.
+- [ ] Deploy the mobile CSS with the next theme upload: `roha-custom.css`, the page CSS files under `components/` and `components/progress/scrollytelling.php`.
