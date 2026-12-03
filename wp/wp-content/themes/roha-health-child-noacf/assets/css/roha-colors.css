@@ -1,0 +1,280 @@
+/* =========================================================
+   ROHA TEXT COLOR UTILITIES
+   Usage: class="text-yellow"
+   ========================================================= */
+
+.text-roha-structure {
+  color: var(--roha-structure) !important;
+}
+
+.text-roha-headline {
+  color: var(--roha-headline) !important;
+}
+
+.text-primary-action {
+  color: var(--roha-primary-action) !important;
+}
+
+.text-primary-action-hover {
+  color: var(--roha-primary-action-hover) !important;
+}
+
+.text-link {
+  color: var(--roha-link) !important;
+}
+
+.text-premium-accent {
+  color: var(--roha-premium-accent) !important;
+}
+
+.text-background {
+  color: var(--roha-background) !important;
+}
+
+.text-section-soft {
+  color: var(--roha-section-soft) !important;
+}
+
+.text-warm-tint {
+  color: var(--roha-warm-tint) !important;
+}
+
+.text-body {
+  color: var(--roha-body-text) !important;
+}
+
+.text-dark {
+  color: var(--roha-dark-text) !important;
+}
+
+.text-yellow {
+  color: var(--roha-accent-yellow) !important;
+}
+
+.text-orange {
+  color: var(--roha-accent-orange) !important;
+}
+
+.text-ruby {
+  color: var(--roha-accent-ruby) !important;
+}
+
+
+/* Legacy color utilities */
+
+.text-forest {
+  color: var(--forest) !important;
+}
+
+.text-forest-mid {
+  color: var(--forest-mid) !important;
+}
+
+.text-forest-light {
+  color: var(--forest-light) !important;
+}
+
+.text-sage {
+  color: var(--sage) !important;
+}
+
+.text-sage-light {
+  color: var(--sage-light) !important;
+}
+
+.text-cream {
+  color: var(--cream) !important;
+}
+
+.text-cream-dark {
+  color: var(--cream-dark) !important;
+}
+
+.text-warm-white {
+  color: var(--warm-white) !important;
+}
+
+.text-gold {
+  color: var(--gold) !important;
+}
+
+.text-gold-light {
+  color: var(--gold-light) !important;
+}
+
+.text-charcoal {
+  color: var(--charcoal) !important;
+}
+
+.text-mid {
+  color: var(--text-mid) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-green {
+  color: var(--green) !important;
+}
+
+.text-gl {
+  color: var(--gl) !important;
+}
+
+.text-pl {
+  color: var(--pl) !important;
+}
+
+.text-black {
+  color: var(--black) !important;
+}
+
+.text-white {
+  color: var(--white) !important;
+}
+
+.text-muted-transparent {
+  color: var(--muted) !important;
+}
+
+
+/* =========================================================
+   ROHA BACKGROUND COLOR UTILITIES
+   Usage: class="bg-yellow"
+   ========================================================= */
+
+.bg-roha-structure {
+  background: var(--roha-structure) !important;
+}
+
+.bg-roha-headline {
+  background: var(--roha-headline) !important;
+}
+
+.bg-primary-action {
+  background: var(--roha-primary-action) !important;
+}
+
+.bg-primary-action-hover {
+  background: var(--roha-primary-action-hover) !important;
+}
+
+.bg-link {
+  background: var(--roha-link) !important;
+}
+
+.bg-premium-accent {
+  background: var(--roha-premium-accent) !important;
+}
+
+.bg-background {
+  background: var(--roha-background) !important;
+}
+
+.bg-section-soft {
+  background: var(--roha-section-soft) !important;
+}
+
+.bg-warm-tint {
+  background: var(--roha-warm-tint) !important;
+}
+
+.bg-body {
+  background: var(--roha-body-text) !important;
+}
+
+.bg-dark {
+  background: var(--roha-dark-text) !important;
+}
+
+.bg-yellow {
+  background: var(--roha-accent-yellow) !important;
+}
+
+.bg-orange {
+  background: var(--roha-accent-orange) !important;
+}
+
+.bg-ruby {
+  background: var(--roha-accent-ruby) !important;
+}
+
+
+/* Legacy background utilities */
+
+.bg-forest {
+  background: var(--forest) !important;
+}
+
+.bg-forest-mid {
+  background: var(--forest-mid) !important;
+}
+
+.bg-forest-light {
+  background: var(--forest-light) !important;
+}
+
+.bg-sage {
+  background: var(--sage) !important;
+}
+
+.bg-sage-light {
+  background: var(--sage-light) !important;
+}
+
+.bg-cream {
+  background: var(--cream) !important;
+}
+
+.bg-cream-dark {
+  background: var(--cream-dark) !important;
+}
+
+.bg-warm-white {
+  background: var(--warm-white) !important;
+}
+
+.bg-gold {
+  background: var(--gold) !important;
+}
+
+.bg-gold-light {
+  background: var(--gold-light) !important;
+}
+
+.bg-charcoal {
+  background: var(--charcoal) !important;
+}
+
+.bg-mid {
+  background: var(--text-mid) !important;
+}
+
+.bg-text-muted {
+  background: var(--text-muted) !important;
+}
+
+.bg-green {
+  background: var(--green) !important;
+}
+
+.bg-gl {
+  background: var(--gl) !important;
+}
+
+.bg-pl {
+  background: var(--pl) !important;
+}
+
+.bg-black {
+  background: var(--black) !important;
+}
+
+.bg-white {
+  background: var(--white) !important;
+}
+
+.bg-muted {
+  background: var(--muted) !important;
+}
