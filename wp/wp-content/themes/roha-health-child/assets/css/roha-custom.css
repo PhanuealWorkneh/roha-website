@@ -60,6 +60,11 @@ body {
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
 }
+/* See theme-default.css: `clip` avoids making <body> a scroll container,
+   which breaks scrolling and sticky positioning in Safari. */
+@supports (overflow-x: clip) {
+  body { overflow-x: clip; }
+}
 
 /* --- TYPOGRAPHY SYSTEM --- */
 h1, h2, h3, h4, h5, h6, .logo, .stat-number, .hero-slide-content h1 {
@@ -83,6 +88,7 @@ h1, h2, h3, h4, h5, h6, .logo, .stat-number, .hero-slide-content h1 {
 }
 .navbar.scrolled {
   background: rgba(0, 56, 84, 0.98);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   height: 62px;
   box-shadow: 0 2px 32px rgba(0,0,0,0.18);
@@ -143,7 +149,9 @@ h1, h2, h3, h4, h5, h6, .logo, .stat-number, .hero-slide-content h1 {
 
 /* ========== SIDEBAR ========== */
 .sidebar-offcanvas {
-  position:fixed; top:0; right:-100%; width:340px; height:100vh;
+  position:fixed; top:0; right:-100%; width:340px; max-width:100%;
+  height:100vh; height:100dvh; /* dvh: iOS toolbar no longer hides the bottom */
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   background: var(--roha-primary-action); z-index:1100;
   transition: right 0.4s ease-in-out;
   box-shadow: -8px 0 40px rgba(0,0,0,0.3);
@@ -199,7 +207,7 @@ h1, h2, h3, h4, h5, h6, .logo, .stat-number, .hero-slide-content h1 {
 
 /* ========== HERO ========== */
 .h-hero-wrapper {
-  position:relative; height:100vh; width:100%;
+  position:relative; height:100vh; height:100svh; width:100%;
   overflow:hidden; background:var(--roha-primary-action);
 }
 .h-hero-slider { width:100%; height:100%; position:relative; overflow:hidden; }
@@ -1580,4 +1588,105 @@ footer .footer-social-link:hover {
 
 .bg-muted {
   background: var(--muted) !important;
+}
+
+/* =========================================================
+   MOBILE / TABLET RESPONSIVENESS
+   Shared fixes for the header, sidebar, home page sections
+   and footer. Page-specific fixes live in each page's
+   components/<page>/<page>.css.
+   ========================================================= */
+
+/* The inline "MENU" expander can't fit beside the logo below desktop
+   widths; the sidebar drawer carries the same links. */
+@media (max-width: 991px) {
+  .nav-links,
+  .expand-menu-btn { display: none; }
+}
+
+/* Comfortable tap targets on the header controls */
+.menu-toggle-btn { min-width: 44px; min-height: 44px; }
+.close-sidebar { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 600px) {
+  .navbar { padding: 0 16px; }
+  .navbar .logo img { height: 40px; width: auto; }
+  .sidebar-offcanvas { width: min(340px, 86vw); padding: 1.5rem 1.25rem; }
+}
+
+/* ----- Home: hero ----- */
+@media (max-width: 600px) {
+  .hero-chapter { margin-bottom: 1.4rem; gap: 10px; }
+  .hero-chapter-line { width: 24px; }
+  .hero-chapter-badge { font-size: 10.5px; letter-spacing: 2px; padding: 4px 12px; }
+  .hero-slide-content h1 { font-size: clamp(1.9rem, 8.4vw, 2.2rem); }
+  .hero-sub { font-size: 0.95rem; align-items: flex-start; }
+  .hero-sub::before { margin-top: 0.8em; flex-shrink: 0; }
+  .hero-scroll-arrow { display: none; }
+  .hero-down-hint { bottom: 96px; font-size: 11px; }
+  .arr-down span { width: 14px; height: 14px; border-right-width: 4px; border-bottom-width: 4px; }
+  .dot-label { font-size: 10px; }
+  .hero-deco-num { display: none; }
+}
+
+/* ----- Home: stats bar (padding is set inline in stats.php) ----- */
+@media (max-width: 900px) {
+  .stats-bar { padding: 2.5rem 1.5rem !important; }
+  .stat-label { font-size: 0.72rem; }
+}
+
+/* ----- Home: mission (absolutely positioned quote card) ----- */
+@media (max-width: 900px) {
+  .mission-visual { height: auto; }
+  .mission-card.large { position: relative; width: 100%; height: auto; padding: 2rem 1.6rem; }
+  .mission-card.large blockquote { font-size: 1.15rem; }
+  .pull-quote { padding-left: 1.2rem; margin: 2rem 0; }
+}
+
+/* ----- Home: ESG pillars sit in a non-wrapping .d-flex row ----- */
+@media (max-width: 900px) {
+  .esg-pillars > .d-flex { flex-direction: column; }
+  .esg-forest-card { padding: 1.8rem 1.4rem; }
+}
+
+/* ----- Home: news + preview cards ----- */
+@media (max-width: 900px) {
+  .news-card { padding: 1.8rem 1.4rem; }
+  .news-card-image { margin: -1.8rem -1.4rem 1.2rem; }
+  .news-card-tag, .news-date { font-size: 0.7rem; }
+  .news-read-link { font-size: 0.78rem; padding: 0.5rem 0; }
+  .preview-card { padding: 28px 22px; }
+}
+@media (max-width: 767px) {
+  .preview-card-large { flex-direction: column; align-items: flex-start; gap: 1.2rem; min-height: 0; }
+  .preview-card h3 { font-size: 1.35rem; }
+  .preview-icon { width: 56px; height: 56px; font-size: 20px; }
+}
+/* "Read →" was cream (#E9F39E) on the white card; hover state is unchanged */
+.news-card .news-read-link { color: var(--roha-healing-teal); }
+
+/* ----- Home: newsletter (input's intrinsic width pushed the button off-screen) ----- */
+.newsletter-form input { min-width: 0; }
+@media (max-width: 480px) {
+  .newsletter-form { flex-direction: column; gap: 0.6rem; }
+  .newsletter-form input { border-right: 1px solid rgba(255,255,255,0.22); }
+  .newsletter-form button { width: 100%; padding: 1rem; }
+}
+
+/* ----- Section eyebrows: keep them legible on small screens ----- */
+@media (max-width: 600px) {
+  .section-eyebrow { font-size: 0.7rem; letter-spacing: 0.16em; }
+  .chapter-break { padding: 2.5rem 1.6rem; }
+}
+
+/* ----- Footer: brand full width, link columns side by side ----- */
+@media (max-width: 560px) {
+  footer { padding: 2.5rem 1.25rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+  .footer-grid > .footer-brand { grid-column: 1 / -1; }
+  .footer-col ul li { margin-bottom: 0.25rem; }
+  .footer-col ul li a { display: inline-block; padding: 0.35rem 0; }
+  .footer-social-link { width: 40px; height: 40px; }
+  .footer-col h4 { font-size: 0.7rem; }
+  .footer-bottom { font-size: 0.75rem; }
 }

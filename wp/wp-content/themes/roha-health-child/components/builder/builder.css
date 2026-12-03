@@ -429,6 +429,10 @@
 .rb-news-archive-title { font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--roha-headline); }
 .rb-news-archive-date { font-size: 0.8rem; color: var(--roha-body-text); white-space: nowrap; }
 .rb-news-archive-empty { color: var(--roha-body-text); font-style: italic; }
+@media (max-width: 600px) {
+	.rb-news-archive-item { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+	.rb-news-archive-date { white-space: normal; }
+}
 
 /* ----- News: Card Grid ----- */
 .rb-news-grid-section { padding: clamp(3rem, 6vw, 4.5rem) clamp(2rem, 8vw, 5rem); }
@@ -443,3 +447,18 @@
 .rb-news-card-title { display: block; font-family: 'Poppins', sans-serif; font-weight: 700; color: var(--roha-headline); margin-bottom: 0.5rem; }
 .rb-news-card p { font-family: 'Roboto Serif', serif; font-weight: 300; color: var(--roha-body-text); line-height: 1.6; }
 .rb-news-grid-empty { color: var(--roha-body-text); font-style: italic; }
+
+/* ----- Mobile fixes ----- */
+@media (max-width: 860px) {
+	/* On the Page Builder template the hero is the first thing under the
+	   72px fixed navbar; its fluid top padding drops to 64px on phones. */
+	.page-template-page-builder style + .rb-hero { padding-top: 104px; }
+}
+@media (max-width: 600px) {
+	.rb-photo-mosaic-grid { grid-auto-rows: 120px; gap: 0.6rem; }
+	.rb-document-item { padding: 0.9rem 1rem; }
+	.rb-document-name { overflow-wrap: anywhere; min-width: 0; }
+	.rb-team-members--grid { gap: 1rem; }
+	.rb-tabs-nav-btn { padding: 0.75rem 1rem; }
+	.rb-card--large { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+}

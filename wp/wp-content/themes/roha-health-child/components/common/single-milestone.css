@@ -238,7 +238,7 @@ button.milestone-share-link {
 /* ---- Responsive ---- */
 @media (max-width: 860px) {
     .milestone-header {
-        padding: 72px 0 36px;
+        padding: 104px 0 36px;
     }
 
     .milestone-body {

@@ -100,17 +100,61 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  function openSidebar() { sideDrawer.classList.add('open'); overlay.classList.add('active'); document.body.style.overflow='hidden'; }
-  function closeSidebar() { sideDrawer.classList.remove('open'); overlay.classList.remove('active'); document.body.style.overflow=''; }
+  // Lock both <html> and <body>: iOS Safari only honours the lock on <html>.
+  function setPageScrollLock(locked) {
+    const value = locked ? 'hidden' : '';
+    document.documentElement.style.overflow = value;
+    document.body.style.overflow = value;
+  }
+  function openSidebar() { sideDrawer.classList.add('open'); overlay.classList.add('active'); setPageScrollLock(true); }
+  function closeSidebar() { sideDrawer.classList.remove('open'); overlay.classList.remove('active'); setPageScrollLock(false); }
   if (sidebarToggleBtn) sidebarToggleBtn.onclick = openSidebar;
   if (overlay) overlay.onclick = closeSidebar;
   if (closeSidebarBtn) closeSidebarBtn.onclick = closeSidebar;
   document.querySelectorAll('.sidebar-menu a').forEach(link => link.addEventListener('click', closeSidebar));
 
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 60);
-  });
+  if (navbar) {
+    const updateNavbar = () => navbar.classList.toggle('scrolled', window.scrollY > 60);
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    updateNavbar();
+  }
 });
+
+/*
+ * Wheel-gesture helper shared by the hero slider and milestone track.
+ * A Mac trackpad / Magic Mouse (and Safari in particular) sends a long tail
+ * of inertial wheel events after every swipe. Treating each event as a new
+ * "step" made one swipe skip several slides, and preventDefault() on that
+ * tail kept the page from scrolling at all. Here a gesture is one burst of
+ * wheel events: it produces one step, and the rest of the burst is swallowed
+ * until the wheel goes quiet for GESTURE_GAP ms.
+ */
+function rohaWheelStepper(onStep) {
+  const GESTURE_GAP = 180;   // ms of silence that ends a gesture
+  const MIN_DELTA = 4;       // ignore tiny jitter
+  let locked = false;
+  let quietTimer = null;
+
+  return function (e) {
+    // Horizontal-intent gestures (trackpad side swipes) are left to the browser.
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return false;
+
+    if (locked) {
+      clearTimeout(quietTimer);
+      quietTimer = setTimeout(() => { locked = false; }, GESTURE_GAP);
+      e.preventDefault();
+      return true;
+    }
+
+    if (Math.abs(e.deltaY) < MIN_DELTA) return false;
+    if (!onStep(e.deltaY > 0 ? 1 : -1)) return false; // at an edge → let the page scroll
+
+    e.preventDefault();
+    locked = true;
+    quietTimer = setTimeout(() => { locked = false; }, GESTURE_GAP);
+    return true;
+  };
+}
 
 // Hero Slider
 (function() {
@@ -172,23 +216,30 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  heroSection.addEventListener('wheel', function(e) {
+  // One wheel gesture = one slide. At the first/last slide the gesture is not
+  // consumed, so the page scrolls normally on to the next section.
+  const heroWheel = rohaWheelStepper(function(direction) {
     const rect = heroSection.getBoundingClientRect();
-    if (rect.top > 100 || rect.bottom < 100) return;
-    const goingDown = e.deltaY > 0;
-    const atEdge = goingDown ? currentIndex === H_SLIDES - 1 : currentIndex === 0;
-    // At the first/last slide, let the page scroll normally (e.g. on to the next section),
-    // but not while the final slide is still animating in
-    if (atEdge && !isAnimating) return;
-    e.preventDefault();
-    goToSlide(currentIndex + (goingDown ? 1 : -1));
-  }, { passive: false });
+    if (rect.top > 100 || rect.bottom < 100) return false;
+    const next = currentIndex + direction;
+    if (next < 0 || next >= H_SLIDES) return false;
+    goToSlide(next, true);
+    clearInterval(autoInterval);
+    return true;
+  });
+  heroSection.addEventListener('wheel', heroWheel, { passive: false });
 
-  let touchStart = 0;
-  heroSection.addEventListener('touchstart', (e) => { touchStart = e.changedTouches[0].screenX; });
+  let touchStartX = 0;
+  let touchStartY = 0;
+  heroSection.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
   heroSection.addEventListener('touchend', (e) => {
-    const diff = e.changedTouches[0].screenX - touchStart;
-    if (Math.abs(diff) > 40) {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    const diffY = e.changedTouches[0].screenY - touchStartY;
+    // Only a mostly-horizontal swipe changes slides; vertical swipes scroll the page.
+    if (Math.abs(diff) > 40 && Math.abs(diff) > Math.abs(diffY)) {
       if (diff > 0 && currentIndex > 0) goToSlide(currentIndex - 1);
       else if (diff < 0 && currentIndex < H_SLIDES - 1) goToSlide(currentIndex + 1);
     }
@@ -208,8 +259,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   heroSection.addEventListener('click', () => clearInterval(autoInterval));
-  heroSection.addEventListener('wheel', () => clearInterval(autoInterval));
-  window.addEventListener('scroll', updateTimelineVisibility);
+  window.addEventListener('scroll', updateTimelineVisibility, { passive: true });
 
   goToSlide(0, true);
   startAutoAdvance();
@@ -239,19 +289,105 @@ document.addEventListener("DOMContentLoaded", function () {
     const milestoneTrack = document.querySelector(".milestone-track");
     if (!milestoneTrack) return;
 
-    milestoneTrack.addEventListener("wheel", function (e) {
+    // Vertical wheel over the track moves it one card per gesture. The old
+    // `scrollLeft += deltaY` fought the track's mandatory scroll-snap and
+    // smooth scroll-behavior: Safari snapped every small trackpad delta back,
+    // so the track never moved while preventDefault() also blocked the page.
+    // At either end the gesture falls through so the page keeps scrolling.
+    milestoneTrack.addEventListener("wheel", rohaWheelStepper(function (direction) {
         const maxScrollLeft = milestoneTrack.scrollWidth - milestoneTrack.clientWidth;
-        const canScrollRight = milestoneTrack.scrollLeft < maxScrollLeft;
-        const canScrollLeft = milestoneTrack.scrollLeft > 0;
+        const current = milestoneTrack.scrollLeft;
+        if (direction > 0 && current >= maxScrollLeft - 2) return false;
+        if (direction < 0 && current <= 2) return false;
 
-        if (
-            (e.deltaY > 0 && canScrollRight) ||
-            (e.deltaY < 0 && canScrollLeft)
-        ) {
-            e.preventDefault();
-            milestoneTrack.scrollLeft += e.deltaY;
+        const card = milestoneTrack.querySelector(".milestone-card");
+        const gap = parseFloat(getComputedStyle(milestoneTrack).columnGap) || 0;
+        const step = card ? card.offsetWidth + gap : milestoneTrack.clientWidth;
+        const target = Math.max(0, Math.min(current + direction * step, maxScrollLeft));
+        milestoneTrack.scrollTo({ left: target, behavior: "smooth" });
+        return true;
+    }), { passive: false });
+});
+</script>
+
+<script>
+// Milestones: prev/next arrows + auto-slide
+document.addEventListener("DOMContentLoaded", function () {
+    const milestoneTrack = document.querySelector(".milestone-track");
+    if (!milestoneTrack) return;
+
+    const slider = milestoneTrack.closest(".milestone-slider");
+    const prevBtn = slider ? slider.querySelector(".milestone-nav-prev") : null;
+    const nextBtn = slider ? slider.querySelector(".milestone-nav-next") : null;
+
+    const AUTO_DELAY = 4000;          // time between auto slides
+    const RESUME_AFTER = 6000;        // pause after the user interacts
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let inView = false;
+    let hovering = false;
+    let pausedUntil = 0;
+
+    function maxScroll() {
+        return milestoneTrack.scrollWidth - milestoneTrack.clientWidth;
+    }
+
+    function stepSize() {
+        const card = milestoneTrack.querySelector(".milestone-card");
+        const gap = parseFloat(getComputedStyle(milestoneTrack).columnGap) || 0;
+        return card ? card.offsetWidth + gap : milestoneTrack.clientWidth;
+    }
+
+    function slide(direction) {
+        const max = maxScroll();
+        const current = milestoneTrack.scrollLeft;
+        let target;
+
+        if (direction > 0) {
+            target = current >= max - 5 ? 0 : Math.min(current + stepSize(), max);
+        } else {
+            target = current <= 5 ? max : Math.max(current - stepSize(), 0);
         }
-    }, { passive: false });
+
+        milestoneTrack.scrollTo({ left: target, behavior: "smooth" });
+    }
+
+    function userInteracted() {
+        pausedUntil = Date.now() + RESUME_AFTER;
+    }
+
+    function updateOverflow() {
+        if (slider) slider.classList.toggle("no-overflow", maxScroll() <= 1);
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", function () { userInteracted(); slide(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { userInteracted(); slide(1); });
+
+    // Pause auto-slide while the user is engaging with the slider
+    if (slider) {
+        slider.addEventListener("mouseenter", function () { hovering = true; });
+        slider.addEventListener("mouseleave", function () { hovering = false; });
+        slider.addEventListener("focusin", function () { hovering = true; });
+        slider.addEventListener("focusout", function () { hovering = false; });
+    }
+    milestoneTrack.addEventListener("touchstart", userInteracted, { passive: true });
+    milestoneTrack.addEventListener("wheel", userInteracted, { passive: true });
+
+    // Only auto-slide while the section is on screen
+    new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+    }, { threshold: 0.35 }).observe(milestoneTrack);
+
+    updateOverflow();
+    window.addEventListener("resize", updateOverflow);
+    window.addEventListener("load", updateOverflow);
+
+    if (!reduceMotion) {
+        setInterval(function () {
+            if (!inView || hovering || document.hidden || Date.now() < pausedUntil || maxScroll() <= 1) return;
+            slide(1);
+        }, AUTO_DELAY);
+    }
 });
 </script>
 

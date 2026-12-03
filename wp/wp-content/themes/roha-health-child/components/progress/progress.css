@@ -19,6 +19,7 @@
         linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
     background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     opacity: 0.36;
@@ -93,7 +94,7 @@
 
 @media (max-width: 860px) {
     .progress-hero {
-        padding: 72px 0 56px;
+        padding: 104px 0 56px;
     }
 }
 
@@ -195,6 +196,11 @@
     margin-top: 12px;
 }
 
+/* Per-step image, shown only on mobile (see the max-width: 860px block) */
+.progress-step-media {
+    display: none;
+}
+
 /* ---- Media Panel ----
    `position: sticky` here is a fallback only — it doesn't actually stick in
    this page (see the ScrollTrigger.matchMedia pin in page-progress-milestones.php
@@ -291,9 +297,40 @@
 /* ---- Mobile Responsive ---- */
 @media (max-width: 860px) {
     .progress-scrolly-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
         padding: 0 20px;
+    }
+
+    /* No media panel on mobile, so don't dim the inactive steps */
+    .progress-step,
+    .progress-step.active {
+        opacity: 1;
+    }
+
+    .progress-step-body {
+        max-width: none;
+        overflow-wrap: anywhere;
+    }
+
+    .progress-step-title {
+        font-size: 20px;
+    }
+
+    .progress-step-media {
+        display: block;
+        aspect-ratio: 16 / 10;
+        margin-bottom: 18px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #F7FAF9;
+    }
+
+    .progress-step-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
     }
     
     .progress-text-steps {

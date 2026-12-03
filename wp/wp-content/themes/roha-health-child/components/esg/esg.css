@@ -19,6 +19,7 @@
         linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
     background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     opacity: 0.36;
@@ -648,7 +649,7 @@
         align-items: flex-start;
     }
     .esg-hero {
-        padding: 72px 0 56px;
+        padding: 104px 0 56px;
     }
     .esg-section {
         padding: 64px 0;
@@ -656,4 +657,38 @@
     .esg-section.esg-disclosure {
         padding: 56px 0;
     }
+}
+/* ---- Mobile fixes ---- */
+@media (max-width: 560px) {
+    .esg-hero-grid,
+    .esg-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    /* Document titles are filenames with no spaces; let them wrap instead of
+       pushing the button past the screen edge. */
+    .esg-btn-download,
+    .esg-disclosure-flex .esg-btn-download {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
+        flex-basis: 100%;
+        min-width: 0;
+    }
+    .esg-btn {
+        max-width: 100%;
+    }
+    .esg-objective {
+        min-height: 0;
+    }
+}
+
+/* Bigger hit area for the 8px carousel dots */
+.esg-carousel-dot {
+    position: relative;
+}
+.esg-carousel-dot::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
 }

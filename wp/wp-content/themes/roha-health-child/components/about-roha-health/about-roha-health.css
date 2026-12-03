@@ -116,8 +116,9 @@
         grid-template-columns: 1fr;
         min-height: auto;
     }
+    /* Top padding clears the 72px fixed navbar */
     .arh-hero-content {
-        padding: 56px 32px 40px;
+        padding: 112px 24px 40px;
     }
     .arh-hero-visual {
         clip-path: none;
@@ -128,33 +129,13 @@
     }
 }
 
-/* ---- Numbered Section (About Roha Health / About Roha Group) ---- */
+/* ---- Section (About Roha Health / About Roha Group / Foundation) ---- */
 .arh-section {
     padding: 0;
 }
 
 .arh-section-grid {
-    display: grid;
-    grid-template-columns: 120px 1fr;
     border-top: 1px solid rgba(0, 56, 84, 0.1);
-}
-
-.arh-section-num-col {
-    background: #F7FAF9;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 56px 0;
-    border-right: 1px solid rgba(0, 56, 84, 0.1);
-}
-
-.arh-section-num {
-    font-family: 'Poppins', Arial, sans-serif;
-    font-size: 100px;
-    line-height: 1;
-    -webkit-text-stroke: 1.5px rgba(0, 56, 84, 0.3);
-    color: transparent;
-    font-weight: 600;
 }
 
 .arh-section-body {
@@ -245,15 +226,6 @@
 }
 
 /* Dark variant (About Roha Group) */
-.arh-section-dark .arh-section-num-col {
-    background: #003854;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.arh-section-dark .arh-section-num {
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.4);
-}
-
 .arh-section-dark .arh-section-body {
     background: #003854;
     color: #fff;
@@ -282,20 +254,6 @@
 }
 
 @media (max-width: 960px) {
-    .arh-section-grid {
-        grid-template-columns: 1fr;
-    }
-    .arh-section-num-col {
-        padding: 24px 0;
-        border-right: none;
-        border-bottom: 1px solid rgba(0, 56, 84, 0.1);
-    }
-    .arh-section-num {
-        font-size: 56px;
-    }
-    .arh-section-dark .arh-section-num-col {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
     .arh-section-body {
         padding: 40px 24px;
     }
@@ -502,7 +460,6 @@
 .arh-foundation {
     position: relative;
     background: #007E76;
-    padding: 110px 0;
     overflow: hidden;
 }
 
@@ -517,52 +474,24 @@
     pointer-events: none;
 }
 
-.arh-foundation-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 40px;
+/* Teal variant of the section */
+.arh-foundation .arh-section-grid {
     position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.arh-foundation-head {
-    text-align: center;
-    max-width: 760px;
-    margin: 0 auto 60px;
-}
-
-.arh-foundation-head-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 14px;
-    margin-bottom: 22px;
-}
-
-.arh-foundation-head-top .arh-eyebrow-num {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.45);
-}
-
-.arh-foundation-head h2 {
-    margin: 0;
-    font-family: 'Poppins', Arial, sans-serif;
-    font-weight: 600;
-    font-size: clamp(26px, 3.4vw, 40px);
-    line-height: 1.2;
+.arh-foundation .arh-section-title {
     color: #fff;
 }
 
-.arh-foundation-lead {
-    margin: 0 0 24px;
-    font-family: 'Poppins', Arial, sans-serif;
-    font-style: italic;
-    font-size: 19px;
-    line-height: 1.5;
+.arh-foundation .arh-section-lead {
+    margin-bottom: 24px;
     color: #F6F222;
 }
 
 .arh-foundation-desc {
-    margin: 0;
+    margin: 0 0 48px;
+    max-width: 760px;
     font-size: 15.5px;
     line-height: 1.8;
     color: rgba(255, 255, 255, 0.85);
@@ -606,12 +535,6 @@
 }
 
 @media (max-width: 860px) {
-    .arh-foundation {
-        padding: 80px 0;
-    }
-    .arh-foundation-inner {
-        padding: 0 20px;
-    }
     .arh-foundation-grid {
         grid-template-columns: 1fr 1fr;
     }
@@ -769,4 +692,39 @@
     width: 22px;
     border-radius: 4px;
     background: #fff;
+}
+
+/* ---- Mobile fixes ---- */
+@media (max-width: 560px) {
+    .arh-wrap {
+        padding: 0 20px;
+    }
+    .arh-gallery {
+        padding: 64px 0;
+    }
+    .arh-section-lead {
+        font-size: 17px;
+    }
+    .arh-quote-card {
+        padding: 26px 22px;
+    }
+    .arh-foundation-card {
+        padding: 26px 22px;
+    }
+    .arh-team-grid-core {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .arh-team-grid-core .arh-member-role {
+        font-size: 11.5px;
+    }
+}
+
+/* Bigger hit area for the 8px carousel dots */
+.arh-gallery-dot {
+    position: relative;
+}
+.arh-gallery-dot::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
 }

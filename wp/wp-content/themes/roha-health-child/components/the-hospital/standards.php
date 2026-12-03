@@ -147,11 +147,13 @@ document.addEventListener("DOMContentLoaded", function() {
         modalImage.alt = alt || caption || '';
         modalCaption.textContent = caption || '';
         modalOverlay.classList.add('active');
+        document.documentElement.style.overflow = 'hidden'; // iOS Safari only honours the lock on <html>
         document.body.style.overflow = 'hidden';
     }
 
     function closeImgModal() {
         modalOverlay.classList.remove('active');
+        document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
         modalImage.src = '';
     }

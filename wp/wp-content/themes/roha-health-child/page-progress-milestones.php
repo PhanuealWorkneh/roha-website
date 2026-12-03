@@ -80,8 +80,9 @@ roha_render_ordered_sections(
             });
 
             // Pin the media panel for the duration of the text column.
-            // CSS `position: sticky` (see progress.css) can't do this here because
-            // <body> has `overflow-x: hidden` (assets/css/roha-custom.css), and a
+            // CSS `position: sticky` (see progress.css) can't be relied on here: browsers
+            // without `overflow-x: clip` (Safari < 16) still get the fallback
+            // `overflow-x: hidden` on <body> (assets/css/roha-custom.css), and a
             // non-visible overflow-x with an unset overflow-y makes overflow-y
             // compute to `auto` — that turns <body>/<html> into a scroll container
             // that breaks native sticky positioning in the browsers we tested.

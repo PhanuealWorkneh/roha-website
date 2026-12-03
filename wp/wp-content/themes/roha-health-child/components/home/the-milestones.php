@@ -59,6 +59,61 @@ if ( ! $roha_milestones ) {
     line-height:1.6;
 }
 
+/* SLIDER WRAPPER + ARROWS */
+
+.milestone-slider{
+    position:relative;
+}
+
+.milestone-nav{
+    position:absolute;
+    top:50%;
+    z-index:10;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    width:44px;
+    height:44px;
+    padding:0;
+
+    color:#0f7b51;
+    background:#fff;
+    border:1px solid #e7e1d7;
+    border-radius:50%;
+    box-shadow:0 6px 18px rgba(10,61,43,.12);
+
+    cursor:pointer;
+    transform:translateY(-50%);
+    transition:background .3s ease, color .3s ease, opacity .3s ease;
+}
+
+.milestone-nav:hover,
+.milestone-nav:focus-visible{
+    color:#fff;
+    background:#0f7b51;
+    border-color:#0f7b51;
+}
+
+.milestone-nav svg{
+    width:18px;
+    height:18px;
+}
+
+.milestone-nav-prev{
+    left:-22px;
+}
+
+.milestone-nav-next{
+    right:-22px;
+}
+
+/* Hide arrows when all cards already fit */
+.milestone-slider.no-overflow .milestone-nav{
+    display:none;
+}
+
 /* TRACK */
 
 .milestone-track{
@@ -132,66 +187,6 @@ if ( ! $roha_milestones ) {
 
 .milestone-card:hover{
     transform:translateY(-8px);
-}
-
-/* TIMELINE DOT */
-
-.milestone-card::before{
-    content:'';
-    position:absolute;
-
-    top:107px;
-    left:24px;
-
-    width:16px;
-    height:16px;
-
-    border-radius:50%;
-    background:#fff;
-    border:4px solid #0f7b51;
-
-    z-index:5;
-
-    transition:box-shadow .4s ease, transform .4s ease;
-}
-
-/* DOT PULSE ON SCROLL-IN */
-
-.milestone-track.animate-line .milestone-card::before{
-    animation:milestoneDotPulse .8s ease forwards;
-}
-
-.milestone-track.animate-line .milestone-card:nth-of-type(1)::before{
-    animation-delay:.2s;
-}
-
-.milestone-track.animate-line .milestone-card:nth-of-type(2)::before{
-    animation-delay:.9s;
-}
-
-.milestone-track.animate-line .milestone-card:nth-of-type(3)::before{
-    animation-delay:1.6s;
-}
-
-.milestone-track.animate-line .milestone-card:nth-of-type(4)::before{
-    animation-delay:2.3s;
-}
-
-@keyframes milestoneDotPulse{
-    0%{
-        box-shadow:0 0 0 0 rgba(15,123,81,0);
-        transform:scale(1);
-    }
-
-    50%{
-        box-shadow:0 0 0 10px rgba(15,123,81,.15);
-        transform:scale(1.2);
-    }
-
-    100%{
-        box-shadow:0 0 0 0 rgba(15,123,81,0);
-        transform:scale(1);
-    }
 }
 
 /* STEP NUMBER */
@@ -280,11 +275,6 @@ if ( ! $roha_milestones ) {
     background:#0a3d2b;
 }
 
-.milestone-card.current::before{
-    background:#c9a84c;
-    border-color:#c9a84c;
-}
-
 .milestone-card.current::after{
     color:#c9a84c;
 }
@@ -363,12 +353,21 @@ if ( ! $roha_milestones ) {
         max-width:270px;
     }
 
-    .milestone-card::before{
-        top:100px;
-    }
-
     .milestone-thumb{
         height:140px;
+    }
+
+    .milestone-nav{
+        width:38px;
+        height:38px;
+    }
+
+    .milestone-nav-prev{
+        left:0;
+    }
+
+    .milestone-nav-next{
+        right:0;
     }
 }
 </style>
@@ -385,6 +384,12 @@ if ( ! $roha_milestones ) {
         </div>
 
       <!-- Timeline -->
+<div class="milestone-slider">
+
+<button type="button" class="milestone-nav milestone-nav-prev" aria-label="Previous milestone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+
 <div class="milestone-track">
 
     <!-- Animated Progress Line -->
@@ -408,6 +413,12 @@ if ( ! $roha_milestones ) {
 
     </article>
     <?php endforeach; ?>
+
+</div>
+
+<button type="button" class="milestone-nav milestone-nav-next" aria-label="Next milestone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
 
 </div>
 

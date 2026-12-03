@@ -19,6 +19,7 @@
         linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
     background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     opacity: 0.36;
@@ -93,7 +94,7 @@
 
 @media (max-width: 860px) {
     .gallery-hero {
-        padding: 72px 0 56px;
+        padding: 104px 0 56px;
     }
 }
 
@@ -358,8 +359,19 @@
 
 @media (max-width: 560px) {
     .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 10px;
+    }
+    /* Long category names ("Sustainability & Environment") must wrap, or
+       they set the column's min width and push the grid off-screen. */
+    .gallery-tile-category {
+        align-self: flex-start;
+        white-space: normal;
+        max-width: 100%;
+        line-height: 1.35;
+    }
+    .gallery-tile-caption {
+        overflow-wrap: anywhere;
     }
 }
 

@@ -96,7 +96,7 @@
       { "key": "field_roha_about_group_quote_role", "label": "Quote Role", "name": "about_group_quote_role", "type": "text" },
 
       { "key": "field_roha_about_tab_foundation", "label": "Foundation", "type": "tab", "placement": "left" },
-      { "key": "field_roha_about_foundation_num", "label": "Section Number", "name": "about_foundation_num", "type": "text", "default_value": "04", "maxlength": 4, "instructions": "Number shown beside the section title, e.g. 04." },
+      { "key": "field_roha_about_foundation_num", "label": "Section Number", "name": "about_foundation_num", "type": "text", "default_value": "03", "maxlength": 4, "instructions": "Number shown beside the section title, e.g. 03." },
       { "key": "field_roha_about_foundation_heading", "label": "Heading", "name": "about_foundation_heading", "type": "text", "default_value": "The Roha Health Foundation" },
       { "key": "field_roha_about_foundation_lead", "label": "Lead Text", "name": "about_foundation_lead", "type": "text" },
       { "key": "field_roha_about_foundation_desc", "label": "Description", "name": "about_foundation_desc", "type": "textarea", "rows": 4 },

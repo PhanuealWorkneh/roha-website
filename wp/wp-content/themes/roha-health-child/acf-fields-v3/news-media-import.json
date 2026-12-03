@@ -32,6 +32,7 @@
                             "featured": "Featured",
                             "grid": "Grid",
                             "archive": "Archive",
+                            "media_features": "Media Features",
                             "gallery": "Gallery",
                             "newsletter": "Newsletter",
                             "builder": "Page Builder Components (all)"
@@ -193,6 +194,28 @@
                 ]
             },
             {
+                "key": "field_roha_news_tab_grid",
+                "label": "Grid",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_news_grid_eyebrow",
+                "label": "Eyebrow",
+                "name": "news_grid_eyebrow",
+                "type": "text",
+                "default_value": "Library"
+            },
+            {
+                "key": "field_roha_news_grid_heading",
+                "label": "Heading",
+                "name": "news_grid_heading",
+                "type": "textarea",
+                "rows": 2,
+                "default_value": "News &amp; Insights",
+                "instructions": "HTML allowed, e.g. <em>...</em>. The grid below it is the 9 newest news articles."
+            },
+            {
                 "key": "field_roha_news_tab_archive",
                 "label": "Archive",
                 "type": "tab",
@@ -212,6 +235,49 @@
                 "type": "textarea",
                 "rows": 2,
                 "instructions": "HTML allowed, e.g. <em>...</em>. The list below it is every press release, newest first."
+            },
+            {
+                "key": "field_roha_news_tab_media_features",
+                "label": "Media Features",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_news_media_features_eyebrow",
+                "label": "Eyebrow",
+                "name": "news_media_features_eyebrow",
+                "type": "text",
+                "default_value": "Media Features"
+            },
+            {
+                "key": "field_roha_news_media_features_heading",
+                "label": "Heading",
+                "name": "news_media_features_heading",
+                "type": "textarea",
+                "rows": 2,
+                "instructions": "HTML allowed, e.g. <em>...</em>. The list below it is every media feature, newest first."
+            },
+            {
+                "key": "field_roha_news_tab_gallery",
+                "label": "Gallery",
+                "type": "tab",
+                "placement": "left"
+            },
+            {
+                "key": "field_roha_news_gallery_eyebrow",
+                "label": "Eyebrow",
+                "name": "news_gallery_eyebrow",
+                "type": "text",
+                "default_value": "Gallery"
+            },
+            {
+                "key": "field_roha_news_gallery_heading",
+                "label": "Heading",
+                "name": "news_gallery_heading",
+                "type": "textarea",
+                "rows": 2,
+                "default_value": "Photos, footage &amp; <em>brand assets</em>",
+                "instructions": "HTML allowed, e.g. <em>...</em>. The tiles below it come from the Gallery post type, grouped by Gallery Category."
             },
             {
                 "key": "field_roha_news_tab_newsletter",
@@ -290,6 +356,13 @@
                     "param": "post_type",
                     "operator": "==",
                     "value": "press_release"
+                }
+            ],
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "media-features"
                 }
             ]
         ],

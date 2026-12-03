@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<main style="max-width:1180px;margin:0 auto;padding:120px 32px 80px;">
+<main class="roha-default-page" style="max-width:1180px;margin:0 auto;padding:120px clamp(20px, 5vw, 32px) 80px;">
 <?php
 while ( have_posts() ) :
 	the_post();

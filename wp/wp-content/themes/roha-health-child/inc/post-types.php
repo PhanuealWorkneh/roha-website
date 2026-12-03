@@ -55,6 +55,55 @@ function roha_register_press_release_post_type() {
 add_action( 'init', 'roha_register_press_release_post_type' );
 
 /**
+ * "Media Feature" post type — coverage of Roha in outside press, laid out
+ * exactly like Press Releases. Listed on the Media Features page
+ * (page-media-features.php) and the News & Media page's Media Features
+ * section, with each one at /media-feature/{slug}/ (see
+ * single-media-features.php). The post type key keeps the dash so WP picks
+ * up single-media-features.php on its own.
+ */
+function roha_register_media_features_post_type() {
+	register_post_type( 'media-features', array(
+		'labels'        => array(
+			'name'               => 'Media Features',
+			'singular_name'      => 'Media Feature',
+			'add_new_item'       => 'Add New Media Feature',
+			'edit_item'          => 'Edit Media Feature',
+			'new_item'           => 'New Media Feature',
+			'view_item'          => 'View Media Feature',
+			'view_items'         => 'View Media Features',
+			'search_items'       => 'Search Media Features',
+			'not_found'          => 'No media features found',
+			'not_found_in_trash' => 'No media features found in Trash',
+			'all_items'          => 'All Media Features',
+			'menu_name'          => 'Media Features',
+			'name_admin_bar'     => 'Media Feature',
+		),
+		'public'        => true,
+		'show_in_rest'  => true,
+		'menu_icon'     => 'dashicons-megaphone',
+		'menu_position' => 6,
+		'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
+		'has_archive'   => false,
+		'rewrite'       => array( 'slug' => 'media-feature', 'with_front' => false ),
+	) );
+
+	register_taxonomy( 'media_feature_category', 'media-features', array(
+		'labels'       => array(
+			'name'          => 'Media Feature Categories',
+			'singular_name' => 'Media Feature Category',
+			'menu_name'     => 'Categories',
+		),
+		'hierarchical' => true,
+		'public'       => false,
+		'show_ui'      => true,
+		'show_in_menu' => true,
+		'show_in_rest' => true,
+	) );
+}
+add_action( 'init', 'roha_register_media_features_post_type' );
+
+/**
  * "Gallery Item" post type backing the Photos/Videos/Events/Construction
  * groups on the Gallery page and the News & Media gallery preview. Each item
  * also gets its own page at /gallery/{slug}/ (see single-gallery_item.php)
@@ -392,6 +441,14 @@ function roha_maybe_flush_press_rewrite_rules() {
 	}
 }
 add_action( 'init', 'roha_maybe_flush_press_rewrite_rules', 30 );
+
+function roha_maybe_flush_media_features_rewrite_rules() {
+	if ( ! get_option( 'roha_media_features_rewrite_flushed' ) ) {
+		flush_rewrite_rules();
+		update_option( 'roha_media_features_rewrite_flushed', 1 );
+	}
+}
+add_action( 'init', 'roha_maybe_flush_media_features_rewrite_rules', 30 );
 
 function roha_maybe_flush_gallery_rewrite_rules() {
 	if ( ! get_option( 'roha_gallery_rewrite_flushed' ) ) {

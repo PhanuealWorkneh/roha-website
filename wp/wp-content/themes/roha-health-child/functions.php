@@ -541,7 +541,7 @@ add_action('admin_init', function() {
  */
 add_filter( 'use_block_editor_for_post_type', function( $use_block_editor, $post_type ) {
 
-    $block_editor_post_types = array( 'news', 'press_release', 'milestone' );
+    $block_editor_post_types = array( 'news', 'press_release', 'media-features', 'milestone' );
 
     if ( ! in_array( $post_type, $block_editor_post_types, true ) ) {
         return false;

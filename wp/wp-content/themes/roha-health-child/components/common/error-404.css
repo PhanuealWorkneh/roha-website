@@ -21,6 +21,7 @@
         linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
     background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     opacity: 0.36;
@@ -97,5 +98,16 @@
 @media (max-width: 640px) {
     .error-404-section {
         padding: 120px 0 64px;
+    }
+    .error-404-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    .error-404-actions > a {
+        width: 100%;
+        max-width: 260px;
+        justify-content: center;
+        text-align: center;
+        margin-top: 0;
     }
 }

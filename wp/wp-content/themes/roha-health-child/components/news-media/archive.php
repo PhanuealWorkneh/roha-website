@@ -29,6 +29,7 @@ $roha_archive_query = new WP_Query( array(
         <div class="news-archive-header">
             <div class="news-eyebrow"><?php echo esc_html( $roha_archive_eyebrow ); ?></div>
             <h2><?php echo wp_kses_post( $roha_archive_heading ); ?></h2>
+            <a href="<?php echo esc_url( roha_page_url( 'press-release' ) ); ?>" class="news-library-btn">View All Press Releases →</a>
         </div>
         <div class="news-archive-list">
 

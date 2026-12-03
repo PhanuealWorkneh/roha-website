@@ -594,3 +594,18 @@
         padding: 72px 0 56px;
     }
 }
+
+/* ---- Mobile fixes ---- */
+@media (max-width: 860px) {
+    /* Hero eyebrow was sitting flush under the 72px fixed navbar */
+    .services-hero {
+        padding: 104px 0 64px;
+    }
+}
+
+@media (max-width: 560px) {
+    .wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}

@@ -10,9 +10,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 
+/*
+ * `overflow-x: hidden` on both <html> and <body> turns <body> into its own
+ * scroll container (a non-visible overflow-x forces overflow-y to `auto`).
+ * Safari/iOS then scrolls <body> instead of the window: momentum scrolling
+ * stutters or stops, window scroll events (navbar, AOS, GSAP ScrollTrigger)
+ * don't fire, and `position: sticky` never sticks. `clip` hides horizontal
+ * overflow the same way without creating a scroll container. `hidden` stays
+ * as the fallback for browsers without `clip` (Safari < 16).
+ */
 html,
 body {
     overflow-x: hidden;
+}
+@supports (overflow-x: clip) {
+    html,
+    body {
+        overflow-x: clip;
+    }
 }
 
 body {

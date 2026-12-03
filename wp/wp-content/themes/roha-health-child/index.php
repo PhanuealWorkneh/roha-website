@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<main style="max-width:1180px;margin:0 auto;padding:120px 32px 80px;">
+<main style="max-width:1180px;margin:0 auto;padding:120px clamp(20px, 5vw, 32px) 80px;">
 <?php if ( have_posts() ) : ?>
 	<?php while ( have_posts() ) : the_post(); ?>
 		<article <?php post_class(); ?> id="post-<?php the_ID(); ?>">

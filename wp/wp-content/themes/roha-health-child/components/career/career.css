@@ -19,6 +19,7 @@
         linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
     background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     -webkit-mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 70%);
     opacity: 0.36;
@@ -91,7 +92,7 @@
 
 @media (max-width: 860px) {
     .career-hero {
-        padding: 72px 0 56px;
+        padding: 104px 0 56px;
     }
 }
 
@@ -668,5 +669,28 @@
 @media (max-width: 860px) {
     .career-section {
         padding: 64px 0;
+    }
+}
+
+/* ---- Mobile fixes ---- */
+@media (max-width: 860px) {
+    /* Let later tiles back-fill the holes left by tall/wide tiles */
+    .career-culture-grid {
+        grid-auto-flow: dense;
+    }
+}
+
+@media (max-width: 560px) {
+    .career-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .career-form-header h2,
+    .career-section-head h2 {
+        line-height: 1.2;
+    }
+    .career-cp-label {
+        font-size: 12px;
+        padding: 8px 12px;
     }
 }

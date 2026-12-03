@@ -530,3 +530,25 @@ button:hover{
   .img-modal-overlay{padding:20px;}
   .img-modal-close{top:-44px;right:0;}
 }
+
+/* ===== MOBILE FIXES =====
+   The green-features grid sets 3 columns inline (standards.php), which beats
+   the .pillar-grid breakpoints above, so it needs !important to collapse. */
+@media(max-width:980px){.pillar-grid.green-features-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+@media(max-width:560px){
+  .pillar-grid.green-features-grid{grid-template-columns:1fr !important;}
+  .wrap{padding:0 20px;}
+  .section{padding:64px 0;}
+  .section.tight{padding:56px 0;}
+  .hero{padding:96px 0 64px;}
+  .sec-head{margin-bottom:36px;}
+  .pillar{padding:26px 20px;min-height:0;}
+  .animated-stats-grid{gap:1.25rem !important;}
+  .split-grid{gap:24px;}
+  .img-pair{grid-template-columns:1fr;}
+}
+
+/* The home hero's global .hero-sub (roha-custom.css) is a flex row with a
+   decorative ::before dash; that leaked into this hero as a stray dash. */
+.hero .hero-sub{display:block;}
+.hero .hero-sub::before{content:none;}

@@ -54,6 +54,17 @@ $roha_milestone_gradients = array(
                 }
             ?>
             <div class="progress-step" data-step="<?php echo esc_attr( $roha_step_index ); ?>">
+                <?php
+                // Mobile only: the sticky media panel is hidden below 861px,
+                // so each step carries its own image instead.
+                $roha_step_image = get_field( 'milestone_image' );
+                if ( $roha_step_image ) :
+                    $roha_step_image_url = $roha_step_image['sizes']['medium_large'] ?? $roha_step_image['url'];
+                    ?>
+                <a href="<?php echo esc_url( $roha_permalink ); ?>" class="progress-step-media" tabindex="-1" aria-hidden="true">
+                    <img src="<?php echo esc_url( $roha_step_image_url ); ?>" alt="" loading="lazy">
+                </a>
+                <?php endif; ?>
                 <?php if ( $roha_date ) : ?>
                 <div class="progress-step-date" style="color:<?php echo esc_attr( $roha_accent ); ?>;"><?php echo esc_html( $roha_date ); ?></div>
                 <?php endif; ?>

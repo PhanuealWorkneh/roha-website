@@ -4,7 +4,6 @@
  * Content editable on this page's edit screen, About Roha Health tab.
  */
 $roha_about_health_section_title = get_field( 'about_roha_health_section_header' ) ?: 'About Roha Health';
-$roha_about_health_num  = get_field( 'about_health_num' ) ?: '01';
 $roha_about_health_lead = get_field( 'about_health_lead' ) ?: '';
 
 $roha_about_health_paragraphs = get_field( 'about_health_paragraphs' );
@@ -22,9 +21,6 @@ $roha_about_health_quote_role = get_field( 'about_health_quote_role' ) ?: 'Gener
 <!-- 01: ABOUT ROHA HEALTH -->
 <section class="">
     <div class="arh-section-grid">
-        <div class="arh-section-num-col">
-            <div class="arh-section-num"><?php echo esc_html( $roha_about_health_num ); ?></div>
-        </div>
         <div class="arh-section-body">
             <div class="arh-section-head">
                 <h2 class="arh-section-title">

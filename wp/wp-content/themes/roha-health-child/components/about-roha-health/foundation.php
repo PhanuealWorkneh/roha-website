@@ -1,10 +1,9 @@
 <?php
 /**
- * ========== 04: ROHA HEALTH FOUNDATION ==========
+ * ========== 03: ROHA HEALTH FOUNDATION ==========
  * Content editable on this page's edit screen, Foundation tab.
  */
 
-$roha_about_foundation_num     = get_field( 'about_foundation_num' ) ?: '04';
 $roha_about_foundation_heading = get_field( 'about_foundation_heading' ) ?: 'The Roha Health Foundation';
 $roha_about_foundation_lead    = get_field( 'about_foundation_lead' ) ?: 'Care extends beyond our hospital walls — into the community.';
 $roha_about_foundation_desc    = get_field( 'about_foundation_desc' ) ?: 'The Roha Health Foundation is the social impact arm of Roha Health, established to advance healthier, more resilient communities through sustainable healthcare, education, and environmental initiatives. Founded in 2021, the Foundation works alongside Roha Medical Campus and a network of partners to create meaningful, long-term impact across Ethiopia.';
@@ -29,27 +28,28 @@ if ( ! $roha_about_gallery ) {
 	);
 }
 ?>
-<!-- 04: ROHA HEALTH FOUNDATION -->
+<!-- 03: ROHA HEALTH FOUNDATION -->
 <section class="arh-foundation">
     <div class="arh-foundation-blob"></div>
-    <div class="arh-foundation-inner">
-        <div class="arh-foundation-head">
-            <div class="arh-foundation-head-top">
-                <span class="arh-eyebrow-num"><?php echo esc_html( $roha_about_foundation_num ); ?></span>
-                <h2><?php echo esc_html( $roha_about_foundation_heading ); ?></h2>
+    <div class="arh-section-grid">
+        <div class="arh-section-body">
+            <div class="arh-section-head">
+                <h2 class="arh-section-title">
+                    <?php echo esc_html( $roha_about_foundation_heading ); ?>
+                </h2>
             </div>
-            <p class="arh-foundation-lead"><?php echo esc_html( $roha_about_foundation_lead ); ?></p>
+            <p class="arh-section-lead"><?php echo esc_html( $roha_about_foundation_lead ); ?></p>
             <p class="arh-foundation-desc"><?php echo esc_html( $roha_about_foundation_desc ); ?></p>
-        </div>
 
-        <div class="arh-foundation-grid">
-            <?php foreach ( $roha_about_foundation_cards as $roha_card_index => $roha_card ) : ?>
-            <div class="arh-foundation-card">
-                <div class="arh-foundation-card-num"><?php printf( '%02d', $roha_card_index + 1 ); ?></div>
-                <div class="arh-foundation-card-title"><?php echo wp_kses_post( $roha_card['title'] ); ?></div>
-                <p><?php echo esc_html( $roha_card['description'] ); ?></p>
+            <div class="arh-foundation-grid">
+                <?php foreach ( $roha_about_foundation_cards as $roha_card_index => $roha_card ) : ?>
+                <div class="arh-foundation-card">
+                    <div class="arh-foundation-card-num"><?php printf( '%02d', $roha_card_index + 1 ); ?></div>
+                    <div class="arh-foundation-card-title"><?php echo wp_kses_post( $roha_card['title'] ); ?></div>
+                    <p><?php echo esc_html( $roha_card['description'] ); ?></p>
+                </div>
+                <?php endforeach; ?>
             </div>
-            <?php endforeach; ?>
         </div>
     </div>
 

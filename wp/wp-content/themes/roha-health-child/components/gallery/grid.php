@@ -82,12 +82,14 @@ document.addEventListener('DOMContentLoaded', function () {
     function openGalleryVideoModal( embedHtml ) {
         body.innerHTML = embedHtml;
         modal.classList.add('is-open');
+        document.documentElement.style.overflow = 'hidden'; // iOS Safari only honours the lock on <html>
         document.body.style.overflow = 'hidden';
     }
 
     function closeGalleryVideoModal() {
         modal.classList.remove('is-open');
         body.innerHTML = '';
+        document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
     }
 

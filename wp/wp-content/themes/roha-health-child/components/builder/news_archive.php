@@ -25,7 +25,7 @@ if ( $roha_pb_na_post_ids ) {
 ?>
 <!-- NEWS ARCHIVE -->
 <section class="rb-news-archive">
-	<div class="rb-news-archive-inner">
+	<div class="news-wrap">
 		<div class="rb-news-archive-header">
 			<?php if ( $roha_pb_na_eyebrow ) : ?><div class="rb-tag"><?php echo esc_html( $roha_pb_na_eyebrow ); ?></div><?php endif; ?>
 			<?php if ( $roha_pb_na_heading ) : ?><h2><?php echo wp_kses_post( $roha_pb_na_heading ); ?></h2><?php endif; ?>

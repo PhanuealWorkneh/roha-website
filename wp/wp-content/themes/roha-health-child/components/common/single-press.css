@@ -3,8 +3,10 @@
    ============================================================ */
 
 /* ---- Press Header ---- */
+/* 90px top padding clears the 72px fixed navbar (matches the inline
+   padding-top on .article-header in article-header.php). */
 .press-header {
-    padding: 56px 0 0;
+    padding: 90px 0 0;
     background: #fff;
 }
 
@@ -345,7 +347,7 @@ button.press-share-link {
     }
 
     .press-header {
-        padding: 32px 0 0;
+        padding: 90px 0 0;
     }
 
     .press-title {
@@ -368,5 +370,11 @@ button.press-share-link {
 
     .press-more {
         padding: 48px 0 60px;
+    }
+}
+
+@media (max-width: 560px) {
+    .press-header-inner {
+        padding: 0 20px;
     }
 }

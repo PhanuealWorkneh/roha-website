@@ -2105,9 +2105,9 @@
                 "label": "Section Number",
                 "name": "about_foundation_num",
                 "type": "text",
-                "default_value": "04",
+                "default_value": "03",
                 "maxlength": 4,
-                "instructions": "Number shown beside the section title, e.g. 04."
+                "instructions": "Number shown beside the section title, e.g. 03."
             },
             {
                 "key": "field_roha_about_foundation_heading",

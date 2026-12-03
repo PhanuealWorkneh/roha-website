@@ -1,4 +1,7 @@
 <?php
+$roha_news_grid_eyebrow = get_field( 'news_grid_eyebrow' ) ?: 'Library';
+$roha_news_grid_heading = get_field( 'news_grid_heading' ) ?: 'News &amp; Insights';
+
 $roha_news_grid_query = new WP_Query( array(
 	'post_type'      => 'news',
 	'posts_per_page' => 9,
@@ -11,8 +14,8 @@ $roha_news_grid_query = new WP_Query( array(
     <div class="news-wrap">
         <div class="news-grid-header">
             <div>
-                <div class="news-eyebrow">Library</div>
-                <h2>News &amp; Insights</h2>
+                <div class="news-eyebrow"><?php echo esc_html( $roha_news_grid_eyebrow ); ?></div>
+                <h2><?php echo wp_kses_post( $roha_news_grid_heading ); ?></h2>
             </div>
         </div>
         <div class="news-grid">
