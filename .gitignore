@@ -1,24 +1,27 @@
-# Local environment & secrets: database credentials and security keys.
-# Each site (local, live) keeps its own copy; never commit it.
-wp/wp-config.php
-
-# Full site backups (All-in-One WP Migration) contain the whole database:
-# users, form submissions, settings. Keep them out of git.
-*.wpress
-wp/wp-content/ai1wm-backups/*
-!wp/wp-content/ai1wm-backups/index.php
-!wp/wp-content/ai1wm-backups/index.html
-!wp/wp-content/ai1wm-backups/.htaccess
-!wp/wp-content/ai1wm-backups/web.config
-!wp/wp-content/ai1wm-backups/robots.txt
-
-# Plugin runtime logs
-wp/wp-content/plugins/all-in-one-wp-migration/storage/*.log
-
-# WordPress temporary upgrade folder
-wp/wp-content/upgrade/
-
+# ---------------------------------------------------------------------------
+# WordPress: track only our own code.
+# Core, plugins, uploads and backups come from WordPress.org / the live site
+# (All-in-One WP Migration), so they stay out of git.
+# Tracked: custom themes and must-use plugins.
+# ---------------------------------------------------------------------------
 wp/*
 !wp/wp-content/
 wp/wp-content/*
 !wp/wp-content/themes/
+!wp/wp-content/mu-plugins/
+
+# Default WordPress themes ship with core.
+wp/wp-content/themes/twenty*/
+
+# Safety net, even though wp/* already covers them:
+# local DB credentials and security keys (each site keeps its own copy) ...
+wp-config.php
+# ... and full site backups, which contain the whole database
+# (users, form submissions, settings).
+*.wpress
+
+# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
