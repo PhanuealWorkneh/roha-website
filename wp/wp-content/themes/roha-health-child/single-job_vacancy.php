@@ -27,7 +27,8 @@ while ( have_posts() ) :
 	$roha_vacancy_salary   = get_field( 'salary_range' );
 	$roha_vacancy_apply    = get_field( 'apply_link' );
 
-	$roha_vacancy_apply_url   = $roha_vacancy_apply ?: ( roha_page_url( 'career' ) . '#register' );
+	// Apply Link if filled in, else the vacancy's form on the portal, else Register Interest (inc/portal.php).
+	$roha_vacancy_apply_url   = roha_vacancy_apply_url( get_the_ID() );
 	$roha_vacancy_apply_blank = (bool) $roha_vacancy_apply;
 
 	$roha_vacancy_pdf_enabled = get_field( 'has_pdf' );
@@ -147,7 +148,7 @@ while ( have_posts() ) :
         <?php if ( ! $roha_vacancy_is_open ) : ?>
             <p>This position is no longer accepting applications. Register your interest below and we'll reach out when a similar role opens.</p>
             <div class="vacancy-single-apply-actions">
-                <a href="<?php echo esc_url( roha_page_url( 'career' ) . '#register' ); ?>" class="vacancy-single-apply-btn">Register Interest</a>
+                <a href="<?php echo esc_url( roha_career_register_url( 'roha-vacancy-page' ) ); ?>" class="vacancy-single-apply-btn">Register Interest</a>
                 <?php if ( $roha_vacancy_pdf_url ) : ?>
                 <a href="<?php echo esc_url( $roha_vacancy_pdf_url ); ?>" class="vacancy-single-pdf-btn" target="_blank" rel="noopener noreferrer">Download PDF ↓</a>
                 <?php endif; ?>

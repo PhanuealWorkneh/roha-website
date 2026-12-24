@@ -25,3 +25,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 *.log
+
+# ---------------------------------------------------------------------------
+# Roha Health Portal (Laravel): kept in its own private repository (decision
+# R1, portal/docs/ROADMAP.md), because this website repository is public.
+# ---------------------------------------------------------------------------
+portal/

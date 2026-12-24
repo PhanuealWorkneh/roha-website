@@ -656,6 +656,25 @@
     text-underline-offset: 3px;
 }
 
+/* "Register on our careers portal" (inc/portal.php): shown instead of the form when the portal is set. */
+.career-portal-cta {
+    display: block;
+}
+
+.career-portal-cta .career-btn {
+    margin-top: 22px;
+    background: #007E76;
+    border-color: #007E76;
+    color: #fff;
+    text-decoration: none;
+}
+
+.career-portal-cta .career-btn:hover {
+    background: #006a63;
+    border-color: #006a63;
+    color: #fff;
+}
+
 @media (max-width: 640px) {
     .career-form-grid {
         grid-template-columns: 1fr;

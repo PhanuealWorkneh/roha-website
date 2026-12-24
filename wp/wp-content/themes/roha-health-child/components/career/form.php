@@ -37,6 +37,13 @@ foreach ( roha_career_form_csv_rows( 'career_form_phone_codes_file', 'career-pho
 }
 
 $roha_career_form_status = roha_form_status( 'career' );
+
+// With the portal's address set (inc/portal.php), registration happens on careers.roha.health:
+// it takes the CV and the brief's questions. The section then shows a button instead of the form.
+$roha_career_portal_register = roha_portal_register_url( 'roha-careers-page' );
+if ( $roha_career_portal_register ) {
+    $roha_career_form_desc = trim( str_replace( 'All fields marked with an asterisk are required.', '', $roha_career_form_desc ) );
+}
 ?>
 <!-- REGISTER INTEREST -->
 <section class="career-section career-section-soft" id="register">
@@ -47,7 +54,14 @@ $roha_career_form_status = roha_form_status( 'career' );
             <p><?php echo esc_html( $roha_career_form_desc ); ?></p>
         </div>
         <div class="career-form-container" id="career-form">
-            <?php if ( 'success' === $roha_career_form_status ) : ?>
+            <?php if ( $roha_career_portal_register ) : ?>
+            <div class="career-form-success career-portal-cta">
+                <div class="career-form-success-check"><i class="fa-solid fa-user-plus"></i></div>
+                <h3>Register on our careers portal</h3>
+                <p>Tell us about your expertise and the roles you would like, and attach your CV. It takes a few minutes, and you get a registration ID by email.</p>
+                <p><a href="<?php echo esc_url( $roha_career_portal_register ); ?>" class="career-btn career-btn-accent">Register your interest</a></p>
+            </div>
+            <?php elseif ( 'success' === $roha_career_form_status ) : ?>
             <div class="career-form-success" role="alert" aria-live="polite">
                 <div class="career-form-success-check"><i class="fa-solid fa-check"></i></div>
                 <h3><?php echo esc_html( $roha_career_form_success_heading ); ?></h3>
