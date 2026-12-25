@@ -31,3 +31,6 @@ desktop.ini
 # R1, portal/docs/ROADMAP.md), because this website repository is public.
 # ---------------------------------------------------------------------------
 portal/
+
+# Real staff data (old vCards, signature lists, badges): never in this public repo.
+/resources/
