@@ -15,6 +15,7 @@ require_once ROHA_THEME_DIR . '/inc/gallery-fields.php';
 require_once ROHA_THEME_DIR . '/inc/vacancy-fields.php';
 require_once ROHA_THEME_DIR . '/inc/footer-fields.php';
 require_once ROHA_THEME_DIR . '/inc/form-entries.php';
+require_once ROHA_THEME_DIR . '/inc/form-email.php';
 require_once ROHA_THEME_DIR . '/inc/contact-form.php';
 require_once ROHA_THEME_DIR . '/inc/newsletter-form.php';
 require_once ROHA_THEME_DIR . '/inc/career-form.php';

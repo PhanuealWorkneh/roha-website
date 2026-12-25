@@ -1194,15 +1194,23 @@ function roha_form_visitor_info() {
  * and land directly in the submitter's inbox.
  */
 function roha_send_form_notification( $type, $subject, $fields, $reply_to = '' ) {
-	$lines = array();
-	foreach ( $fields as $label => $value ) {
-		if ( '' === $value ) {
-			continue;
-		}
-		$lines[] = $label . ': ' . $value;
-	}
+	global $roha_last_mail_error, $roha_current_form_entry_id;
 
-	$headers = array();
+	// The branded HTML email (inc/form-email.php): the answers, plus which page of the website the form
+	// was on and the entry number.
+	$visitor = $roha_current_form_entry_id ? get_post_meta( $roha_current_form_entry_id, '_roha_form_visitor', true ) : array();
+	$body    = roha_form_email_html(
+		$type,
+		$fields,
+		$reply_to,
+		array(
+			'page'     => is_array( $visitor ) && ! empty( $visitor['page'] ) ? $visitor['page'] : (string) wp_get_referer(),
+			'entry_id' => $roha_current_form_entry_id,
+			'time'     => time(),
+		)
+	);
+
+	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
 	if ( $reply_to && is_email( $reply_to ) ) {
 		$headers[] = 'Reply-To: ' . $reply_to;
 	}
@@ -1212,11 +1220,10 @@ function roha_send_form_notification( $type, $subject, $fields, $reply_to = '' )
 		$headers[] = 'Bcc: ' . implode( ', ', $bcc );
 	}
 
-	global $roha_last_mail_error, $roha_current_form_entry_id;
 	$roha_last_mail_error = '';
 
 	$to   = roha_form_notification_email( $type );
-	$sent = wp_mail( $to, $subject, implode( "\n", $lines ), $headers );
+	$sent = wp_mail( $to, $subject, $body, $headers );
 
 	$method = roha_mail_method();
 	if ( 'microsoft' === $method ) {
