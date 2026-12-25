@@ -67,7 +67,7 @@ function roha_career_form_csv_rows( $field_name, $default_file, $header_pattern 
 
 /** The consent sentence, the same as the portal's form (Settings → consent there). */
 function roha_career_consent_text() {
-	return 'I agree that Roha Health may keep my details and CV to consider me for career opportunities and contact me about them. They are deleted 24 months after my last update, unless I ask to keep them.';
+	return 'I agree that Roha Health may keep my details and CV to consider me for career opportunities and contact me about them.';
 }
 
 function roha_handle_career_form_submit() {

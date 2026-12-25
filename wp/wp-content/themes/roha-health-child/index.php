@@ -1,4 +1,9 @@
-<?php get_header(); ?>
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // opened directly (bots), not through WordPress
+}
+get_header();
+?>
 
 <main style="max-width:1180px;margin:0 auto;padding:120px clamp(20px, 5vw, 32px) 80px;">
 <?php if ( have_posts() ) : ?>

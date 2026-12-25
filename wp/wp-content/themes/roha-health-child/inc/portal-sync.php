@@ -47,7 +47,16 @@ function roha_portal_signature_headers( $body, $timestamp = null ) {
 
 /**
  * Why an uploaded CV is refused, or '' when it is a plain PDF or Word file. Checked by content, not
- * only by name, so a renamed program, script or macro document is refused. The portal checks again.
+ * only by name, so a renamed program, script or macro document is refused. The portal checks again
+ * with the same rules (portal app/Rules/SafeDocument.php): change both together.
+ *
+ * - .pdf  starts with %PDF-; no JavaScript, launch, rendition or submit actions, embedded files,
+ *         rich media or XFA forms, also not inside compressed object streams (unpacked and read; a
+ *         locked PDF whose object streams can't be read is refused).
+ * - .docx a Word zip without macros, ActiveX, embedded programs or imported HTML chunks; nothing Word
+ *         loads from the internet or another computer when opened (hyperlinks and paths on the
+ *         writer's own computer are fine); no DDE / INCLUDETEXT fields; not a zip bomb.
+ * - .doc  an old Word (OLE) file with a WordDocument stream, no macro project, no embedded objects.
  */
 function roha_career_cv_problem( $path, $name, $size ) {
 	$plain = 'Please attach your CV as a PDF or Word file (PDF, DOC or DOCX).';
@@ -70,55 +79,259 @@ function roha_career_cv_problem( $path, $name, $size ) {
 
 	$head = (string) file_get_contents( $path, false, null, 0, 8 );
 	if ( 'pdf' === $ext ) {
-		if ( 0 !== strpos( $head, '%PDF-' ) ) {
-			return $plain;
-		}
-		$bytes = (string) file_get_contents( $path, false, null, 0, ROHA_CAREER_CV_MAX_BYTES );
-		$bytes = preg_replace_callback( '~/[A-Za-z0-9#]*#[0-9A-Fa-f]{2}[A-Za-z0-9#]*~', function ( $m ) {
-			return preg_replace_callback( '/#([0-9A-Fa-f]{2})/', function ( $h ) {
-				return chr( hexdec( $h[1] ) );
-			}, $m[0] );
-		}, $bytes );
-		if ( preg_match( '~/(JavaScript|JS|Launch|EmbeddedFiles?|RichMedia)\b~', (string) $bytes ) ) {
-			return 'PDFs with scripts or attached files inside are not accepted; please save your CV again as a plain PDF.';
-		}
-		return '';
+		return 0 === strpos( $head, '%PDF-' ) ? roha_cv_pdf_problem( $path ) : $plain;
 	}
 	if ( 'docx' === $ext ) {
-		if ( 0 !== strpos( $head, "PK\x03\x04" ) || ! class_exists( 'ZipArchive' ) ) {
-			return $plain;
-		}
-		$zip = new ZipArchive();
-		if ( true !== $zip->open( $path ) ) {
-			return $plain;
-		}
-		$problem = '';
-		if ( false === $zip->locateName( 'word/document.xml' ) ) {
-			$problem = $plain;
-		}
-		$types = (string) $zip->getFromName( '[Content_Types].xml' );
-		if ( ! $problem && ( false !== stripos( $types, 'macroEnabled' ) || false !== stripos( $types, 'vbaProject' ) ) ) {
-			$problem = 'Word files with macros are not accepted; please save your CV as a plain .docx or PDF.';
-		}
-		for ( $i = 0; ! $problem && $i < $zip->numFiles; $i++ ) {
-			$entry = strtolower( (string) $zip->getNameIndex( $i ) );
-			$embedded = 0 === strpos( $entry, 'word/embeddings/' ) && ! preg_match( '~\.(png|jpe?g|gif|emf|wmf)$~', $entry );
-			if ( false !== strpos( $entry, 'vbaproject' ) || false !== strpos( $entry, 'activex' ) ) {
-				$problem = 'Word files with macros are not accepted; please save your CV as a plain .docx or PDF.';
-			} elseif ( $embedded || false !== strpos( $entry, 'oleobject' ) || preg_match( '~\.(exe|dll|com|bat|cmd|scr|msi|js|jse|vbs|vbe|wsf|ps1|jar|hta|lnk)$~', $entry ) ) {
-				$problem = 'Word files with programs or other files inside are not accepted; please save your CV as a plain .docx or PDF.';
-			}
-		}
-		$zip->close();
-		return $problem;
+		return 0 === strpos( $head, "PK\x03\x04" ) && class_exists( 'ZipArchive' ) ? roha_cv_docx_problem( $path, $plain ) : $plain;
 	}
-	// .doc: an old Word (OLE) file without a macro project.
-	if ( "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1" !== $head ) {
+	return "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1" === $head ? roha_cv_doc_problem( $path, $plain ) : $plain;
+}
+
+/** PDF names that run or open something; long enough never to turn up by chance. */
+const ROHA_CV_PDF_ACTIVE = '~/(JavaScript|Launch|EmbeddedFiles?|RichMedia|SubmitForm|ImportData|Rendition)\b~';
+
+/**
+ * The short ones, followed by a value (a string, a dictionary, an array or "12 0 R"). Looked for only
+ * outside stream data: a few bytes like these turn up by chance in a scanned CV's images.
+ */
+const ROHA_CV_PDF_ACTIVE_SHORT = '~/(JS|XFA)\s*(?:\(|<|\[|\d+\s+\d+\s+R\b)~';
+
+/**
+ * PDF names may be written with #xx escapes (/J#61vaScript); undo them before looking. Should the
+ * pattern give up on a strange file, the bytes are looked at as they are.
+ */
+function roha_cv_pdf_names( $bytes ) {
+	$names = preg_replace_callback( '~/[A-Za-z0-9#]*#[0-9A-Fa-f]{2}[A-Za-z0-9#]*~', function ( $m ) {
+		return preg_replace_callback( '/#([0-9A-Fa-f]{2})/', function ( $h ) {
+			return chr( hexdec( $h[1] ) );
+		}, $m[0] );
+	}, (string) $bytes );
+	return null === $names ? (string) $bytes : $names;
+}
+
+/** The PDF without the data inside its streams (images, fonts, page contents). */
+function roha_cv_pdf_outside_streams( $bytes ) {
+	$out = '';
+	$at  = 0;
+	while ( preg_match( '~\bstream(?:\r\n|\r|\n)~', $bytes, $m, PREG_OFFSET_CAPTURE, $at ) ) {
+		$open  = $m[0][1] + strlen( $m[0][0] );
+		$close = strpos( $bytes, 'endstream', $open );
+		$out  .= substr( $bytes, $at, $open - $at );
+		if ( false === $close ) {
+			return $out;
+		}
+		$at = $close;
+	}
+	return $out . substr( $bytes, $at );
+}
+
+function roha_cv_pdf_problem( $path ) {
+	$active = 'PDFs with scripts, forms that send data or attached files inside are not accepted; please save your CV again as a plain PDF.';
+	$locked = 'This PDF is locked or packed in a way that cannot be checked; please save your CV again as a plain PDF (for example File → Print → Save as PDF).';
+	$bytes  = (string) file_get_contents( $path, false, null, 0, ROHA_CAREER_CV_MAX_BYTES + 1024 );
+	$names  = roha_cv_pdf_names( $bytes );
+	$hit    = preg_match( ROHA_CV_PDF_ACTIVE, $names );
+	$short  = preg_match( ROHA_CV_PDF_ACTIVE_SHORT, roha_cv_pdf_names( roha_cv_pdf_outside_streams( $bytes ) ) );
+	if ( false === $hit || false === $short ) {
+		return $locked; // a pattern gave up: not checked is not accepted
+	}
+	if ( $hit || $short ) {
+		return $active;
+	}
+
+	// Objects can sit packed inside compressed object streams, where the words above never show in
+	// the raw file: unpack every object stream and look again.
+	$budget   = 32 * 1024 * 1024;
+	$declared = (int) preg_match_all( '~/Type\s*/ObjStm\b~', $names );
+	$read     = 0;
+	$objects  = array();
+	preg_match_all( '~\d+\s+\d+\s+obj\b(.{0,4000}?)\bstream[ \t]*(?:\r\n|\r|\n)~s', $bytes, $objects, PREG_OFFSET_CAPTURE | PREG_SET_ORDER );
+	foreach ( (array) $objects as $o ) {
+		$dict = roha_cv_pdf_names( $o[1][0] );
+		if ( ! preg_match( '~/Type\s*/ObjStm\b~', $dict ) ) {
+			continue;
+		}
+		$read++;
+		$start = $o[0][1] + strlen( $o[0][0] );
+		$end   = strpos( $bytes, 'endstream', $start );
+		$plain = roha_cv_pdf_unpack( $dict, false === $end ? substr( $bytes, $start ) : substr( $bytes, $start, $end - $start ), $budget );
+		if ( null === $plain ) {
+			return $locked;
+		}
+		$plain = roha_cv_pdf_names( $plain ); // objects as text: the short names count here too
+		if ( preg_match( ROHA_CV_PDF_ACTIVE, $plain ) || preg_match( ROHA_CV_PDF_ACTIVE_SHORT, $plain ) ) {
+			return $active;
+		}
+	}
+	// An object stream the pattern above could not find is one that was not checked.
+	return $read < $declared ? $locked : '';
+}
+
+/** An object stream's contents (plain or FlateDecode only), or null when it can't be read. */
+function roha_cv_pdf_unpack( $dict, $data, &$budget ) {
+	if ( preg_match( '~/(DecodeParms|DP)\b~', $dict ) ) {
+		return null;
+	}
+	if ( false === strpos( $dict, '/Filter' ) ) {
+		return $data;
+	}
+	if ( ! preg_match( '~/Filter\s*(?:/FlateDecode|/Fl|\[\s*(?:/FlateDecode|/Fl)\s*\])~', $dict ) || ! function_exists( 'inflate_init' ) ) {
+		return null;
+	}
+	$inflate = @inflate_init( ZLIB_ENCODING_DEFLATE );
+	if ( false === $inflate ) {
+		return null;
+	}
+	$out = '';
+	foreach ( str_split( $data, 65536 ) as $chunk ) {
+		$piece = @inflate_add( $inflate, $chunk, ZLIB_SYNC_FLUSH );
+		if ( false === $piece ) {
+			return null;
+		}
+		$out .= $piece;
+		if ( strlen( $out ) > $budget ) {
+			return null;
+		}
+		if ( ZLIB_STREAM_END === inflate_get_status( $inflate ) ) {
+			break;
+		}
+	}
+	$budget -= strlen( $out );
+	return '' === $out ? null : $out;
+}
+
+function roha_cv_docx_problem( $path, $plain ) {
+	$macros   = 'Word files with macros are not accepted; please save your CV as a plain .docx or PDF.';
+	$embedded = 'Word files with programs or other files inside are not accepted; please save your CV as a plain .docx or PDF.';
+	$part_max = 40 * 1024 * 1024;
+
+	$zip = new ZipArchive();
+	if ( true !== $zip->open( $path, ZipArchive::RDONLY ) ) {
 		return $plain;
 	}
-	$vba = implode( "\0", str_split( '_VBA_PROJECT' ) ) . "\0";
-	return false !== strpos( (string) file_get_contents( $path ), $vba )
-		? 'Word files with macros are not accepted; please save your CV as a plain .docx or PDF.'
+	$problem = '';
+	if ( $zip->numFiles > 2000 || false === $zip->locateName( 'word/document.xml' ) || false === $zip->locateName( '[Content_Types].xml' ) ) {
+		$problem = $plain;
+	}
+	// Zip bomb: limit the unpacked size of each part and of all parts.
+	$total = 0;
+	for ( $i = 0; ! $problem && $i < $zip->numFiles; $i++ ) {
+		$stat   = $zip->statIndex( $i );
+		$size   = isset( $stat['size'] ) ? (int) $stat['size'] : 0;
+		$total += $size;
+		if ( $size > $part_max || $total > 120 * 1024 * 1024 ) {
+			$problem = 'This Word file is far larger when unpacked than a CV can be; please save your CV again as a plain .docx or PDF.';
+		}
+	}
+	$bomb  = 'This Word file is far larger when unpacked than a CV can be; please save your CV again as a plain .docx or PDF.';
+	$types = $problem ? '' : roha_cv_zip_part( $zip, '[Content_Types].xml', $part_max );
+	if ( null === $types ) {
+		$problem = $bomb;
+		$types   = '';
+	}
+	if ( false !== stripos( $types, 'macroEnabled' ) || false !== stripos( $types, 'vbaProject' ) ) {
+		$problem = $macros;
+	}
+	$fields = '';
+	for ( $i = 0; ! $problem && $i < $zip->numFiles; $i++ ) {
+		$entry    = strtolower( (string) $zip->getNameIndex( $i ) );
+		$embedded_part = 0 === strpos( $entry, 'word/embeddings/' ) && ! preg_match( '~\.(png|jpe?g|gif|emf|wmf)$~', $entry );
+		if ( false !== strpos( $entry, 'vbaproject' ) || false !== strpos( $entry, 'activex' ) ) {
+			$problem = $macros;
+		} elseif ( $embedded_part || false !== strpos( $entry, 'oleobject' ) || false !== strpos( $entry, 'afchunk' ) || preg_match( '~\.(exe|dll|com|bat|cmd|scr|msi|js|jse|vbs|vbe|wsf|ps1|jar|hta|lnk|mht|mhtml|html?|rtf)$~', $entry ) ) {
+			$problem = $embedded;
+		} elseif ( '.rels' === substr( $entry, -5 ) ) {
+			$xml     = roha_cv_zip_part( $zip, (string) $zip->getNameIndex( $i ), $part_max );
+			$problem = null === $xml ? $bomb : roha_cv_docx_rels_problem( $xml, $plain, $embedded );
+		} elseif ( 0 === strpos( $entry, 'word/' ) && '.xml' === substr( $entry, -4 ) ) {
+			$xml = roha_cv_zip_part( $zip, (string) $zip->getNameIndex( $i ), $part_max );
+			if ( null === $xml ) {
+				$problem = $bomb;
+			} else {
+				$fields .= roha_cv_docx_field_codes( $xml );
+			}
+		}
+	}
+	$zip->close();
+	// Fields that run a program (DDE) or pull in another file. Word splits field codes over several
+	// runs, so they are joined first; field names are not case-sensitive.
+	if ( ! $problem && preg_match( '~\b(DDE|DDEAUTO|INCLUDETEXT)\b~i', $fields ) ) {
+		$problem = 'Word files with fields that run programs or load other files are not accepted; please save your CV as a plain .docx or PDF.';
+	}
+	return $problem;
+}
+
+/**
+ * One part of the zip, read in pieces so no more than $max bytes are ever unpacked (the sizes a zip
+ * states can be made up), or null when it is larger.
+ */
+function roha_cv_zip_part( $zip, $name, $max ) {
+	$stream = $zip->getStream( $name );
+	if ( ! $stream ) {
+		return '';
+	}
+	$out = '';
+	while ( ! feof( $stream ) ) {
+		$piece = fread( $stream, 1024 * 1024 );
+		if ( false === $piece ) {
+			break;
+		}
+		$out .= $piece;
+		if ( strlen( $out ) > $max ) {
+			fclose( $stream );
+			return null;
+		}
+	}
+	fclose( $stream );
+	return $out;
+}
+
+/** Relationships may point outside the file only as hyperlinks; no imported chunks or OLE objects. */
+function roha_cv_docx_rels_problem( $xml, $plain, $embedded ) {
+	if ( '' === trim( $xml ) ) {
+		return '';
+	}
+	$doc = new DOMDocument();
+	if ( ! @$doc->loadXML( $xml, LIBXML_NONET ) ) {
+		return $plain;
+	}
+	foreach ( $doc->getElementsByTagName( 'Relationship' ) as $rel ) {
+		$type = strtolower( trim( $rel->getAttribute( 'Type' ) ) );
+		$kind = substr( $type, strrpos( $type, '/' ) + 1 );
+		if ( in_array( $kind, array( 'afchunk', 'oleobject', 'package', 'control' ), true ) ) {
+			return $embedded;
+		}
+		// Only hyperlinks, or a path on the writer's own computer (Word records the Normal.dotm template
+		// like this in most documents), may point outside: not the internet or a network share.
+		$local = preg_match( '~^(?:file:///(?![/\\\\])|[A-Za-z]:[\\\\/]|/(?![/\\\\]))~i', trim( rawurldecode( $rel->getAttribute( 'Target' ) ) ) );
+		if ( 0 === strcasecmp( trim( $rel->getAttribute( 'TargetMode' ) ), 'External' ) && 'hyperlink' !== $kind && ! $local ) {
+			return 'Word files that load content from the internet or another computer are not accepted; please save your CV as a plain .docx or PDF.';
+		}
+	}
+	return '';
+}
+
+/** The field instructions in one Word XML part, joined, with XML escapes undone. */
+function roha_cv_docx_field_codes( $xml ) {
+	preg_match_all( '~<(?:\w+:)?instrText\b[^>]*>(.*?)</(?:\w+:)?instrText>~s', $xml, $runs );
+	preg_match_all( '~\b(?:\w+:)?instr\s*=\s*(["\'])(.*?)\1~s', $xml, $simple );
+	return html_entity_decode( implode( '', $runs[1] ) . ' ' . implode( ' ', $simple[2] ), ENT_QUOTES | ENT_XML1, 'UTF-8' ) . ' ';
+}
+
+/** .doc: OLE stream names are UTF-16LE; a Word file has WordDocument, macros _VBA_PROJECT, objects ObjectPool. */
+function roha_cv_doc_problem( $path, $plain ) {
+	$bytes = (string) file_get_contents( $path );
+	$u16   = function ( $s ) {
+		return implode( "\0", str_split( $s ) ) . "\0";
+	};
+	if ( false === strpos( $bytes, $u16( 'WordDocument' ) ) ) {
+		return $plain;
+	}
+	if ( false !== strpos( $bytes, $u16( '_VBA_PROJECT' ) ) ) {
+		return 'Word files with macros are not accepted; please save your CV as a plain .docx or PDF.';
+	}
+	return false !== strpos( $bytes, $u16( 'ObjectPool' ) )
+		? 'Word files with programs or other files inside are not accepted; please save your CV as a plain .docx or PDF.'
 		: '';
 }
 
