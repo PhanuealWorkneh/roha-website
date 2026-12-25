@@ -8,6 +8,8 @@
  * roha_handle_career_form_submit() in inc/career-form.php, which stores the
  * application and emails the Form Settings notification address; the
  * success block below is rendered after that handler redirects back here.
+ * The entry and the optional CV are then sent to the Roha Health Portal's
+ * talent pool (inc/portal-sync.php), when it is connected.
  */
 
 $roha_career_form_eyebrow = get_field( 'career_form_eyebrow' ) ?: 'Get in touch';
@@ -36,14 +38,14 @@ foreach ( roha_career_form_csv_rows( 'career_form_phone_codes_file', 'career-pho
     }
 }
 
-$roha_career_form_status = roha_form_status( 'career' );
-
-// With the portal's address set (inc/portal.php), registration happens on careers.roha.health:
-// it takes the CV and the brief's questions. The section then shows a button instead of the form.
-$roha_career_portal_register = roha_portal_register_url( 'roha-careers-page' );
-if ( $roha_career_portal_register ) {
-    $roha_career_form_desc = trim( str_replace( 'All fields marked with an asterisk are required.', '', $roha_career_form_desc ) );
+// "How did you hear about us": the same list as the portal's form (assets/data/career-sources.csv).
+$roha_career_form_sources = array();
+foreach ( roha_career_form_csv_rows( 'career_form_sources_file', 'career-sources.csv', '/^how did you hear/i' ) as $roha_row ) {
+    $roha_career_form_sources[] = $roha_row[0];
 }
+
+$roha_career_form_status = roha_form_status( 'career' );
+$roha_career_cv_mb       = ROHA_CAREER_CV_MAX_BYTES / 1024 / 1024;
 ?>
 <!-- REGISTER INTEREST -->
 <section class="career-section career-section-soft" id="register">
@@ -54,14 +56,7 @@ if ( $roha_career_portal_register ) {
             <p><?php echo esc_html( $roha_career_form_desc ); ?></p>
         </div>
         <div class="career-form-container" id="career-form">
-            <?php if ( $roha_career_portal_register ) : ?>
-            <div class="career-form-success career-portal-cta">
-                <div class="career-form-success-check"><i class="fa-solid fa-user-plus"></i></div>
-                <h3>Register on our careers portal</h3>
-                <p>Tell us about your expertise and the roles you would like, and attach your CV. It takes a few minutes, and you get a registration ID by email.</p>
-                <p><a href="<?php echo esc_url( $roha_career_portal_register ); ?>" class="career-btn career-btn-accent">Register your interest</a></p>
-            </div>
-            <?php elseif ( 'success' === $roha_career_form_status ) : ?>
+            <?php if ( 'success' === $roha_career_form_status ) : ?>
             <div class="career-form-success" role="alert" aria-live="polite">
                 <div class="career-form-success-check"><i class="fa-solid fa-check"></i></div>
                 <h3><?php echo esc_html( $roha_career_form_success_heading ); ?></h3>
@@ -71,7 +66,7 @@ if ( $roha_career_portal_register ) {
             <?php if ( 'error' === $roha_career_form_status ) : ?>
                 <p class="career-form-notice career-form-notice--error"><?php echo esc_html( roha_form_error_message() ); ?></p>
             <?php endif; ?>
-            <form id="careerForm" class="career-form" method="POST" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" novalidate>
+            <form id="careerForm" class="career-form" method="POST" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" novalidate>
                 <input type="hidden" name="action" value="roha_career_submit">
                 <?php wp_nonce_field( 'roha_career_form', 'roha_career_form_nonce' ); ?>
                 <div style="position:absolute;left:-9999px" aria-hidden="true">
@@ -128,9 +123,41 @@ if ( $roha_career_portal_register ) {
                         <input id="career-loc" name="location" type="text" placeholder="e.g. Addis Ababa / Nairobi / London" autocomplete="country-name">
                     </div>
 
+                    <div class="career-fg" id="career-fg-yr">
+                        <label for="career-yr">Years of relevant job experience *</label>
+                        <input id="career-yr" name="years" type="number" min="0" max="60" step="1" inputmode="numeric" placeholder="e.g. 5">
+                        <span class="career-field-err">Please enter a whole number from 0 to 60.</span>
+                    </div>
+
+                    <div class="career-fg" id="career-fg-src">
+                        <label for="career-src">How did you hear about us? *</label>
+                        <select id="career-src" name="source">
+                            <option value="">Select one…</option>
+                            <?php foreach ( $roha_career_form_sources as $roha_source ) : ?>
+                            <option value="<?php echo esc_attr( $roha_source ); ?>"><?php echo esc_html( $roha_source ); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <span class="career-field-err">Please tell us how you heard about us.</span>
+                    </div>
+
                     <div class="career-fg career-full">
                         <label for="career-msg">Tell us about yourself</label>
-                        <textarea id="career-msg" name="message" placeholder="Your background, what draws you to Roha, and what you would bring to the team. This helps us reach out with the right opportunity."></textarea>
+                        <textarea id="career-msg" name="message" maxlength="2000" placeholder="Your background, what draws you to Roha, and what you would bring to the team. This helps us reach out with the right opportunity."></textarea>
+                    </div>
+
+                    <div class="career-fg career-full" id="career-fg-cv">
+                        <label for="career-cv">Your CV (optional)</label>
+                        <input id="career-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-max="<?php echo esc_attr( ROHA_CAREER_CV_MAX_BYTES ); ?>">
+                        <span class="career-field-hint">PDF or Word (PDF, DOC, DOCX), up to <?php echo esc_html( $roha_career_cv_mb ); ?> MB.</span>
+                        <span class="career-field-err">Please attach a PDF or Word file smaller than <?php echo esc_html( $roha_career_cv_mb ); ?> MB.</span>
+                    </div>
+
+                    <div class="career-fg career-full career-consent" id="career-fg-ok">
+                        <label for="career-ok" class="career-check">
+                            <input id="career-ok" name="consent" type="checkbox" value="1">
+                            <span><?php echo esc_html( roha_career_consent_text() ); ?> *</span>
+                        </label>
+                        <span class="career-field-err">Please tick the box to agree.</span>
                     </div>
 
                     <div class="career-form-footer">
@@ -160,10 +187,17 @@ if ( $roha_career_portal_register ) {
   function clean(id){var fg=document.getElementById('career-fg-'+id);if(fg)fg.classList.remove('career-err')}
   var sp=document.getElementById('career-sp');
   var spOther=document.getElementById('career-sp-other');
-  ['fn','ln','em','sp','sp-other'].forEach(function(id){
+  ['fn','ln','em','sp','sp-other','yr','src','cv','ok'].forEach(function(id){
     var el=document.getElementById('career-'+id);
-    if(el)el.addEventListener('input',function(){clean(id==='sp-other'?'sp':id)});
+    if(el)el.addEventListener(id==='cv'||id==='ok'||id==='src'?'change':'input',function(){clean(id==='sp-other'?'sp':id)});
   });
+  var cv=document.getElementById('career-cv');
+  var ok=document.getElementById('career-ok');
+  function cvOk(){
+    if(!cv||!cv.files||!cv.files.length)return true;
+    var f=cv.files[0];
+    return /\.(pdf|docx?)$/i.test(f.name)&&f.size>0&&f.size<=parseInt(cv.getAttribute('data-max'),10);
+  }
   if(sp&&spOther)sp.addEventListener('change',function(){
     spOther.hidden=sp.value!=='__other';
     if(!spOther.hidden)spOther.focus();
@@ -173,9 +207,13 @@ if ( $roha_career_portal_register ) {
     var v2=req('ln',function(v){return v.length>0});
     var v3=req('em',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)});
     var v4=req('sp',function(v){return v.length>0&&(v!=='__other'||spOther.value.trim().length>0)});
-    if(!(v1&&v2&&v3&&v4)){
+    var v5=req('yr',function(v){return /^\d{1,2}$/.test(v)&&parseInt(v,10)<=60});
+    var v6=req('src',function(v){return v.length>0});
+    var v7=cvOk();document.getElementById('career-fg-cv').classList.toggle('career-err',!v7);
+    var v8=!!(ok&&ok.checked);document.getElementById('career-fg-ok').classList.toggle('career-err',!v8);
+    if(!(v1&&v2&&v3&&v4&&v5&&v6&&v7&&v8)){
       e.preventDefault();
-      var first=form.querySelector('.career-fg.career-err select, .career-fg.career-err input:not([hidden])');
+      var first=form.querySelector('.career-fg.career-err select, .career-fg.career-err input:not([hidden]), .career-fg.career-err textarea');
       if(first)first.focus();
     }
   });

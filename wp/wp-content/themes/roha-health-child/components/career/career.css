@@ -656,23 +656,46 @@
     text-underline-offset: 3px;
 }
 
-/* "Register on our careers portal" (inc/portal.php): shown instead of the form when the portal is set. */
-.career-portal-cta {
-    display: block;
+/* CV upload and consent (the register interest form). */
+.career-fg input[type="file"] {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 13px;
 }
 
-.career-portal-cta .career-btn {
-    margin-top: 22px;
-    background: #007E76;
-    border-color: #007E76;
-    color: #fff;
-    text-decoration: none;
+.career-field-hint {
+    font-family: 'Roboto Serif', Georgia, serif;
+    font-size: 12px;
+    color: #566b75;
 }
 
-.career-portal-cta .career-btn:hover {
-    background: #006a63;
-    border-color: #006a63;
-    color: #fff;
+.career-fg .career-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-family: 'Roboto Serif', Georgia, serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
+    color: #003854;
+    cursor: pointer;
+}
+
+.career-fg .career-check input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+    padding: 0;
+    accent-color: #007E76;
+    cursor: pointer;
+}
+
+.career-fg.career-err .career-check {
+    color: #A92724;
 }
 
 @media (max-width: 640px) {

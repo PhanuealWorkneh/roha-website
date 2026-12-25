@@ -112,6 +112,10 @@ function roha_form_entry_meta_boxes() {
 
 /** Green "Delivered" / red "Failed" / grey "Not recorded" badge. */
 function roha_form_delivery_badge( $delivery ) {
+	if ( 'none' === $delivery ) {
+		// Registrations made on the portal's own form (inc/portal-sync.php): the portal emailed staff.
+		return '<span style="display:inline-block;padding:2px 8px;border-radius:10px;background:#e6f2f1;color:#007e76;font-size:12px;">From the portal</span>';
+	}
 	if ( ! is_array( $delivery ) ) {
 		return '<span style="display:inline-block;padding:2px 8px;border-radius:10px;background:#f0f0f1;color:#50575e;font-size:12px;">Not recorded</span>';
 	}
@@ -136,6 +140,11 @@ function roha_render_form_entry_table( $rows ) {
 function roha_render_form_entry_delivery_box( $post ) {
 	$delivery = get_post_meta( $post->ID, '_roha_form_delivery', true );
 
+	if ( 'none' === $delivery ) {
+		echo '<p>' . roha_form_delivery_badge( $delivery ) . '</p>';
+		echo '<p style="color:#646970;">Made on the Roha Health Portal\'s form: the portal emailed HR, so the website sent no email.</p>';
+		return;
+	}
 	if ( ! is_array( $delivery ) ) {
 		echo '<p>' . roha_form_delivery_badge( $delivery ) . '</p>';
 		echo '<p style="color:#646970;">Delivery details weren\'t recorded for this submission (it was submitted before delivery tracking was added).</p>';
@@ -360,7 +369,7 @@ function roha_handle_form_entries_export() {
 		foreach ( $columns as $label ) {
 			$row[] = ( is_array( $fields ) && isset( $fields[ $label ] ) ) ? $fields[ $label ] : '';
 		}
-		$row[] = is_array( $delivery ) ? ( $delivery['sent'] ? 'Sent' : 'Failed: ' . $delivery['error'] ) : '';
+		$row[] = is_array( $delivery ) ? ( $delivery['sent'] ? 'Sent' : 'Failed: ' . $delivery['error'] ) : ( 'none' === $delivery ? 'From the portal' : '' );
 		$row[] = is_array( $delivery ) ? $delivery['to'] : '';
 		$row[] = is_array( $visitor ) ? $visitor['ip'] : '';
 		$row[] = is_array( $visitor ) ? $visitor['page'] : '';
@@ -1305,6 +1314,15 @@ function roha_form_error_message() {
 	}
 	if ( 'missing_fields' === $code ) {
 		return 'Please fill in all required fields with a valid email address.';
+	}
+	if ( 'consent' === $code ) {
+		return 'Please tick the box to agree to how we keep your details.';
+	}
+	if ( 'cv_too_large' === $code ) {
+		return 'Your CV is too large. Please attach a PDF or Word file smaller than ' . ( defined( 'ROHA_CAREER_CV_MAX_BYTES' ) ? ROHA_CAREER_CV_MAX_BYTES / 1024 / 1024 : 5 ) . ' MB.';
+	}
+	if ( 'cv_invalid' === $code ) {
+		return 'We could not accept that file. Please attach your CV as a plain PDF or Word file (PDF, DOC or DOCX), without macros or files inside it.';
 	}
 	return 'Something went wrong — please try again.';
 }

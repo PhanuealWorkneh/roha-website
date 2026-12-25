@@ -19,6 +19,7 @@ require_once ROHA_THEME_DIR . '/inc/contact-form.php';
 require_once ROHA_THEME_DIR . '/inc/newsletter-form.php';
 require_once ROHA_THEME_DIR . '/inc/career-form.php';
 require_once ROHA_THEME_DIR . '/inc/portal.php';
+require_once ROHA_THEME_DIR . '/inc/portal-sync.php';
 require_once ROHA_THEME_DIR . '/components/builder/render.php';
 
 /**
